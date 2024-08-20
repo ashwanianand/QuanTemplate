@@ -17,19 +17,19 @@ build:
     #- mkdir -p build/libs
   artifacts:
     paths:
-      - build/
+      - app/build/libs
     expire_in: 1 week
 
 # Test Stage
 test:
   stage: test
   script:
-    - mkdir -p build/test-results/test
+    # - mkdir -p build/test-results/test
     - ./gradlew test
   artifacts:
     when: always
     reports:
-      junit: build/test-results/test/*.xml
+      junit: app/build/test-results/test/*.xml
 
 # Package Stage
 package:
@@ -37,8 +37,8 @@ package:
   script:
     - apt-get update && apt-get install -y zip  # Install zip
     - ./gradlew assemble
-    - mkdir -p output
-    - zip -r output/app.zip build/libs/
+    # - mkdir -p output
+    - zip -r output/app.zip app/build/libs/
   artifacts:
     paths:
       - output/app.zip
