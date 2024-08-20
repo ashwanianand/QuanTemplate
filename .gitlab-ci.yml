@@ -37,9 +37,10 @@ test:
     #   else
     #     COLOR="red"
     #   fi
-    - (if [ "$COVERAGE" -eq 100 ]; then COLOR="green"; fi);
-    - if [ "$COVERAGE" -ge 90 ] && [ "$PERCENTAGE" -le 99 ]; then COLOR="yellow"; fi
-    - if [ "$COVERAGE" -lt 90 ]; then COLOR="red"; fi
+    - if [ "$COVERAGE" -gt 99 ]; then COLOR=green; else COLOR=red; fi
+    # - if [ "$COVERAGE" -eq 100 ]; then COLOR="green"; fi
+    # - if [ "$COVERAGE" -ge 90 ] && [ "$PERCENTAGE" -le 99 ]; then COLOR="yellow"; fi
+    # - if [ "$COVERAGE" -lt 90 ]; then COLOR="red"; fi
     - wget -O test_coverage.svg https://img.shields.io/badge/Coverage-$COVERAGE-$COLOR
   artifacts:
     when: always
