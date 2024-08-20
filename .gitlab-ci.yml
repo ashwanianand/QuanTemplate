@@ -23,8 +23,8 @@ build:
 test:
   stage: test
   script:
-    - ./gradlew test
     - mkdir -p build/test-results/test
+    - ./gradlew test
   artifacts:
     when: always
     reports:
