@@ -37,7 +37,7 @@ package:
   script:
     - apt-get update && apt-get install -y zip  # Install zip
     - ./gradlew assemble
-    # - mkdir -p output
+    - mkdir -p output
     - zip -r output/app.zip app/build/libs/
   artifacts:
     paths:
