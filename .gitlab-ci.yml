@@ -1,3 +1,5 @@
+image: gradle:7.6.1-jdk21
+
 stages:
   - build
   - test
