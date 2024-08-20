@@ -27,7 +27,7 @@ test:
     - apt-get update
     - apt-get install -y wget
     - apt-get install -y grep
-    - grep -A 1 'class="infoBox success"' app/build/reports/tests/test/index.html | grep -oP '(?<=<div class="percent">)[^<]+' | sed 's/$/%/' > test_coverage.txt
+    - grep -A 1 'class="infoBox success"' app/build/reports/tests/test/index.html | grep -oP '(?<=<div class="percent">)[^<]+' | sed 's/%//' > test_coverage.txt
     - COVERAGE=`cat test_coverage.txt`
     - |
       if [ "$COVERAGE" -eq 100 ]; then
@@ -41,7 +41,7 @@ test:
     # - if [ "$COVERAGE" -eq 100 ]; then COLOR="green"; fi
     # - if [ "$COVERAGE" -ge 90 ] && [ "$PERCENTAGE" -le 99 ]; then COLOR="yellow"; fi
     # - if [ "$COVERAGE" -lt 90 ]; then COLOR="red"; fi
-    - wget -O test_coverage.svg https://img.shields.io/badge/Coverage-$COVERAGE-$COLOR
+    - wget -O test_coverage.svg https://img.shields.io/badge/Coverage-$COVERAGE%25-$COLOR
   artifacts:
     when: always
     paths:
