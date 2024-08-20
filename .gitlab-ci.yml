@@ -14,10 +14,10 @@ build:
   script:
     - ./gradlew clean build
     - find . | sed -e "s/[^-][^\/]*\// |/g" -e "s/|\([^ ]\)/|-\1/"
-    - mkdir -p build/libs
+    #- mkdir -p build/libs
   artifacts:
     paths:
-      - build/libs/
+      - build/
     expire_in: 1 week
 
 # Test Stage
