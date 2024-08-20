@@ -13,8 +13,7 @@ build:
   stage: build
   script:
     - ./gradlew clean build
-    - find . | sed -e "s/[^-][^\/]*\// |/g" -e "s/|\([^ ]\)/|-\1/"
-    #- mkdir -p build/libs
+    - find . | sed -e "s/[^-][^\/]*\// |/g" -e "s/|\([^ ]\)/|-\1/" # Print tree structure
   artifacts:
     paths:
       - app/build/libs
@@ -24,10 +23,28 @@ build:
 test:
   stage: test
   script:
-    # - mkdir -p build/test-results/test
     - ./gradlew test
+    - apt-get update
+    - apt-get install -y wget
+    - apt-get install -y grep
+    - grep -A 1 'class="infoBox success"' app/build/reports/tests/test/index.html | grep -oP '(?<=<div 
+class="percent">)[^<]+' | sed 's/$/%/' > test_coverage.txt
+    - COVERAGE='`cat test_coverage.txt`
+    - |
+      if [ "$COVERAGE" -eq 100 ]; then
+        COLOR="green"
+      elif [ "$COVERAGE" -ge 90 ] && [ "$COVERAGE" -le 99 ]; then
+        COLOR="yellow"
+      else
+        COLOR="red"
+      fi
+    - wget -O test_coverage.svg https://img.shields.io/badge/Coverage-$COVERAGE-$COLOR
   artifacts:
     when: always
+    paths:
+      - app/build/reports/tests/test/index.html
+      - test_coverage.txt
+      - test_coverage.svg
     reports:
       junit: app/build/test-results/test/*.xml
 
