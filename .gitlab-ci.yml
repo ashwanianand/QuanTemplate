@@ -28,16 +28,16 @@ test:
     - apt-get install -y wget
     - apt-get install -y grep
     - grep -A 1 'class="infoBox success"' app/build/reports/tests/test/index.html | grep -oP '(?<=<div class="percent">)[^<]+' | sed 's/$/%/' > test_coverage.txt
-    - COVERAGE='`cat test_coverage.txt`
-    # - |
-    #   if [ "$COVERAGE" -eq 100 ]; then
-    #     COLOR="green"
-    #   elif [ "$COVERAGE" -ge 90 ] && [ "$COVERAGE" -le 99 ]; then
-    #     COLOR="yellow"
-    #   else
-    #     COLOR="red"
-    #   fi
-    - if [ "$COVERAGE" -gt 99 ]; then COLOR=green; else COLOR=red; fi
+    - COVERAGE=`cat test_coverage.txt`
+    - |
+      if [ "$COVERAGE" -eq 100 ]; then
+        COLOR="green"
+      elif [ "$COVERAGE" -ge 90 ] && [ "$COVERAGE" -le 99 ]; then
+        COLOR="yellow"
+      else
+        COLOR="red"
+      fi
+    # - if [ "$COVERAGE" -gt 99 ]; then COLOR=green; else COLOR=red; fi
     # - if [ "$COVERAGE" -eq 100 ]; then COLOR="green"; fi
     # - if [ "$COVERAGE" -ge 90 ] && [ "$PERCENTAGE" -le 99 ]; then COLOR="yellow"; fi
     # - if [ "$COVERAGE" -lt 90 ]; then COLOR="red"; fi
