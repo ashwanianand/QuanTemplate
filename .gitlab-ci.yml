@@ -27,8 +27,7 @@ test:
     - apt-get update
     - apt-get install -y wget
     - apt-get install -y grep
-    - grep -A 1 'class="infoBox success"' app/build/reports/tests/test/index.html | grep -oP '(?<=<div 
-class="percent">)[^<]+' | sed 's/$/%/' > test_coverage.txt
+    - grep -A 1 'class="infoBox success"' app/build/reports/tests/test/index.html | grep -oP '(?<=<div class="percent">)[^<]+' | sed 's/$/%/' > test_coverage.txt
     - COVERAGE='`cat test_coverage.txt`
     - |
       if [ "$COVERAGE" -eq 100 ]; then
