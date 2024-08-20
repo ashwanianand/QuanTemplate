@@ -1,0 +1,39 @@
+stages:
+  - build
+  - test
+  - package
+
+variables:
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+
+# Build Stage
+build:
+  stage: build
+  script:
+    - ./gradlew clean build
+  artifacts:
+    paths:
+      - build/libs/
+    expire_in: 1 week
+
+# Test Stage
+test:
+  stage: test
+  script:
+    - ./gradlew test
+  artifacts:
+    when: always
+    reports:
+      junit: build/test-results/test/*.xml
+
+# Package Stage
+package:
+  stage: package
+  script:
+    - ./gradlew assemble
+    - mkdir -p output
+    - zip -r output/app.zip build/libs/
+  artifacts:
+    paths:
+      - output/app.zip
+    expire_in: 1 week
