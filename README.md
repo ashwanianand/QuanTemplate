@@ -1,7 +1,7 @@
 # Energy Games Solver
 [![pipeline status](https://gitlab.mpi-sws.org/ag_synthesis/energygamessolver/badges/main/pipeline.svg)](https://gitlab.mpi-sws.org/ag_synthesis/energygamessolver/-/commits/main)
 
-[![test status](https://gitlab.mpi-sws.org/ag_synthesis/energygamessolver/-/jobs/artifacts/%{default_branch}/raw/test_coverage.svg?job=test)](https://gitlab.mpi-sws.org/ag_synthesis/energygamessolver/-/commits/main)
+[![test status](https://gitlab.mpi-sws.org/ag_synthesis/energygamessolver/-/jobs/artifacts/main/raw/test_coverage.svg?job=test)](https://gitlab.mpi-sws.org/ag_synthesis/energygamessolver/-/commits/main)
 
 
 ## Building the project
