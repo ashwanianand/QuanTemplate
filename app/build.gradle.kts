@@ -9,7 +9,15 @@ plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
     application
 
+    // Apply the Lombok plugin to enable Lombok annotations.
     id("io.freefair.lombok") version "8.10"
+
+    // Use antlr plugin for generating parser code.
+    antlr
+
+    // Use spotbugs plugin for static code analysis.
+    id("com.github.spotbugs") version "6.0.20"
+
 }
 
 repositories {
@@ -25,7 +33,49 @@ dependencies {
 
     // This dependency is used by the application.
     implementation(libs.guava)
+
+    // Use Lombok for generating boilerplate code.
+    implementation("org.projectlombok:lombok:1.18.30")
+    annotationProcessor("org.projectlombok:lombok:1.18.30")
+
+    // Use Antlr4 for parsing.
+    implementation("org.antlr", "antlr4-runtime", "4.13.1")
+    antlr("org.antlr", "antlr4", "4.13.1")
+
+    // Use JavaTuples for tuples.
+    implementation("org.javatuples:javatuples:1.2")
+
+
 }
+
+sourceSets {
+    // Define the source directories for the main and test source sets.
+    main {
+        java {
+            srcDir("src/main/java")
+        }
+        antlr {
+            srcDir("src/main/antlr")
+        }
+    }
+
+    test {
+        java {
+            srcDir("app/src/test/java")
+        }
+    }
+}
+
+// Define the tasks for generating the Antlr parser code.
+tasks.generateGrammarSource {
+    outputDirectory = file("src/main/java/com/parser/generated")
+    arguments = listOf("-package", "com.parser.generated", "-visitor", "-long-messages", "-no-listener")
+    doLast {
+        // Ensure generated sources are included
+        sourceSets.main.get().java.srcDir(outputDirectory)
+    }
+}
+
 
 // Apply a specific Java toolchain to ease working on different environments.
 java {
@@ -33,7 +83,6 @@ java {
         languageVersion = JavaLanguageVersion.of(17)
     }
 }
-
 application {
     // Define the main class for the application.
     mainClass = "com.energygamessolver.App"
@@ -42,4 +91,20 @@ application {
 tasks.named<Test>("test") {
     // Use JUnit Platform for unit tests.
     useJUnitPlatform()
+}
+
+// Ensure that the Lombok configuration is generated after the grammar source.
+tasks.named { it == "generateEffectiveLombokConfig" }.configureEach { dependsOn("generateGrammarSource") }
+
+// Define the Spotbugs configuration.
+spotbugs {
+    excludeFilter.set(file("../config/spotbugs/excludeFilter.xml"))
+}
+
+tasks.spotbugsMain {
+    reports.create("html") {
+        required = true
+        outputLocation = file("build/reports/spotbugs.html")
+        setStylesheet("fancy-hist.xsl")
+    }
 }

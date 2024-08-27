@@ -3,12 +3,57 @@
  */
 package com.energygamessolver;
 
+import com.parser.generated.MpgGrammarLexer;
+import com.parser.generated.MpgGrammarParser;
+import java.nio.file.Paths;
+
+import org.antlr.v4.runtime.CharStreams;
+import org.antlr.v4.runtime.CommonTokenStream;
+import org.antlr.v4.runtime.tree.ParseTree;
+
+import java.io.IOException;
+
 public class App {
+    /*
+     * @return a greeting
+     * @see Solver
+     * description: This method returns a greeting
+     */
     public String getGreeting() {
         return "Hello World!";
     }
 
+
     public static void main(String[] args) {
+
         System.out.println(new App().getGreeting());
+
+
+        String input = null;
+        
+        {
+            try {
+                input = CharStreams.fromFileName("app/src/test/antlr/test.mpg").toString();
+            } catch (IOException e) {
+                // Handle the exception here
+                System.out.println(Paths.get(".").toAbsolutePath().normalize().toString());
+                System.out.println("File not found");
+                e.printStackTrace();
+            }
+        }
+
+        MpgGrammarLexer lexer = new MpgGrammarLexer(CharStreams.fromString(input));
+
+        CommonTokenStream tokens = new CommonTokenStream(lexer);
+
+        MpgGrammarParser parser = new MpgGrammarParser(tokens);
+
+        // Start parsing at the rule mpgFile
+        ParseTree tree = parser.mpgFile();
+        
+        System.out.println(tree.getChild(0).toString());
+
+        System.out.println(tree.toStringTree(parser)); // Print the tree in a readable format
+
     }
 }

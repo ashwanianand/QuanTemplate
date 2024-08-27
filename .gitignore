@@ -4,8 +4,15 @@
 # Ignore Gradle build output directory
 build
 
+# Ignore the bin directory
+bin
+
 # Ignore VS Code project-specific files
 .vscode
 
+# Ignore IntelliJ project-specific files
+.idea
+
 # Ignore the git directory
 .git
+/.metadata/
