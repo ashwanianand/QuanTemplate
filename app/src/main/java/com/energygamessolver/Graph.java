@@ -78,4 +78,14 @@ public abstract class Graph {
             }
         }
     }
+
+    /**
+     * Empty finalizer to prevent finalizer attacks on the constructor as they might throw exceptions
+     * and may lead to partial construction of the object. This partial construction may lead to undefined behavior,
+     * if it is finalized by a subclass.
+     */
+    @Override
+    protected final void finalize() throws Throwable {
+        // No finalization required
+    }
 }
