@@ -7,7 +7,6 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.IOException;
-import java.nio.file.Paths;
 
 public class TranslationTests {
     @Test
@@ -16,10 +15,8 @@ public class TranslationTests {
         CharStream input = null;
         try {
             input = CharStreams.fromFileName("src/test/antlr/sampleFileCorrect.mpg");
-            System.out.println(input.toString());
         } catch (IOException e) {
             // Handle the exception here
-            System.out.println(Paths.get(".").toAbsolutePath().normalize());
             System.out.println("File not found");
             e.printStackTrace();
         }

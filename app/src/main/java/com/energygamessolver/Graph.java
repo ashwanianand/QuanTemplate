@@ -20,7 +20,9 @@ import java.util.Map;
  * Then the out-neighbors and in-neighbors of each vertex are stored in a HashMap,
  * where the key is the vertex and the value is a set of pairs of 
  * the neighbor and the weight of the edge.
- * 
+ * <p>
+ * If numVertices is k, the vertices in the graph are 0, 1, 2, ..., k.
+ * Empty graphs are allowed, and numVertices is set to -1 in that case.
  */
 public abstract class Graph {
     protected int numVertices; // number of vertices in the graph

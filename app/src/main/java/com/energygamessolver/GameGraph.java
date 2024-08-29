@@ -17,11 +17,20 @@ import static com.utils.GraphsUtils.isMapTotal;
 /**
  * This class extends the Graph class and adds a HashMap to store the ownership of each vertex.
  * It also adds methods to get the owner of a vertex and the in and out neighbors of a vertex.
+ * <p>
+ * If numVertices is k, the vertices in the graph are 0, 1, 2, ..., k.
+ * Empty graphs are allowed, and numVertices is set to -1 in that case.
+ * @see Graph
  */
 
 public class GameGraph extends Graph{
     private final HashMap<Integer, Player> ownership;
 
+
+    /**
+     * Constructor for the GameGraph class
+     * Creates an empty graph with 0 vertices.
+     */
     public GameGraph() {
         super();
         ownership = new HashMap<>();

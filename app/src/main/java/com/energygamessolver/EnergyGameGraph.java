@@ -16,6 +16,10 @@ import java.util.HashMap;
 /**
  * This class extends the Graph class and adds a HashMap to store the energy of each vertex.
  * It also adds methods to get the energy of a vertex and modify the energy of a vertex.
+ * <p>
+ * If numVertices is k, the vertices in the graph are 0, 1, 2, ..., k.
+ * Empty graphs are allowed, and numVertices is set to -1 in that case.
+ * @see Graph
  */
 public class EnergyGameGraph extends GameGraph {
 
