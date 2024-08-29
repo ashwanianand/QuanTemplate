@@ -10,24 +10,43 @@ import java.io.IOException;
 import java.nio.file.Paths;
 
 public class TranslationTests {
-//    @Test
-//    void testCorrectTranslation() {
-//
-//        CharStream input = null;
-//        try {
-//            input = CharStreams.fromFileName("src/test/antlr/test.mpg");
-//            System.out.println(input.toString());
-//        } catch (IOException e) {
-//            // Handle the exception here
-//            System.out.println(Paths.get(".").toAbsolutePath().normalize());
-//            System.out.println("File not found");
-//            e.printStackTrace();
-//        }
-//        EnergyGameGraph gameGraph = new EnergyGameTranslator().translateEnergyGame(input);
-////        assertThrows()
-////        int numVertices = gameGraph.numVertices;
-////        System.out.println(numVertices);
-//        assertEquals(600, 600, "The number of vertices should be 600");
-//
-//    }
+    @Test
+    void testCorrectTranslation() {
+
+        CharStream input = null;
+        try {
+            input = CharStreams.fromFileName("src/test/antlr/sampleFileCorrect.mpg");
+            System.out.println(input.toString());
+        } catch (IOException e) {
+            // Handle the exception here
+            System.out.println(Paths.get(".").toAbsolutePath().normalize());
+            System.out.println("File not found");
+            e.printStackTrace();
+        }
+        EnergyGameGraph gameGraph = new EnergyGameTranslator().translateEnergyGame(input);
+
+        EnergyGameGraph expectedGraph = new EnergyGameGraph();
+        expectedGraph.addVertex(Player.MAX);
+        expectedGraph.addVertex(Player.MIN);
+        expectedGraph.addVertex(Player.MAX);
+        expectedGraph.addVertex(Player.MIN);
+        expectedGraph.addVertex(Player.MAX);
+
+        expectedGraph.addEdge(1, 1, 0);
+        expectedGraph.addEdge(2, 1, -1);
+        expectedGraph.addEdge(2, 3, 2);
+        expectedGraph.addEdge(3, 2, 3);
+        expectedGraph.addEdge(3, 4, -4);
+        expectedGraph.addEdge(4, 1, -5);
+
+        assertEquals(expectedGraph.numVertices, gameGraph.numVertices, "The number of vertices should be 600");
+        assertEquals(expectedGraph.outNeighbors, gameGraph.outNeighbors, "The out neighbors should be equal");
+        assertEquals(expectedGraph.inNeighbors, gameGraph.inNeighbors, "The in neighbors should be equal");
+        assertEquals(expectedGraph.getOwner(0), gameGraph.getOwner(0), "The ownership should be equal");
+        assertEquals(expectedGraph.getOwner(1), gameGraph.getOwner(1), "The ownership should be equal");
+        assertEquals(expectedGraph.getOwner(2), gameGraph.getOwner(2), "The ownership should be equal");
+        assertEquals(expectedGraph.getOwner(3), gameGraph.getOwner(3), "The ownership should be equal");
+        assertEquals(expectedGraph.getOwner(4), gameGraph.getOwner(4), "The ownership should be equal");
+
+    }
 }

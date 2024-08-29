@@ -19,6 +19,16 @@ import java.util.HashMap;
  */
 public class EnergyGameGraph extends GameGraph {
 
+
+    /**
+     * Constructor for the EnergyGameGraph class
+     * Creates an empty graph with 0 vertices.
+     */
+    public EnergyGameGraph() {
+        super();
+    }
+
+
     /**
      * Constructor for the EnergyGameGraph class
      * @param numVertices
