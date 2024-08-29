@@ -67,5 +67,12 @@ public class MpgGrammarBaseVisitor<T> extends AbstractParseTreeVisitor<T> implem
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitWeight(MpgGrammarParser.WeightContext ctx) { return visitChildren(ctx); }
+	@Override public T visitPositiveInt(MpgGrammarParser.PositiveIntContext ctx) { return visitChildren(ctx); }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation returns the result of calling
+	 * {@link #visitChildren} on {@code ctx}.</p>
+	 */
+	@Override public T visitNegativeInt(MpgGrammarParser.NegativeIntContext ctx) { return visitChildren(ctx); }
 }

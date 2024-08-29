@@ -1,15 +1,18 @@
 /*
  * This file is a part of the energy-games-solver project
  *
- * Created by Ashwani Anand on 23/03/21
+ * Created by Ashwani Anand
  */
 
 package com.energygamessolver;
 
-import java.util.HashMap;
-import java.util.HashSet;
-
 import org.javatuples.Pair;
+import org.javatuples.Triplet;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+
+import static com.utils.GraphsUtils.isMapTotal;
 
 /**
  * This class extends the Graph class and adds a HashMap to store the ownership of each vertex.
@@ -19,21 +22,55 @@ import org.javatuples.Pair;
 public class GameGraph extends Graph{
     private final HashMap<Integer, Player> ownership;
 
-    public GameGraph(int numVertices, HashMap<Integer, Player> ownership) {
-        super(numVertices);
-        if (!isMapTotal(numVertices, ownership)) {
-            throw new IllegalArgumentException("Ownership map is not total. Ensure that all vertices have an owner.");
-        }
-        this.ownership = new HashMap<>(ownership);
+    public GameGraph() {
+        super();
+        ownership = new HashMap<>();
     }
 
-    private Boolean isMapTotal(int numVertices, HashMap<Integer, Player> ownership) {
-        for (int i = 0; i < numVertices; i++) {
-            if (!ownership.containsKey(i)) {
-                return false;
-            }
+    /**
+     * Constructor for the GameGraph class
+     * @param numVertices
+     *          the number of vertices in the graph
+     * @param ownership
+     *          a HashMap with the owner of each vertex
+     * Creates an edge free graph with **numVertices + 1** many vertices.
+     * Vertex enumeration starts from 0.
+     * Returns an IllegalArgumentException if the ownership map is not total.
+     */
+    public GameGraph(int numVertices, HashMap<Integer, Player> ownership) {
+        super(numVertices);
+        Pair<Boolean, Integer> isTotal = isMapTotal(numVertices, ownership);
+        if (!isTotal.getValue0() && numVertices != 0) {
+            throw new IllegalArgumentException("Ownership map is not total. Ensure that all vertices have an owner. " +
+                    "Ownership information missing for vertex " + isTotal.getValue1());
+        } else {
+            this.ownership = new HashMap<>(ownership);
         }
-        return true;
+    }
+
+    /**
+     * Constructor for the GameGraph class
+     * @param numVertices
+     *          the number of vertices in the graph
+     * @param ownership
+     *          a HashMap with the owner of each vertex
+     * @param edges
+     *         a list of edges in the graph in the form of a triplet (source, target, weight)
+     * Creates an edge free graph with **numVertices + 1** many vertices.
+     * Vertex enumeration starts from 0.
+     * Returns an IllegalArgumentException if the ownership map is not total.
+     */
+    public GameGraph(int numVertices,
+                     HashMap<Integer, Player> ownership,
+                     ArrayList<Triplet<Integer, Integer, Integer>> edges) {
+        super(numVertices, edges);
+        Pair<Boolean, Integer> isTotal = isMapTotal(numVertices, ownership);
+        if (!isTotal.getValue0()) {
+            throw new IllegalArgumentException("Ownership map is not total. Ensure that all vertices have an owner. " +
+                    "Ownership information missing for vertex " + isTotal.getValue1());
+        } else {
+            this.ownership = new HashMap<>(ownership);
+        }
     }
 
     /**
@@ -72,7 +109,7 @@ public class GameGraph extends Graph{
      * <br><br>
      * Throws an IllegalArgumentException if the vertex is out of bounds.
      */
-    public HashSet<Pair<Integer, Integer>> outNeighbors(int i) {
+    public HashMap<Integer, Integer> outNeighbors(int i) {
         if (i < 0 || i > numVertices) {
             throw new IllegalArgumentException("Vertex i is out of bounds");
         } else {
@@ -88,7 +125,7 @@ public class GameGraph extends Graph{
      * <br><br>
      * Throws an IllegalArgumentException if the vertex is out of bounds.
      */
-    public HashSet<Pair<Integer, Integer>> inNeighbors(int i) {
+    public HashMap<Integer, Integer> inNeighbors(int i) {
         if (i < 0 || i > numVertices) {
             throw new IllegalArgumentException("Vertex i is out of bounds");
         } else {

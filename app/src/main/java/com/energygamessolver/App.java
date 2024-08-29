@@ -36,7 +36,7 @@ public class App {
                 input = CharStreams.fromFileName("app/src/test/antlr/test.mpg").toString();
             } catch (IOException e) {
                 // Handle the exception here
-                System.out.println(Paths.get(".").toAbsolutePath().normalize().toString());
+                System.out.println(Paths.get(".").toAbsolutePath().normalize());
                 System.out.println("File not found");
                 e.printStackTrace();
             }

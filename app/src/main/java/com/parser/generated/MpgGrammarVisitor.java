@@ -53,9 +53,17 @@ public interface MpgGrammarVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitNextVertex(MpgGrammarParser.NextVertexContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link MpgGrammarParser#weight}.
+	 * Visit a parse tree produced by the {@code PositiveInt}
+	 * labeled alternative in {@link MpgGrammarParser#weight}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitWeight(MpgGrammarParser.WeightContext ctx);
+	T visitPositiveInt(MpgGrammarParser.PositiveIntContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code NegativeInt}
+	 * labeled alternative in {@link MpgGrammarParser#weight}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitNegativeInt(MpgGrammarParser.NegativeIntContext ctx);
 }

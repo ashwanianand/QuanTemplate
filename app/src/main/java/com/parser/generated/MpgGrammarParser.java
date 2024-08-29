@@ -438,14 +438,33 @@ public class MpgGrammarParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class WeightContext extends ParserRuleContext {
-		public TerminalNode INT() { return getToken(MpgGrammarParser.INT, 0); }
 		public WeightContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_weight; }
+	 
+		public WeightContext() { }
+		public void copyFrom(WeightContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class PositiveIntContext extends WeightContext {
+		public TerminalNode INT() { return getToken(MpgGrammarParser.INT, 0); }
+		public PositiveIntContext(WeightContext ctx) { copyFrom(ctx); }
 		@Override
 		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof MpgGrammarVisitor ) return ((MpgGrammarVisitor<? extends T>)visitor).visitWeight(this);
+			if ( visitor instanceof MpgGrammarVisitor ) return ((MpgGrammarVisitor<? extends T>)visitor).visitPositiveInt(this);
+			else return visitor.visitChildren(this);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class NegativeIntContext extends WeightContext {
+		public TerminalNode INT() { return getToken(MpgGrammarParser.INT, 0); }
+		public NegativeIntContext(WeightContext ctx) { copyFrom(ctx); }
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof MpgGrammarVisitor ) return ((MpgGrammarVisitor<? extends T>)visitor).visitNegativeInt(this);
 			else return visitor.visitChildren(this);
 		}
 	}
@@ -458,6 +477,7 @@ public class MpgGrammarParser extends Parser {
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case INT:
+				_localctx = new PositiveIntContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
 				setState(52);
@@ -465,6 +485,7 @@ public class MpgGrammarParser extends Parser {
 				}
 				break;
 			case T__5:
+				_localctx = new NegativeIntContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
 				setState(53);
