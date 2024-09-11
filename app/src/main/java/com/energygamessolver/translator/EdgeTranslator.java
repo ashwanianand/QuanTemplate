@@ -24,6 +24,7 @@ import java.util.logging.Logger;
  */
 public class EdgeTranslator extends MpgGrammarBaseVisitor<Pair<Integer, Integer>> {
 
+    // Logger to log errors
     private static final Logger logger = Logger.getLogger(EdgeTranslator.class.getName());
 
     /**

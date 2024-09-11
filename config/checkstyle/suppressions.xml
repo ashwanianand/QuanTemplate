@@ -1,0 +1,11 @@
+<!DOCTYPE suppressions PUBLIC
+        "-//Puppy Crawl//DTD Suppressions 1.1//EN"
+        "http://checkstyle.sourceforge.net/dtds/suppressions_1_1.dtd">
+
+<suppressions>
+    <!-- Suppress all Checkstyle warnings for a specific file -->
+    <suppress files="~.*generated.*\.java"/>
+
+    <suppress files=".+\.(?:txt|xml|csv|sh|thrift|html|sql|eot|ttf|woff|css|png)$"
+              checks=".*"/>
+</suppressions>

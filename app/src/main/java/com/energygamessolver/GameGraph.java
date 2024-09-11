@@ -46,7 +46,7 @@ public class GameGraph extends Graph{
      * Vertex enumeration starts from 0.
      * Returns an IllegalArgumentException if the ownership map is not total.
      */
-    public GameGraph(int numVertices, HashMap<Integer, Player> ownership) {
+    public GameGraph(Integer numVertices, HashMap<Integer, Player> ownership) {
         super(numVertices);
         Pair<Boolean, Integer> isTotal = isMapTotal(numVertices, ownership);
         if (!isTotal.getValue0() && numVertices != 0) {
@@ -69,7 +69,7 @@ public class GameGraph extends Graph{
      * Vertex enumeration starts from 0.
      * Returns an IllegalArgumentException if the ownership map is not total.
      */
-    public GameGraph(int numVertices,
+    public GameGraph(Integer numVertices,
                      HashMap<Integer, Player> ownership,
                      ArrayList<Triplet<Integer, Integer, Integer>> edges) {
         super(numVertices, edges);
@@ -90,7 +90,7 @@ public class GameGraph extends Graph{
      * <p>Adds another vertex and modifies the ownership HashMap</p>
      */
     public void addVertex(Player p) {
-        numVertices++;
+        super.addVertex();
         ownership.put(numVertices, p);
     }
 
@@ -102,7 +102,7 @@ public class GameGraph extends Graph{
      * <br><br>
      * Throws an IllegalArgumentException if the vertex is out of bounds.
      */
-    public Player getOwner(int v) {
+    public Player getOwner(Integer v) {
         if (v < 0 || v > numVertices) {
             throw new IllegalArgumentException("Vertex v is out of bounds");
         } else {
@@ -118,7 +118,7 @@ public class GameGraph extends Graph{
      * <br><br>
      * Throws an IllegalArgumentException if the vertex is out of bounds.
      */
-    public HashMap<Integer, Integer> outNeighbors(int i) {
+    public HashMap<Integer, Integer> outNeighbors(Integer i) {
         if (i < 0 || i > numVertices) {
             throw new IllegalArgumentException("Vertex i is out of bounds");
         } else {
@@ -134,11 +134,31 @@ public class GameGraph extends Graph{
      * <br><br>
      * Throws an IllegalArgumentException if the vertex is out of bounds.
      */
-    public HashMap<Integer, Integer> inNeighbors(int i) {
+    public HashMap<Integer, Integer> inNeighbors(Integer i) {
         if (i < 0 || i > numVertices) {
             throw new IllegalArgumentException("Vertex i is out of bounds");
         } else {
             return inNeighbors.get(i);
         }
+    }
+
+    /**
+     * Returns the vertices owned by a player.
+     * @param player
+     *         the player
+     * @return an ArrayList of vertices owned by the player
+     */
+    public ArrayList<Integer> getVerticesOwnedByPlayer(Player player) {
+        ArrayList<Integer> verticesOwnedByPlayer = new ArrayList<>();
+        ownership.forEach((vertex, owner) -> {
+            if (owner.equals(player)) {
+                verticesOwnedByPlayer.add(vertex);
+            }
+        });
+        return verticesOwnedByPlayer;
+    }
+
+    public String toString() {
+        return super.toString();
     }
 }

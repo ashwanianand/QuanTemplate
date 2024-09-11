@@ -66,7 +66,7 @@ public class EnergyGameTranslator extends MpgGrammarBaseVisitor<EnergyGameGraph>
         // If the context has no child, it means that the input file is empty.
         if (ctx.getChildCount() - 1 == 0) {
             logger.severe("The input file is empty.");
-            return (new EnergyGameGraph(0, ownership));
+            return (new EnergyGameGraph());
         }
 
         // Get the total number of vertices in the graph
@@ -80,6 +80,7 @@ public class EnergyGameTranslator extends MpgGrammarBaseVisitor<EnergyGameGraph>
         }
 
         // For each vertex, get its owner and the outgoing edges in the graph
+        // i starts from 1 because the 0th child is the total number of vertices
         for (int i = 1; i < ctx.getChildCount() - 1; i++) {
             try {
                 MpgGrammarParser.EdgesContext edgesCtx = (MpgGrammarParser.EdgesContext) ctx.getChild(i);

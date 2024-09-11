@@ -10,7 +10,7 @@ import org.javatuples.Triplet;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-
+import java.util.Map;
 
 
 /**
@@ -43,7 +43,7 @@ public class EnergyGameGraph extends GameGraph {
      * Vertex enumeration starts from 0.
      * Returns an IllegalArgumentException if the energy map is not total.
      */
-    public EnergyGameGraph(int numVertices, HashMap<Integer, Player> ownership) {
+    public EnergyGameGraph(Integer numVertices, HashMap<Integer, Player> ownership) {
         super(numVertices, ownership);
     }
 
@@ -59,7 +59,7 @@ public class EnergyGameGraph extends GameGraph {
      * Vertex enumeration starts from 0.
      * Returns an IllegalArgumentException if the energy map is not total.
      */
-    public EnergyGameGraph(int numVertices,
+    public EnergyGameGraph(Integer numVertices,
                            HashMap<Integer, Player> ownership,
                            ArrayList<Triplet<Integer, Integer, Integer>> edges) {
         super(numVertices, ownership, edges);
@@ -68,13 +68,21 @@ public class EnergyGameGraph extends GameGraph {
     /**
      * This method returns the energy of an edge.
      * @param u
-     *        a vertex in the graph
+     *        the source vertex
      * @param v
-     *        a vertex in the graph
+     *        the target vertex
      * @return the energy of the edge
      */
-    public int getEnergy(int u, int v) {
+    public int getEnergy(Integer u, Integer v) {
         return getWeight(u, v);
+    }
+
+    /**
+     * This method returns the maximum absolute energy in the graph.
+     * @return the maximum energy in the graph, denoted by W.
+     */
+    public int getMaxEnergy() {
+        return super.getMaxWeight();
     }
 
     /**
@@ -88,7 +96,28 @@ public class EnergyGameGraph extends GameGraph {
      * <br><br>
      * Throws an IllegalArgumentException if the vertex is out of bounds.
      */
-    public void modifyEnergy(int u, int v, int e) {
+    public void modifyEnergy(Integer u, Integer v, Integer e) {
         addEdge(u, v, e);
+    }
+
+    /**
+     * Returns the graph as a string.
+     * @return A string in the .mpg format
+     */
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i <= numVertices; i++) {
+            if (outNeighbors.containsKey(i)) {
+                sb.append(i).append(" ").append(getOwner(i)).append(" ");
+                HashMap<Integer, Integer> neighbors = outNeighbors.get(i);
+                for (Map.Entry<Integer, Integer> entry : neighbors.entrySet()) {
+                    sb.append(entry.getKey()).append(":").append(entry.getValue()).append(", ");
+                }
+                // TODO: May remove the last comma and space later
+                sb.append(";\n");
+            }
+        }
+        return sb.toString();
     }
 }

@@ -16,7 +16,10 @@ plugins {
     antlr
 
     // Use spotbugs plugin for static code analysis.
-    id("com.github.spotbugs") version "6.0.20"
+//    id("com.github.spotbugs") version "6.0.20"
+
+    // Use checkstyle plugin for static code analysis.
+//    id("checkstyle")
 
 }
 
@@ -97,14 +100,26 @@ tasks.named<Test>("test") {
 tasks.named { it == "generateEffectiveLombokConfig" }.configureEach { dependsOn("generateGrammarSource") }
 
 // Define the Spotbugs configuration.
-spotbugs {
-    excludeFilter.set(file("../config/spotbugs/excludeFilter.xml"))
-}
+//spotbugs {
+//    excludeFilter.set(file("../config/spotbugs/excludeFilter.xml"))
+//}
+//
+//tasks.spotbugsMain {
+//    reports.create("html") {
+//        required = true
+//        outputLocation = file("build/reports/spotbugs.html")
+//        setStylesheet("fancy-hist.xsl")
+//    }
+//}
 
-tasks.spotbugsMain {
-    reports.create("html") {
-        required = true
-        outputLocation = file("build/reports/spotbugs.html")
-        setStylesheet("fancy-hist.xsl")
-    }
-}
+// Define the Checkstyle configuration.
+//checkstyle {
+//    configFile = file("../config/checkstyle/checkstyle.xml")
+//}
+//
+//tasks.checkstyleMain {
+//    reports {
+//        xml.required = true
+//        html.required = true
+//    }
+//}

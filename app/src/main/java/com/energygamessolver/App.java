@@ -3,15 +3,8 @@
  */
 package com.energygamessolver;
 
-import com.parser.generated.MpgGrammarLexer;
-import com.parser.generated.MpgGrammarParser;
-import java.nio.file.Paths;
 
-import org.antlr.v4.runtime.CharStreams;
-import org.antlr.v4.runtime.CommonTokenStream;
-import org.antlr.v4.runtime.tree.ParseTree;
-
-import java.io.IOException;
+import com.energygamessolver.solvers.StandardEnergySolver;
 
 public class App {
     /*
@@ -28,32 +21,34 @@ public class App {
 
         System.out.println(new App().getGreeting());
 
+//        GameGraph graph = new GameGraph();
+//        graph.addVertex(Player.MAX);
+//        graph.addVertex(Player.MIN);
+//        graph.addVertex(Player.MAX);
+//        graph.addEdge(0, 1, 1);
+//        graph.addEdge(1, 0, 1);
+//        graph.addEdge(1, 2, 1);
+//        System.out.println(graph);
 
-        String input = null;
-        
-        {
-            try {
-                input = CharStreams.fromFileName("app/src/test/antlr/test.mpg").toString();
-            } catch (IOException e) {
-                // Handle the exception here
-                System.out.println(Paths.get(".").toAbsolutePath().normalize());
-                System.out.println("File not found");
-                e.printStackTrace();
-            }
-        }
 
-        MpgGrammarLexer lexer = new MpgGrammarLexer(CharStreams.fromString(input));
+        EnergyGameGraph energyGameGraph = new EnergyGameGraph();
+        energyGameGraph.addVertex(Player.MIN);
+        energyGameGraph.addVertex(Player.MAX);
+        energyGameGraph.addVertex(Player.MAX);
+        energyGameGraph.addEdge(0, 1, -1);
+        energyGameGraph.addEdge(0, 2, -1);
+        energyGameGraph.addEdge(1, 0, 2);
+        energyGameGraph.addEdge(1, 1, 0);
+        energyGameGraph.addEdge(2, 0, 2);
+        energyGameGraph.addEdge(2, 2, -1);
+        System.out.println(energyGameGraph);
 
-        CommonTokenStream tokens = new CommonTokenStream(lexer);
+        StandardEnergySolver solver = new StandardEnergySolver(energyGameGraph);
+        System.out.println(solver.solveForPlayer(Player.MIN));
+        System.out.println(solver.getProgressMeasure());
+        System.out.println(solver.solveForPlayer(Player.MAX));
+        System.out.println(solver.getProgressMeasure());
 
-        MpgGrammarParser parser = new MpgGrammarParser(tokens);
-
-        // Start parsing at the rule mpgFile
-        ParseTree tree = parser.mpgFile();
-        
-        System.out.println(tree.getChild(0).toString());
-
-        System.out.println(tree.toStringTree(parser)); // Print the tree in a readable format
 
     }
 }

@@ -27,8 +27,10 @@ import java.util.logging.Logger;
 public class EdgesTranslator
         extends MpgGrammarBaseVisitor<Triplet<Integer, Player, ArrayList<Pair<Integer, Integer>>>> {
 
+    // List to store the outgoing edges
     private ArrayList<Pair<Integer, Integer>> edges = new ArrayList<>();
 
+    // Logger to log errors
     private static final Logger logger = Logger.getLogger(EdgesTranslator.class.getName());
 
     private final Integer totalVertices;
