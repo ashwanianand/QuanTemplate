@@ -11,6 +11,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -33,8 +34,7 @@ public class ProgressMeasure {
 
     // INFINITY is set to the maximum value of Integer by default
     // Lombok annotations to generate getters and setters for INFINITY
-    @Setter
-    @Getter
+    @Setter @Getter
     private Integer INFINITY = Integer.MAX_VALUE;
 
     /**
@@ -113,12 +113,12 @@ public class ProgressMeasure {
      */
     public String toString() {
         StringBuilder progressMeasuresString = new StringBuilder();
-        for (Integer vertex : progressMeasures.keySet()) {
-            progressMeasuresString.append(vertex).append(" : ");
-            if (Objects.equals(progressMeasures.get(vertex), INFINITY)) {
+        for (Map.Entry<Integer, Integer> progressMeasureAtVertex : progressMeasures.entrySet()) {
+            progressMeasuresString.append(progressMeasureAtVertex.getKey()).append(" : ");
+            if (Objects.equals(progressMeasureAtVertex.getValue(), INFINITY)) {
                 progressMeasuresString.append("Infinity");
             } else {
-                progressMeasuresString.append(progressMeasures.get(vertex));
+                progressMeasuresString.append(progressMeasureAtVertex.getValue());
             }
             progressMeasuresString.append("\n");
         }

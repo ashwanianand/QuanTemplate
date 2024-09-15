@@ -9,7 +9,7 @@
 
 package com.energygamessolver.solvers;
 
-import com.energygamessolver.EnergyGameGraph;
+import com.energygamessolver.games.EnergyGameGraph;
 import com.energygamessolver.MemorylessStrategy;
 import com.energygamessolver.Player;
 import com.energygamessolver.ProgressMeasure;
@@ -38,14 +38,15 @@ import java.util.stream.IntStream;
  *      (it is not needed, if the progress measure is computed once already).
  */
 public class StandardEnergySolver {
-    private final EnergyGameGraph energyGameGraph;
-    private MemorylessStrategy currentStrategy;
+    protected final EnergyGameGraph energyGameGraph;
     @Getter
-    private ProgressMeasure progressMeasure;
+    protected MemorylessStrategy energyStrategy;
+    @Getter
+    protected ProgressMeasure progressMeasure;
 
-    private final ArrayList<Integer> incorrectVertices;
-    private final HashMap<Integer, Integer> incorrectEdgesFromVertexCount;
-    private final HashMap<Integer, ArrayList<Integer>> incorrectEdgesFromVertexList;
+    protected final ArrayList<Integer> incorrectVertices;
+    protected final HashMap<Integer, Integer> incorrectEdgesFromVertexCount;
+    protected final HashMap<Integer, ArrayList<Integer>> incorrectEdgesFromVertexList;
 
     /**
      * Constructor for the StandardEnergySolver class.
@@ -69,7 +70,7 @@ public class StandardEnergySolver {
      * @return
      *       a memoryless strategy for the player
      */
-    public MemorylessStrategy solveForPlayer(Player player) {
+    public ArrayList<Integer> solveForPlayer(Player player) {
 
         // Initialize all the variables
         initialize(player);
@@ -98,7 +99,7 @@ public class StandardEnergySolver {
         // Make the strategy well-defined based on the progress measure
         makeStrategyWellDefined();
 
-        return currentStrategy;
+        return getWinningRegion(player);
     }
 
     /**
@@ -107,7 +108,7 @@ public class StandardEnergySolver {
      * @param player
      *       the player for which the solver needs to output the strategy
      */
-    private void initialize(Player player) {
+    protected void initialize(Player player) {
 
         ArrayList<Integer> verticesOwnedByPlayer = energyGameGraph.getVerticesOwnedByPlayer(player);
         Integer numVertices = energyGameGraph.getNumVertices();
@@ -115,7 +116,7 @@ public class StandardEnergySolver {
         // Initialize the progress measure and the strategy
         progressMeasure = new ProgressMeasure(numVertices,
                 (energyGameGraph.getMaxEnergy() * energyGameGraph.getNumVertices()) + 1);
-        currentStrategy = new MemorylessStrategy(numVertices, player, verticesOwnedByPlayer);
+        energyStrategy = new MemorylessStrategy(numVertices, player, verticesOwnedByPlayer);
 
         // Find the initial set of vertices that need value recomputation
         IntStream.range(0, energyGameGraph.getNumVertices() + 1).forEach(vertex -> {
@@ -134,7 +135,7 @@ public class StandardEnergySolver {
      * @param vertex
      *       the vertex that has been corrected
      */
-    private void updateIncorrectVertices(Integer vertex) {
+    protected void updateIncorrectVertices(Integer vertex) {
         // Remove the vertex from the list of incorrect vertices
         incorrectVertices.remove(vertex);
         // Set the number of incorrect outgoing edges from the vertex to 0
@@ -147,7 +148,8 @@ public class StandardEnergySolver {
             // if the incoming vertex needs recomputation
             if (!isEdgeCorrect(incomingVertex, vertex)) {
                 // Increase the count of incorrect outgoing edges from the incoming vertex
-                incorrectEdgesFromVertexCount.put(incomingVertex, incorrectEdgesFromVertexCount.get(incomingVertex) + 1);
+                incorrectEdgesFromVertexCount.put(incomingVertex,
+                        incorrectEdgesFromVertexCount.get(incomingVertex) + 1);
                 // Add the edge to the list of incorrect vertices from the incoming vertex
                 incorrectEdgesFromVertexList.get(incomingVertex).add(vertex);
                 // Mark the incoming vertex as incorrect
@@ -166,7 +168,7 @@ public class StandardEnergySolver {
      * @param vertex
      *      the vertex to be marked as incorrect
      */
-    private void markVertexIncorrect(Integer vertex) {
+    protected void markVertexIncorrect(Integer vertex) {
         incorrectVertices.add(vertex);
     }
 
@@ -178,7 +180,7 @@ public class StandardEnergySolver {
      * @param incorrectEdges
      *    the list of incorrect edges from the vertex
      */
-    private void markVertexIncorrect(Integer vertex, ArrayList<Integer> incorrectEdges) {
+    protected void markVertexIncorrect(Integer vertex, ArrayList<Integer> incorrectEdges) {
         // Check whether the vertex is incorrect based on the list of incorrect edges
         if (!isVertexCorrect(vertex, incorrectEdges)) {
             markVertexIncorrect(vertex);
@@ -195,7 +197,7 @@ public class StandardEnergySolver {
      *     the list of incorrect edges from the vertex
      * @return true if the vertex is correct, false otherwise
      */
-    private Boolean isVertexCorrect(Integer vertex, ArrayList<Integer> incorrectEdges) {
+    protected Boolean isVertexCorrect(Integer vertex, ArrayList<Integer> incorrectEdges) {
         if (energyGameGraph.getOwner(vertex) == Player.MIN) {
             return incorrectEdges.size() != energyGameGraph.outNeighbors(vertex).size();
         } else {
@@ -213,7 +215,7 @@ public class StandardEnergySolver {
      *   the target vertex of the edge
      * @return true if the edge is correct, false otherwise
      */
-    private Boolean isEdgeCorrect(Integer sourceVertex, Integer targetVertex) {
+    protected Boolean isEdgeCorrect(Integer sourceVertex, Integer targetVertex) {
         return Objects.equals(progressMeasure.getValueForVertex(sourceVertex),
                 calculateValueForEdge(sourceVertex, targetVertex));
     }
@@ -225,7 +227,7 @@ public class StandardEnergySolver {
      *    the vertex for which the list of incorrect edges is to be found
      * @return the list of incorrect edges from the vertex
      */
-    private ArrayList<Integer> findIncorrectEdges(Integer vertex) {
+    protected ArrayList<Integer> findIncorrectEdges(Integer vertex) {
         ArrayList<Integer> incorrectEdges = new ArrayList<>();
         ArrayList<Integer> outgoingVertices = new ArrayList<>(energyGameGraph.outNeighbors(vertex).keySet());
         // If there are no outgoing edges from the vertex, it has no incorrect edges
@@ -251,7 +253,7 @@ public class StandardEnergySolver {
      * @return
      *  the new outgoing vertex for the vertex
      */
-    private Integer updateProgressMeasure(Integer vertex) {
+    protected Integer updateProgressMeasure(Integer vertex) {
         // Assume that the vertex is incorrect
         Pair<Integer, Integer> newValue = calculateValueForVertex(vertex);
         progressMeasure.updateProgressMeasure(vertex, newValue.getValue0());
@@ -276,9 +278,9 @@ public class StandardEnergySolver {
         Integer newValue = null;
         Integer newOutgoingVertex = null;
 
-        if (currentStrategy.getOutgoingVertex(vertex) != null) {
-            newValue = calculateValueForEdge(vertex, currentStrategy.getOutgoingVertex(vertex));
-            newOutgoingVertex = currentStrategy.getOutgoingVertex(vertex);
+        if (energyStrategy.getOutgoingVertex(vertex) != null) {
+            newValue = calculateValueForEdge(vertex, energyStrategy.getOutgoingVertex(vertex));
+            newOutgoingVertex = energyStrategy.getOutgoingVertex(vertex);
         }
 
         if (energyGameGraph.getOwner(vertex) == Player.MAX) {
@@ -319,7 +321,7 @@ public class StandardEnergySolver {
      * @return
      *     the value of the edge
      */
-    private Integer calculateValueForEdge(Integer sourceVertex, Integer targetVertex) {
+    protected Integer calculateValueForEdge(Integer sourceVertex, Integer targetVertex) {
         // delta(value of target vertex v, weight on edge w) = max(v - w, 0)
         // Limit the value to INFINITY by taking the minimum of the value and INFINITY.
         return Math.min(
@@ -335,8 +337,8 @@ public class StandardEnergySolver {
      * @param outgoingVertex
      *      the new outgoing vertex for the vertex
      */
-    private void updateStrategy(Integer vertex, Integer outgoingVertex) {
-        currentStrategy.updateStrategy(vertex, outgoingVertex);
+    protected void updateStrategy(Integer vertex, Integer outgoingVertex) {
+        energyStrategy.updateStrategy(vertex, outgoingVertex);
     }
 
     /**
@@ -345,7 +347,7 @@ public class StandardEnergySolver {
      * does not define an outgoing edge, the method finds an optimal outgoing vertex
      */
     public void makeStrategyWellDefined() {
-        Pair<Boolean, ArrayList<Integer>> isStrategyWellDefined = currentStrategy.isStrategyWellDefined();
+        Pair<Boolean, ArrayList<Integer>> isStrategyWellDefined = energyStrategy.isStrategyWellDefined();
         if (!isStrategyWellDefined.getValue0()) {
             for (Integer vertex : isStrategyWellDefined.getValue1()) {
                 Integer newOutgoingVertex = findOptimalOutgoingVertex(vertex);
@@ -365,7 +367,7 @@ public class StandardEnergySolver {
      * @return
      *      the optimal outgoing vertex for the vertex
      */
-    private Integer findOptimalOutgoingVertex(Integer vertex) {
+    protected Integer findOptimalOutgoingVertex(Integer vertex) {
         // Find any outgoing vertex that makes value of the vertex equal to the value of the edge to the outgoing vertex
         for (Integer outgoingVertex : energyGameGraph.outNeighbors(vertex).keySet()) {
             if (Objects.equals(progressMeasure.getValueForVertex(vertex),
@@ -374,6 +376,30 @@ public class StandardEnergySolver {
             }
         }
         return -1;
+    }
+
+    /**
+     * Method to get the winning region for a player.
+     * Computes the winning region for the player based on the progress measure.
+     * If a vertex has value less than INFINITY, it is in the winning region of the MIN player.
+     * Otherwise, it is in the winning region of the MAX player.
+     * @param player
+     *     the player for which the winning region is to be found
+     * @return
+     *    the list of vertices in the graph that are in the winning region of the player
+     */
+    public ArrayList<Integer> getWinningRegion(Player player) {
+        ArrayList<Integer> minWinningRegion = new ArrayList<>();
+        ArrayList<Integer> maxWinningRegion = new ArrayList<>();
+        IntStream.range(0, energyGameGraph.getNumVertices() + 1).forEach(vertex -> {
+            if (progressMeasure.getValueForVertex(vertex) < progressMeasure.getINFINITY()) {
+                minWinningRegion.add(vertex);
+            } else {
+                maxWinningRegion.add(vertex);
+            }
+
+        });
+        return player == Player.MIN ? minWinningRegion : maxWinningRegion;
     }
 
 }

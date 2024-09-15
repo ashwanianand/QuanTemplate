@@ -4,8 +4,9 @@
  * Created by Ashwani Anand
  */
 
-package com.energygamessolver;
+package com.energygamessolver.games;
 
+import com.energygamessolver.Player;
 import org.javatuples.Triplet;
 
 import java.util.ArrayList;

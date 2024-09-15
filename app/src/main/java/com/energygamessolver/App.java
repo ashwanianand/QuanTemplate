@@ -4,7 +4,18 @@
 package com.energygamessolver;
 
 
+import com.energygamessolver.games.EnergyGameGraph;
+import com.energygamessolver.solvers.PermissiveEnergySolver;
 import com.energygamessolver.solvers.StandardEnergySolver;
+import com.energygamessolver.translator.EnergyGameTranslator;
+import org.antlr.v4.runtime.CharStream;
+import org.antlr.v4.runtime.CharStreams;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class App {
     /*
@@ -48,7 +59,70 @@ public class App {
         System.out.println(solver.getProgressMeasure());
         System.out.println(solver.solveForPlayer(Player.MAX));
         System.out.println(solver.getProgressMeasure());
+        System.out.println(solver.getWinningRegion(Player.MIN));
+        System.out.println(solver.getWinningRegion(Player.MAX));
 
+
+        System.out.println("Solving permissively");
+
+        PermissiveEnergySolver permissiveEnergySolver = new PermissiveEnergySolver(energyGameGraph);
+        System.out.println(permissiveEnergySolver.solveForPlayer(Player.MIN));
+        System.out.println(permissiveEnergySolver.getPermissiveProgressMeasure());
+        System.out.println(permissiveEnergySolver.getPermissiveEnergyStrategy());
+
+        System.out.println("Solving permissively for MAX");
+        System.out.println(permissiveEnergySolver.solveForPlayer(Player.MAX));
+        System.out.println(permissiveEnergySolver.getPermissiveProgressMeasure());
+        System.out.println(permissiveEnergySolver.getPermissiveEnergyStrategy());
+
+
+
+        System.out.println("Big game:");
+        testEnergySolvers();
+
+//        permissiveEnergyStrategy();
+    }
+
+    public static void permissiveEnergyStrategy() {
+
+        PermissiveEnergyStrategy permissiveEnergyStrategy = new PermissiveEnergyStrategy(
+                3, Player.MAX, new ArrayList<>(List.of(0, 2)));
+        System.out.println(permissiveEnergyStrategy);
+        Integer infinity = 5;
+        HashMap<Integer, HashMap<Integer, Integer>> activationEnergyOfEdges = new HashMap<>();
+        activationEnergyOfEdges.put(0, new HashMap<>(Map.of(1, 0, 2,5)));
+        activationEnergyOfEdges.put(1, new HashMap<>(Map.of(0, 3, 2,3)));
+        activationEnergyOfEdges.put(2, new HashMap<>(Map.of(0, 3, 1,2)));
+        activationEnergyOfEdges.put(3, new HashMap<>(Map.of(0, 5, 1,5)));
+        permissiveEnergyStrategy.computePermissiveEnergyStrategy(activationEnergyOfEdges, infinity);
+        System.out.println(permissiveEnergyStrategy);
+    }
+
+    public static void testEnergySolvers() {
+        Runtime runtime = Runtime.getRuntime();
+        long usedMemoryBefore = runtime.totalMemory() - runtime.freeMemory();
+        System.out.println("Used Memory before " + usedMemoryBefore);
+        CharStream input = null;
+        try {
+            input = CharStreams.fromFileName("app/src/test/resources/energyGame.mpg");
+        } catch (IOException e) {
+            // Handle the exception here
+            System.out.println("File not found");
+            e.printStackTrace();
+        }
+        EnergyGameGraph gameGraph = new EnergyGameTranslator().translateEnergyGame(input);
+
+        StandardEnergySolver solver = new StandardEnergySolver(gameGraph);
+
+        long usedMemoryAfterStandardComputation = runtime.totalMemory() - runtime.freeMemory();
+
+        System.out.println("Memory increased:" + (usedMemoryAfterStandardComputation-usedMemoryBefore));
+
+        PermissiveEnergySolver permissiveEnergySolver = new PermissiveEnergySolver(gameGraph);
+        assert solver.solveForPlayer(Player.MIN).equals(permissiveEnergySolver.solveForPlayer(Player.MIN));
+        assert solver.solveForPlayer(Player.MAX).equals(permissiveEnergySolver.solveForPlayer(Player.MAX));
+        long usedMemoryAfter = runtime.totalMemory() - runtime.freeMemory();
+        System.out.println("Memory increased:" + (usedMemoryAfter-usedMemoryAfterStandardComputation));
 
     }
 }

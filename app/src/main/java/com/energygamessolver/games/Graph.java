@@ -4,7 +4,7 @@
  * Created by Ashwani Anand
  */
 
-package com.energygamessolver;
+package com.energygamessolver.games;
 
 import lombok.Getter;
 import org.javatuples.Triplet;

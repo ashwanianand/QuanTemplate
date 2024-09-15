@@ -7,7 +7,7 @@
 
 package com.energygamessolver.translator;
 
-import com.energygamessolver.EnergyGameGraph;
+import com.energygamessolver.games.EnergyGameGraph;
 import com.energygamessolver.Player;
 import com.parser.generated.MpgGrammarBaseVisitor;
 import com.parser.generated.MpgGrammarLexer;
@@ -62,7 +62,7 @@ public class EnergyGameTranslator extends MpgGrammarBaseVisitor<EnergyGameGraph>
     public EnergyGameGraph visitMpgFile(MpgGrammarParser.MpgFileContext ctx) {
 
         int numVertices;
-
+        System.out.println("Parsing the input file...");
         // If the context has no child, it means that the input file is empty.
         if (ctx.getChildCount() - 1 == 0) {
             logger.severe("The input file is empty.");

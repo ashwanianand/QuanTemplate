@@ -1,5 +1,6 @@
-package com.energygamessolver;
+package com.energygamessolver.games;
 
+import com.energygamessolver.Player;
 import com.energygamessolver.translator.EnergyGameTranslator;
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.CharStreams;
@@ -14,7 +15,7 @@ public class TranslationTests {
 
         CharStream input = null;
         try {
-            input = CharStreams.fromFileName("src/test/antlr/sampleFileCorrect.mpg");
+            input = CharStreams.fromFileName("src/test/resources/sampleFileCorrect.mpg");
         } catch (IOException e) {
             // Handle the exception here
             System.out.println("File not found");
