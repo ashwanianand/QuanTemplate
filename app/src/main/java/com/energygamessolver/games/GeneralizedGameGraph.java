@@ -190,13 +190,7 @@ public class GeneralizedGameGraph extends GeneralizedGraph {
         for (int i = 0; i <= numVertices; i++) {
             if (outNeighbors.containsKey(i)) {
                 sb.append(i).append(" ").append(getOwner(i)).append(" ");
-                HashMap<Integer, MultiLabel> neighbors = outNeighbors.get(i);
-                for (Map.Entry<Integer, MultiLabel> entry : neighbors.entrySet()) {
-                    // if it is the last entry, do not add a comma and space
-                    sb.append(entry.getKey()).append(":").append(entry.getValue()).append(", ");
-                }
-                // TODO: May remove the last comma and space later
-                sb.append(";\n");
+                super.edgesFromVertex(i);
             }
         }
         return sb.toString();

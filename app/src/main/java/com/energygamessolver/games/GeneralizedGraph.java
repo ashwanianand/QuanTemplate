@@ -210,15 +210,21 @@ public abstract class GeneralizedGraph {
         for (int i = 0; i <= numVertices; i++) {
             if (outNeighbors.containsKey(i)) {
                 sb.append(i).append(" -> ");
-                HashMap<Integer, MultiLabel> neighbors = outNeighbors.get(i);
-                for (Map.Entry<Integer, MultiLabel> entry : neighbors.entrySet()) {
-                    sb.append(entry.getKey()).append(":").append(entry.getValue()).append(", ");
-                }
-                // TODO: May remove the last comma and space later
-                sb.append(";\n");
+                sb.append(edgesFromVertex(i));
             }
         }
         return sb.toString();
+    }
+
+    public StringBuilder edgesFromVertex(Integer i) {
+        StringBuilder sb = new StringBuilder();
+        HashMap<Integer, MultiLabel> neighbors = outNeighbors.get(i);
+        for (Map.Entry<Integer, MultiLabel> entry : neighbors.entrySet()) {
+            sb.append(entry.getKey()).append(":").append(entry.getValue()).append(", ");
+        }
+        // TODO: May remove the last comma and space later
+        sb.append(";\n");
+        return sb;
     }
 
 }
