@@ -29,6 +29,8 @@ import java.util.Map;
 public abstract class GeneralizedGraph {
     @Getter
     protected Integer numVertices; // number of vertices in the graph
+    private Integer numEnergy;
+    private Integer numParity;
     protected final HashMap<Integer, HashMap<Integer, MultiLabel>> outNeighbors; // out neighbors of each vertex,
                                                                                 // with the weight of the edge
     protected final HashMap<Integer, HashMap<Integer, MultiLabel>> inNeighbors; // in neighbors of each vertex
@@ -42,6 +44,8 @@ public abstract class GeneralizedGraph {
         this.numVertices = -1;
         this.outNeighbors = new HashMap<>();
         this.inNeighbors = new HashMap<>();
+        numEnergy = 0;
+        numParity = 0;
     }
 
 
@@ -56,6 +60,8 @@ public abstract class GeneralizedGraph {
         if (numVertices < 0) {
             throw new IllegalArgumentException("Number of vertices cannot be negative");
         }
+        numEnergy = 0;
+        numParity = 0;
         this.numVertices = numVertices;
         this.outNeighbors = new HashMap<>();
         this.inNeighbors = new HashMap<>();
@@ -70,11 +76,16 @@ public abstract class GeneralizedGraph {
      * Creates a graph with **numVertices + 1** many vertices and the edges given in the list.
      * Vertex enumeration starts from 0.
      */
-    protected GeneralizedGraph(Integer numVertices, ArrayList<Triplet<Integer, Integer, MultiLabel>> edges) {
+    protected GeneralizedGraph(Integer numVertices,
+                               Integer numEnergy,
+                               Integer numParity,
+                               ArrayList<Triplet<Integer, Integer, MultiLabel>> edges) {
         if (numVertices < 0) {
             throw new IllegalArgumentException("Number of vertices cannot be negative");
         }
         this.numVertices = numVertices;
+        this.numEnergy = numEnergy;
+        this.numParity = numParity;
         this.outNeighbors = new HashMap<>();
         this.inNeighbors = new HashMap<>();
         // Ensure that the outNeighbors and inNeighbors are initialized for all vertices
@@ -114,6 +125,10 @@ public abstract class GeneralizedGraph {
         } else if (v < 0 || v > numVertices) {
             throw new IllegalArgumentException("Vertex v is out of bounds");
         } else {
+            if (w.size() != numEnergy + numParity) {
+                throw new IllegalArgumentException("The label is not of the correct size");
+            }
+
             if (!outNeighbors.containsKey(u)) {
                 outNeighbors.put(u, new HashMap<>(Map.of(v, w)));
             } else {
@@ -199,6 +214,16 @@ public abstract class GeneralizedGraph {
         }
     }
 
+    public void addEnergy() {
+        numEnergy++;
+        //TODO: finish this to add another energy coordinate to the labels
+    }
+
+    public void addParity() {
+        numParity++;
+        //TODO: finish this
+    }
+
     /**
      * toString method to print the graph
      * @return a string representation of the graph
@@ -227,4 +252,18 @@ public abstract class GeneralizedGraph {
         return sb;
     }
 
+    protected Integer getMaxLabel(int i) {
+        int max = 0;
+        for (int j = 0; j <= numVertices; j++) {
+            if (outNeighbors.containsKey(j)) {
+                HashMap<Integer, MultiLabel> neighbors = outNeighbors.get(j);
+                for (Map.Entry<Integer, MultiLabel> entry : neighbors.entrySet()) {
+                    if (entry.getValue().getLabel(i) > max) {
+                        max = entry.getValue().getLabel(i);
+                    }
+                }
+            }
+        }
+        return max;
+    }
 }

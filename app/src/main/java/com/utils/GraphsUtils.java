@@ -1,8 +1,13 @@
 package com.utils;
 
+import com.energygamessolver.games.EnergyParityGameGraph;
+import com.energygamessolver.games.MultiLabel;
+import com.energygamessolver.games.ParityGameGraph;
 import org.javatuples.Pair;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Map;
 
 public final class GraphsUtils {
 
@@ -25,4 +30,57 @@ public final class GraphsUtils {
         }
         return new Pair<>(true, -1);
     }
+
+    public static ArrayList<Integer> getDistinctParityValues(ParityGameGraph parityGameGraph) {
+        ArrayList<Integer> distinctParityValues = new ArrayList<>();
+        for (int i = 0; i <= parityGameGraph.getNumVertices(); i++) {
+            for (Map.Entry<Integer, Integer> entry : parityGameGraph.getOutNeighbors(i).entrySet()) {
+                Integer priority = entry.getValue();
+                if (!distinctParityValues.contains(priority)) {
+                    distinctParityValues.add(priority);
+                }
+            }
+        }
+        distinctParityValues.sort(Integer::compareTo);
+        return distinctParityValues;
+    }
+
+    public static ArrayList<Integer> getDistinctParityValues(EnergyParityGameGraph energyParityGameGraph) {
+        ArrayList<Integer> distinctParityValues = new ArrayList<>();
+        for (int i = 0; i <= energyParityGameGraph.getNumVertices(); i++) {
+            for (Map.Entry<Integer, MultiLabel> entry : energyParityGameGraph.getOutNeighbors(i).entrySet()) {
+                Integer priority = entry.getValue().getLabel(1);
+                if (!distinctParityValues.contains(priority)) {
+                    distinctParityValues.add(priority);
+                }
+            }
+        }
+        distinctParityValues.sort(Integer::compareTo);
+        return distinctParityValues;
+    }
+
+
+    public static HashMap<Integer, Integer> getNewPriorityMap(ArrayList<Integer> distinctParityValues) {
+        Integer reducedParity = 0;
+        boolean wasLastEven = true;
+        HashMap<Integer, Integer> newPriorityMap = new HashMap<>();
+        for (Integer priority : distinctParityValues) {
+            if (priority % 2 == 0) {
+                if (!wasLastEven) {
+                    reducedParity++;
+                    wasLastEven = true;
+                }
+            } else {
+                if (wasLastEven) {
+                    reducedParity++;
+                    wasLastEven = false;
+                }
+
+            }
+
+            newPriorityMap.put(priority, reducedParity);
+        }
+        return newPriorityMap;
+    }
+
 }

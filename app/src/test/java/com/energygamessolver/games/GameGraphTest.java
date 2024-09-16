@@ -144,4 +144,36 @@ class GameGraphTest {
         assertEquals(graph.getEnergy(0, 1), 1, "energy of edge 0->1 should be 1");
         assertEquals(graph.getEnergy(1, 0), 2, "energy of edge 1->0 should be 2");
     }
+
+
+    @Test
+    void testParityReductionInParityGameGraph() {
+        HashMap<Integer, Player> ownership = new HashMap<>();
+        ownership.put(0, Player.MAX);
+        ownership.put(1, Player.MIN);
+        ownership.put(2, Player.MAX);
+        ParityGameGraph graph = new ParityGameGraph(2, ownership);
+        graph.addEdge(0, 1, 0);
+        graph.addEdge(1, 0, 8);
+
+        graph.reduceParity();
+
+        assertEquals(graph.getPriority(0, 1), 0, "priority of edge 0->1 should be 0");
+        assertEquals(graph.getPriority(1, 0), 0, "priority of edge 1->0 should be 0");
+
+        graph.addEdge(2, 1, 7);
+
+        graph.reduceParity();
+        assertEquals(graph.getPriority(2, 1), 1, "priority of edge 2->1 should be 1");
+
+        graph.addEdge(1, 2, 3);
+        graph.addEdge(0, 2, 1);
+        graph.addEdge(2, 0, 2);
+
+        graph.reduceParity();
+        assertEquals(graph.getPriority(1, 2), 3, "priority of edge 1->2 should be 1");
+        assertEquals(graph.getPriority(0, 2), 1, "priority of edge 0->2 should be 0");
+        assertEquals(graph.getPriority(2, 0), 2, "priority of edge 2->0 should be 0");
+
+    }
 }

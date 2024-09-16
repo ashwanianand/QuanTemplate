@@ -27,8 +27,6 @@ import static com.utils.GraphsUtils.isMapTotal;
  */
 public class GeneralizedGameGraph extends GeneralizedGraph {
     private final HashMap<Integer, Player> ownership;
-    private Integer numEnergy;
-    private Integer numParity;
 
 
 
@@ -39,8 +37,6 @@ public class GeneralizedGameGraph extends GeneralizedGraph {
     public GeneralizedGameGraph() {
         super();
         ownership = new HashMap<>();
-        numEnergy = 0;
-        numParity = 0;
     }
 
 
@@ -56,8 +52,6 @@ public class GeneralizedGameGraph extends GeneralizedGraph {
      */
     public GeneralizedGameGraph(Integer numVertices, HashMap<Integer, Player> ownership) {
         super(numVertices);
-        numEnergy = 0;
-        numParity = 0;
         Pair<Boolean, Integer> isTotal = isMapTotal(numVertices, ownership);
         if (!isTotal.getValue0() && numVertices != 0) {
             throw new IllegalArgumentException("Ownership map is not total. Ensure that all vertices have an owner. " +
@@ -84,9 +78,7 @@ public class GeneralizedGameGraph extends GeneralizedGraph {
                                 Integer numEnergy,
                                 Integer numParity,
                                 ArrayList<Triplet<Integer, Integer, MultiLabel>> edges) {
-        super(numVertices, edges);
-        this.numEnergy = numEnergy;
-        this.numParity = numParity;
+        super(numVertices, numEnergy, numParity, edges);
         Pair<Boolean, Integer> isTotal = isMapTotal(numVertices, ownership);
         if (!isTotal.getValue0()) {
             throw new IllegalArgumentException("Ownership map is not total. Ensure that all vertices have an owner. " +
@@ -133,16 +125,6 @@ public class GeneralizedGameGraph extends GeneralizedGraph {
         ownership.put(numVertices, p);
     }
 
-    public void addEnergy() {
-        numEnergy++;
-        //TODO: finish this
-    }
-
-    public void addParity() {
-        numParity++;
-        //TODO: finish this
-    }
-
     /**
      * This method returns the energy of an edge.
      * @param u
@@ -171,13 +153,21 @@ public class GeneralizedGameGraph extends GeneralizedGraph {
     }
 
     public EnergyGameGraph getEnergyGameGraph(int index) {
+        return new EnergyGameGraph(numVertices, ownership, getEdgesForObjective(index));
+    }
+
+    public ParityGameGraph getParityGameGraph(int index) {
+        return new ParityGameGraph(numVertices, ownership, getEdgesForObjective(index));
+    }
+
+    public ArrayList<Triplet<Integer, Integer, Integer>> getEdgesForObjective(int index) {
         ArrayList<Triplet<Integer, Integer, Integer>> edges = new ArrayList<>();
         for (Map.Entry<Integer, HashMap<Integer, MultiLabel>> entry : outNeighbors.entrySet()) {
             for (Map.Entry<Integer, MultiLabel> edge : entry.getValue().entrySet()) {
                 edges.add(new Triplet<>(entry.getKey(), edge.getKey(), edge.getValue().getLabel(index)));
             }
         }
-        return new EnergyGameGraph(numVertices, ownership, edges);
+        return edges;
     }
 
     /**

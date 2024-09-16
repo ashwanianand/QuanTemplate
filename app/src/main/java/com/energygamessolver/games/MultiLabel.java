@@ -41,6 +41,10 @@ public class MultiLabel {
         }
     }
 
+    public Integer size(){
+        return labels.size();
+    }
+
     @Override
     public String toString() {
         // return string with : between every element of the arraylist

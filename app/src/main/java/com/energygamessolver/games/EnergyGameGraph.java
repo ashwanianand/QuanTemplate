@@ -111,12 +111,7 @@ public class EnergyGameGraph extends GameGraph {
         for (int i = 0; i <= numVertices; i++) {
             if (outNeighbors.containsKey(i)) {
                 sb.append(i).append(" ").append(getOwner(i)).append(" ");
-                HashMap<Integer, Integer> neighbors = outNeighbors.get(i);
-                for (Map.Entry<Integer, Integer> entry : neighbors.entrySet()) {
-                    sb.append(entry.getKey()).append(":").append(entry.getValue()).append(", ");
-                }
-                // TODO: May remove the last comma and space later
-                sb.append(";\n");
+                sb.append(edgesFromVertex(i));
             }
         }
         return sb.toString();

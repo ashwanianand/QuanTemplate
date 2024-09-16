@@ -59,6 +59,7 @@ public abstract class Graph {
         this.numVertices = numVertices;
         this.outNeighbors = new HashMap<>();
         this.inNeighbors = new HashMap<>();
+        initializeGraph(numVertices);
     }
 
     /**
@@ -78,12 +79,16 @@ public abstract class Graph {
         this.outNeighbors = new HashMap<>();
         this.inNeighbors = new HashMap<>();
         // Ensure that the outNeighbors and inNeighbors are initialized for all vertices
+        initializeGraph(numVertices);
+        for (Triplet<Integer, Integer, Integer> edge : edges) {
+            addEdge(edge.getValue0(), edge.getValue1(), edge.getValue2());
+        }
+    }
+
+    private void initializeGraph(Integer numVertices) {
         for (int i = 0; i <= numVertices; i++) {
             outNeighbors.put(i, new HashMap<>());
             inNeighbors.put(i, new HashMap<>());
-        }
-        for (Triplet<Integer, Integer, Integer> edge : edges) {
-            addEdge(edge.getValue0(), edge.getValue1(), edge.getValue2());
         }
     }
 
@@ -229,15 +234,23 @@ public abstract class Graph {
         for (int i = 0; i <= numVertices; i++) {
             if (outNeighbors.containsKey(i)) {
                 sb.append(i).append(" -> ");
-                HashMap<Integer, Integer> neighbors = outNeighbors.get(i);
-                for (Map.Entry<Integer, Integer> entry : neighbors.entrySet()) {
-                    sb.append(entry.getKey()).append(":").append(entry.getValue()).append(", ");
-                }
-                // TODO: May remove the last comma and space later
-                sb.append(";\n");
+                sb.append(edgesFromVertex(i));
             }
         }
         return sb.toString();
+    }
+
+
+
+    public StringBuilder edgesFromVertex(Integer i) {
+        StringBuilder sb = new StringBuilder();
+        HashMap<Integer, Integer> neighbors = outNeighbors.get(i);
+        for (Map.Entry<Integer, Integer> entry : neighbors.entrySet()) {
+            sb.append(entry.getKey()).append(":").append(entry.getValue()).append(", ");
+        }
+        // TODO: May remove the last comma and space later
+        sb.append(";\n");
+        return sb;
     }
 
     /**
