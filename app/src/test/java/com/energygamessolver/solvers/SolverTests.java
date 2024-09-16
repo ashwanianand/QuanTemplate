@@ -10,7 +10,8 @@ package com.energygamessolver.solvers;
 
 import com.energygamessolver.Player;
 import com.energygamessolver.games.EnergyGameGraph;
-import com.energygamessolver.translator.EnergyGameTranslator;
+import com.energygamessolver.games.GeneralizedGameGraph;
+import com.energygamessolver.translator.GeneralizedGameTranslator;
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.CharStreams;
 import org.junit.jupiter.api.Test;
@@ -64,13 +65,15 @@ public class SolverTests {
             System.out.println("File not found");
             e.printStackTrace();
         }
-        EnergyGameGraph gameGraph = new EnergyGameTranslator().translateEnergyGame(input);
+        GeneralizedGameGraph gameGraph = new GeneralizedGameTranslator().translateGeneralizedGame(input);
+
+        EnergyGameGraph energyGameGraph = gameGraph.getEnergyGameGraph(0);
         System.out.println("graph created");
 
-        StandardEnergySolver solver = new StandardEnergySolver(gameGraph);
+        StandardEnergySolver solver = new StandardEnergySolver(energyGameGraph);
         System.out.println("standard");
 
-        PermissiveEnergySolver permissiveEnergySolver = new PermissiveEnergySolver(gameGraph);
+        PermissiveEnergySolver permissiveEnergySolver = new PermissiveEnergySolver(energyGameGraph);
         System.out.println("permissive");
         assert solver.solveForPlayer(Player.MIN).equals(permissiveEnergySolver.solveForPlayer(Player.MIN));
         System.out.println("asserted");

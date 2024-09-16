@@ -5,9 +5,10 @@ package com.energygamessolver;
 
 
 import com.energygamessolver.games.EnergyGameGraph;
+import com.energygamessolver.games.GeneralizedGameGraph;
 import com.energygamessolver.solvers.PermissiveEnergySolver;
 import com.energygamessolver.solvers.StandardEnergySolver;
-import com.energygamessolver.translator.EnergyGameTranslator;
+import com.energygamessolver.translator.GeneralizedGameTranslator;
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.CharStreams;
 
@@ -104,21 +105,24 @@ public class App {
         System.out.println("Used Memory before " + usedMemoryBefore);
         CharStream input = null;
         try {
-            input = CharStreams.fromFileName("app/src/test/resources/energyGame.mpg");
+            input = CharStreams.fromFileName("app/src/test/resources/sampleEnergyParity.epg");
         } catch (IOException e) {
             // Handle the exception here
             System.out.println("File not found");
             e.printStackTrace();
         }
-        EnergyGameGraph gameGraph = new EnergyGameTranslator().translateEnergyGame(input);
+        GeneralizedGameGraph gameGraph = new GeneralizedGameTranslator().translateGeneralizedGame(input);
 
-        StandardEnergySolver solver = new StandardEnergySolver(gameGraph);
+        EnergyGameGraph energyGameGraph = gameGraph.getEnergyGameGraph(0);
+
+
+        StandardEnergySolver solver = new StandardEnergySolver(energyGameGraph);
 
         long usedMemoryAfterStandardComputation = runtime.totalMemory() - runtime.freeMemory();
 
         System.out.println("Memory increased:" + (usedMemoryAfterStandardComputation-usedMemoryBefore));
 
-        PermissiveEnergySolver permissiveEnergySolver = new PermissiveEnergySolver(gameGraph);
+        PermissiveEnergySolver permissiveEnergySolver = new PermissiveEnergySolver(energyGameGraph);
         assert solver.solveForPlayer(Player.MIN).equals(permissiveEnergySolver.solveForPlayer(Player.MIN));
         assert solver.solveForPlayer(Player.MAX).equals(permissiveEnergySolver.solveForPlayer(Player.MAX));
         long usedMemoryAfter = runtime.totalMemory() - runtime.freeMemory();
