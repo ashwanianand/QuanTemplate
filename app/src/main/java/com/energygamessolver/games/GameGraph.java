@@ -37,6 +37,11 @@ public class GameGraph extends Graph{
         ownership = new HashMap<>();
     }
 
+    public GameGraph(GameGraph gameGraph) {
+        super(gameGraph);
+        ownership = new HashMap<>(gameGraph.ownership);
+    }
+
     /**
      * Constructor for the GameGraph class
      * @param numVertices

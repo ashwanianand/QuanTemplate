@@ -9,6 +9,7 @@ import com.energygamessolver.games.GeneralizedGameGraph;
 import com.energygamessolver.solvers.PermissiveEnergySolver;
 import com.energygamessolver.solvers.StandardEnergySolver;
 import com.energygamessolver.translator.GeneralizedGameTranslator;
+import com.utils.GraphsUtils;
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.CharStreams;
 
@@ -32,15 +33,6 @@ public class App {
     public static void main(String[] args) {
 
         System.out.println(new App().getGreeting());
-
-//        GameGraph graph = new GameGraph();
-//        graph.addVertex(Player.MAX);
-//        graph.addVertex(Player.MIN);
-//        graph.addVertex(Player.MAX);
-//        graph.addEdge(0, 1, 1);
-//        graph.addEdge(1, 0, 1);
-//        graph.addEdge(1, 2, 1);
-//        System.out.println(graph);
 
 
         EnergyGameGraph energyGameGraph = new EnergyGameGraph();
@@ -78,8 +70,17 @@ public class App {
 
 
 
-        System.out.println("Big game:");
-        testEnergySolvers();
+        System.out.println("Predecessor:");
+        System.out.println(GraphsUtils.predecessor(energyGameGraph, new ArrayList<>(List.of(0, 2)), Player.MIN));
+        System.out.println("Attractor:");
+        System.out.println(GraphsUtils.attractor(energyGameGraph, new ArrayList<>(List.of(0, 2)), Player.MIN));
+
+        GraphsUtils.subgraph(energyGameGraph, new ArrayList<>(List.of(0, 2)));
+        System.out.println(energyGameGraph);
+
+//        testEnergySolvers();
+
+
 
 //        permissiveEnergyStrategy();
     }

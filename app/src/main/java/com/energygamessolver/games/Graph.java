@@ -11,6 +11,7 @@ import org.javatuples.Triplet;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 
 
@@ -33,6 +34,7 @@ public abstract class Graph {
                                                                                 // with the weight of the edge
     protected HashMap<Integer, HashMap<Integer, Integer>> inNeighbors; // in neighbors of each vertex
                                                                                 // with the weight of the edge
+    protected HashSet<Integer> removedVertices;
 
     /**
      * Constructor for the Graph class
@@ -42,6 +44,15 @@ public abstract class Graph {
         this.numVertices = -1;
         this.outNeighbors = new HashMap<>();
         this.inNeighbors = new HashMap<>();
+        this.removedVertices = new HashSet<>();
+    }
+
+
+    protected Graph(Graph graph) {
+        this.numVertices = graph.numVertices;
+        this.outNeighbors = new HashMap<>(graph.outNeighbors);
+        this.inNeighbors = new HashMap<>(graph.inNeighbors);
+        this.removedVertices = new HashSet<>(graph.removedVertices);
     }
 
 
@@ -59,6 +70,7 @@ public abstract class Graph {
         this.numVertices = numVertices;
         this.outNeighbors = new HashMap<>();
         this.inNeighbors = new HashMap<>();
+        this.removedVertices = new HashSet<>();
         initializeGraph(numVertices);
     }
 
@@ -78,6 +90,7 @@ public abstract class Graph {
         this.numVertices = numVertices;
         this.outNeighbors = new HashMap<>();
         this.inNeighbors = new HashMap<>();
+        this.removedVertices = new HashSet<>();
         // Ensure that the outNeighbors and inNeighbors are initialized for all vertices
         initializeGraph(numVertices);
         for (Triplet<Integer, Integer, Integer> edge : edges) {
@@ -222,6 +235,56 @@ public abstract class Graph {
         }
         return max;
     }
+
+    public void deleteEdge(Integer u, Integer v) {
+        if (u < 0 || u > numVertices) {
+            throw new IllegalArgumentException("Vertex u is out of bounds");
+        } else if (v < 0 || v > numVertices) {
+            throw new IllegalArgumentException("Vertex v is out of bounds");
+        } else {
+            if (outNeighbors.containsKey(u)) {
+                HashMap<Integer, Integer> neighbors = outNeighbors.get(u);
+                if (neighbors.containsKey(v)) {
+                    neighbors.remove(v);
+                    outNeighbors.put(u, neighbors);
+                }
+            }
+            if (inNeighbors.containsKey(v)) {
+                HashMap<Integer, Integer> neighbors = inNeighbors.get(v);
+                if (neighbors.containsKey(u)) {
+                    neighbors.remove(u);
+                    inNeighbors.put(v, neighbors);
+                }
+            }
+        }
+    }
+
+    public void deleteVertex(Integer u) {
+        if (u < 0 || u > numVertices) {
+            throw new IllegalArgumentException("Vertex u is out of bounds");
+        } else {
+            removedVertices.add(u);
+            if (outNeighbors.containsKey(u)) {
+                for (Map.Entry<Integer, Integer> entry : outNeighbors.get(u).entrySet()) {
+                    Integer v = entry.getKey();
+                    HashMap<Integer, Integer> neighbors = inNeighbors.get(v);
+                    neighbors.remove(u);
+                    inNeighbors.put(v, neighbors);
+                }
+                outNeighbors.remove(u);
+            }
+            if (inNeighbors.containsKey(u)) {
+                for (Map.Entry<Integer, Integer> entry : inNeighbors.get(u).entrySet()) {
+                    Integer v = entry.getKey();
+                    HashMap<Integer, Integer> neighbors = outNeighbors.get(v);
+                    neighbors.remove(u);
+                    outNeighbors.put(v, neighbors);
+                }
+                inNeighbors.remove(u);
+            }
+        }
+    }
+
 
     /**
      * toString method to print the graph

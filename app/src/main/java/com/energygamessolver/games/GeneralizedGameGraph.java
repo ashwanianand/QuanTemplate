@@ -88,6 +88,11 @@ public class GeneralizedGameGraph extends GeneralizedGraph {
         }
     }
 
+    public GeneralizedGameGraph(GeneralizedGameGraph generalizedGameGraph) {
+        super(generalizedGameGraph);
+        ownership = new HashMap<>(generalizedGameGraph.ownership);
+    }
+
     /**
      * Returns the vertices owned by a player.
      * @param player

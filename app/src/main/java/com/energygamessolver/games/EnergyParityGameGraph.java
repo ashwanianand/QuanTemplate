@@ -21,6 +21,10 @@ public class EnergyParityGameGraph extends GeneralizedGameGraph {
         super();
     }
 
+    public EnergyParityGameGraph(EnergyParityGameGraph energyParityGameGraph) {
+        super(energyParityGameGraph);
+    }
+
     public EnergyParityGameGraph(Integer numVertices, HashMap<Integer, Player> ownership) {
         super(numVertices, ownership);
     }
@@ -79,6 +83,10 @@ public class EnergyParityGameGraph extends GeneralizedGameGraph {
     @Override
     public ParityGameGraph getParityGameGraph(int index) {
         return super.getParityGameGraph(1);
+    }
+
+    public ArrayList<Integer> allVerticesWithPriority(int priority) {
+
     }
 
 

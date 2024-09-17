@@ -11,6 +11,7 @@ import org.javatuples.Triplet;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 
 
@@ -35,6 +36,7 @@ public abstract class GeneralizedGraph {
                                                                                 // with the weight of the edge
     protected final HashMap<Integer, HashMap<Integer, MultiLabel>> inNeighbors; // in neighbors of each vertex
                                                                                 // with the weight of the edge
+    protected HashSet<Integer> removedVertices;
 
     /**
      * Constructor for the Graph class
@@ -44,8 +46,18 @@ public abstract class GeneralizedGraph {
         this.numVertices = -1;
         this.outNeighbors = new HashMap<>();
         this.inNeighbors = new HashMap<>();
+        this.removedVertices = new HashSet<>();
         numEnergy = 0;
         numParity = 0;
+    }
+
+    protected GeneralizedGraph(GeneralizedGraph generalizedGraph) {
+        this.numVertices = generalizedGraph.numVertices;
+        this.numEnergy = generalizedGraph.numEnergy;
+        this.numParity = generalizedGraph.numParity;
+        this.outNeighbors = new HashMap<>(generalizedGraph.outNeighbors);
+        this.inNeighbors = new HashMap<>(generalizedGraph.inNeighbors);
+        this.removedVertices = new HashSet<>(generalizedGraph.removedVertices);
     }
 
 
@@ -65,6 +77,7 @@ public abstract class GeneralizedGraph {
         this.numVertices = numVertices;
         this.outNeighbors = new HashMap<>();
         this.inNeighbors = new HashMap<>();
+        this.removedVertices = new HashSet<>();
     }
 
     /**
@@ -86,6 +99,7 @@ public abstract class GeneralizedGraph {
         this.numVertices = numVertices;
         this.numEnergy = numEnergy;
         this.numParity = numParity;
+        this.removedVertices = new HashSet<>();
         this.outNeighbors = new HashMap<>();
         this.inNeighbors = new HashMap<>();
         // Ensure that the outNeighbors and inNeighbors are initialized for all vertices
@@ -146,6 +160,56 @@ public abstract class GeneralizedGraph {
             }
         }
     }
+
+    public void deleteEdge(Integer u, Integer v) {
+        if (u < 0 || u > numVertices) {
+            throw new IllegalArgumentException("Vertex u is out of bounds");
+        } else if (v < 0 || v > numVertices) {
+            throw new IllegalArgumentException("Vertex v is out of bounds");
+        } else {
+            if (outNeighbors.containsKey(u)) {
+                HashMap<Integer, MultiLabel> neighbors = outNeighbors.get(u);
+                if (neighbors.containsKey(v)) {
+                    neighbors.remove(v);
+                    outNeighbors.put(u, neighbors);
+                }
+            }
+            if (inNeighbors.containsKey(v)) {
+                HashMap<Integer, MultiLabel> neighbors = inNeighbors.get(v);
+                if (neighbors.containsKey(u)) {
+                    neighbors.remove(u);
+                    inNeighbors.put(v, neighbors);
+                }
+            }
+        }
+    }
+
+    public void deleteVertex(Integer u) {
+        if (u < 0 || u > numVertices) {
+            throw new IllegalArgumentException("Vertex u is out of bounds");
+        } else {
+            removedVertices.add(u);
+            if (outNeighbors.containsKey(u)) {
+                for (Map.Entry<Integer, MultiLabel> entry : outNeighbors.get(u).entrySet()) {
+                    Integer v = entry.getKey();
+                    HashMap<Integer, MultiLabel> neighbors = inNeighbors.get(v);
+                    neighbors.remove(u);
+                    inNeighbors.put(v, neighbors);
+                }
+                outNeighbors.remove(u);
+            }
+            if (inNeighbors.containsKey(u)) {
+                for (Map.Entry<Integer, MultiLabel> entry : inNeighbors.get(u).entrySet()) {
+                    Integer v = entry.getKey();
+                    HashMap<Integer, MultiLabel> neighbors = outNeighbors.get(v);
+                    neighbors.remove(u);
+                    outNeighbors.put(v, neighbors);
+                }
+                inNeighbors.remove(u);
+            }
+        }
+    }
+
 
     /**
      * Returns the out neighbors of a vertex
@@ -252,7 +316,7 @@ public abstract class GeneralizedGraph {
         return sb;
     }
 
-    protected Integer getMaxLabel(int i) {
+    public Integer getMaxLabel(int i) {
         int max = 0;
         for (int j = 0; j <= numVertices; j++) {
             if (outNeighbors.containsKey(j)) {
