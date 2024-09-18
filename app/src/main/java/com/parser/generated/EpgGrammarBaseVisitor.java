@@ -1,9 +1,9 @@
-// Generated from MpgGrammar.g4 by ANTLR 4.13.1
+// Generated from EpgGrammar.g4 by ANTLR 4.13.1
 package com.parser.generated;
 import org.antlr.v4.runtime.tree.AbstractParseTreeVisitor;
 
 /**
- * This class provides an empty implementation of {@link MpgGrammarVisitor},
+ * This class provides an empty implementation of {@link EpgGrammarVisitor},
  * which can be extended to create a visitor which only needs to handle a subset
  * of the available methods.
  *
@@ -11,68 +11,75 @@ import org.antlr.v4.runtime.tree.AbstractParseTreeVisitor;
  * operations with no return type.
  */
 @SuppressWarnings("CheckReturnValue")
-public class MpgGrammarBaseVisitor<T> extends AbstractParseTreeVisitor<T> implements MpgGrammarVisitor<T> {
+public class EpgGrammarBaseVisitor<T> extends AbstractParseTreeVisitor<T> implements EpgGrammarVisitor<T> {
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitMpgFile(MpgGrammarParser.MpgFileContext ctx) { return visitChildren(ctx); }
+	@Override public T visitEpgFile(EpgGrammarParser.EpgFileContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitVertices(MpgGrammarParser.VerticesContext ctx) { return visitChildren(ctx); }
+	@Override public T visitVertices(EpgGrammarParser.VerticesContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitEdges(MpgGrammarParser.EdgesContext ctx) { return visitChildren(ctx); }
+	@Override public T visitOutgoingEdgesFromVertex(EpgGrammarParser.OutgoingEdgesFromVertexContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitVertex(MpgGrammarParser.VertexContext ctx) { return visitChildren(ctx); }
+	@Override public T visitPriority(EpgGrammarParser.PriorityContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitOwnerType(MpgGrammarParser.OwnerTypeContext ctx) { return visitChildren(ctx); }
+	@Override public T visitVertex(EpgGrammarParser.VertexContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitEdge(MpgGrammarParser.EdgeContext ctx) { return visitChildren(ctx); }
+	@Override public T visitOwnerType(EpgGrammarParser.OwnerTypeContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitNextVertex(MpgGrammarParser.NextVertexContext ctx) { return visitChildren(ctx); }
+	@Override public T visitEdge(EpgGrammarParser.EdgeContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitPositiveInt(MpgGrammarParser.PositiveIntContext ctx) { return visitChildren(ctx); }
+	@Override public T visitNextVertex(EpgGrammarParser.NextVertexContext ctx) { return visitChildren(ctx); }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation returns the result of calling
 	 * {@link #visitChildren} on {@code ctx}.</p>
 	 */
-	@Override public T visitNegativeInt(MpgGrammarParser.NegativeIntContext ctx) { return visitChildren(ctx); }
+	@Override public T visitPositiveInt(EpgGrammarParser.PositiveIntContext ctx) { return visitChildren(ctx); }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation returns the result of calling
+	 * {@link #visitChildren} on {@code ctx}.</p>
+	 */
+	@Override public T visitNegativeInt(EpgGrammarParser.NegativeIntContext ctx) { return visitChildren(ctx); }
 }

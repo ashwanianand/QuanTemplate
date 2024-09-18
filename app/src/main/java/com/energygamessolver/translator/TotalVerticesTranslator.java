@@ -7,8 +7,8 @@
 
 package com.energygamessolver.translator;
 
-import com.parser.generated.MpgGrammarBaseVisitor;
-import com.parser.generated.MpgGrammarParser;
+import com.parser.generated.EpgGrammarBaseVisitor;
+import com.parser.generated.EpgGrammarParser;
 import com.utils.LoggerUtils;
 
 import java.util.logging.Logger;
@@ -18,7 +18,7 @@ import java.util.logging.Logger;
  * The antlr parser reads the total number of vertices in the graph
  * in the first line of the input file, and generates a VerticesContext.
  */
-public class TotalVerticesTranslator extends MpgGrammarBaseVisitor<Integer> {
+public class TotalVerticesTranslator extends EpgGrammarBaseVisitor<Integer> {
 
     private static final Logger logger = Logger.getLogger(TotalVerticesTranslator.class.getName());
 
@@ -28,7 +28,7 @@ public class TotalVerticesTranslator extends MpgGrammarBaseVisitor<Integer> {
      * @return The total number of vertices in the graph.
      */
     @Override
-    public Integer visitVertices(MpgGrammarParser.VerticesContext ctx) {
+    public Integer visitVertices(EpgGrammarParser.VerticesContext ctx) {
         try {
             String totalVertices = ctx.INT().getText();
             return Integer.parseInt(totalVertices);

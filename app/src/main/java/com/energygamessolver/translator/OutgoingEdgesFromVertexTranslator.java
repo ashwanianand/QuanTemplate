@@ -1,5 +1,5 @@
 /*
- * EnergyGameTranslator
+ * GameTranslator
  * <p>
  * This file is a part of the project com.energygamessolver.
  * Created by ashwani on 28/08/2024.
@@ -8,14 +8,15 @@
 package com.energygamessolver.translator;
 
 import com.energygamessolver.Player;
-import com.parser.generated.MpgGrammarBaseVisitor;
-import com.parser.generated.MpgGrammarParser;
+import com.energygamessolver.games.graphs.MultiLabel;
+import com.parser.generated.EpgGrammarBaseVisitor;
+import com.parser.generated.EpgGrammarParser;
 import com.utils.LoggerUtils;
+import lombok.extern.java.Log;
 import org.javatuples.Pair;
-import org.javatuples.Triplet;
+import org.javatuples.Quartet;
 
 import java.util.ArrayList;
-import java.util.logging.Logger;
 
 
 /**
@@ -24,14 +25,13 @@ import java.util.logging.Logger;
  * This class returns the source vertex, owner of the vertex and the list of outgoing edges,
  * which will be later add to the graph.
  */
-public class EdgesTranslator
-        extends MpgGrammarBaseVisitor<Triplet<Integer, Player, ArrayList<Pair<Integer, Integer>>>> {
+@Log
+public class OutgoingEdgesFromVertexTranslator
+        extends EpgGrammarBaseVisitor<Quartet<Integer, MultiLabel<Integer>, Player, ArrayList<Pair<Integer, MultiLabel<Integer>>>>> {
 
     // List to store the outgoing edges
-    private ArrayList<Pair<Integer, Integer>> edges = new ArrayList<>();
+    private ArrayList<Pair<Integer, MultiLabel<Integer>>> edges = new ArrayList<>();
 
-    // Logger to log errors
-    private static final Logger logger = Logger.getLogger(EdgesTranslator.class.getName());
 
     private final Integer totalVertices;
 
@@ -40,7 +40,7 @@ public class EdgesTranslator
      *
      * @param totalVertices The total number of vertices in the graph.
      */
-    public EdgesTranslator(Integer totalVertices) {
+    public OutgoingEdgesFromVertexTranslator(Integer totalVertices) {
         this.totalVertices = totalVertices;
     }
 
@@ -51,29 +51,39 @@ public class EdgesTranslator
      * @return A Triplet of integer values: source vertex, owner of the vertex and the list of outgoing edges.
      */
     @Override
-    public Triplet<Integer, Player, ArrayList<Pair<Integer, Integer>>> visitEdges(MpgGrammarParser.EdgesContext ctx) {
+    public Quartet<Integer, MultiLabel<Integer>, Player, ArrayList<Pair<Integer, MultiLabel<Integer>>>> visitOutgoingEdgesFromVertex(EpgGrammarParser.OutgoingEdgesFromVertexContext ctx) {
         Integer source;
         Player owner;
+        MultiLabel<Integer> priorities = new MultiLabel<>();
 
         // Find the source vertex
         try {
             source = new VertexTranslator().visitVertex(ctx.vertex());
             // Validate if the source vertex is in the range of total vertices
             if (source < 0 || source > totalVertices) {
-                logger.severe("Source vertex is out of range at line " + LoggerUtils.getErrorPosition(ctx));
-                return new Triplet<>(-1, null, null);
+                log.severe("Source vertex is out of range at line " + LoggerUtils.getErrorPosition(ctx));
+                return new Quartet<>(-1, null, null, null);
             }
         } catch (Exception ParseException) {
-            logger.severe("Error in parsing the source vertex at line " + LoggerUtils.getErrorPosition(ctx));
-            return new Triplet<>(-1, null, null);
+            log.severe("Error in parsing the source vertex at line " + LoggerUtils.getErrorPosition(ctx));
+            return new Quartet<>(-1, null, null, null);
+        }
+
+        try {
+            for (EpgGrammarParser.PriorityContext priorityCtx: ctx.priorities) {
+                priorities.addLabel(new PriorityTranslator().visitPriority(priorityCtx));
+            }
+        } catch (Exception ParseException) {
+            log.severe("Error in parsing the priority at line " + LoggerUtils.getErrorPosition(ctx));
+            return new Quartet<>(-1, null, null, null);
         }
 
         // Find the owner of the vertex
         try {
             owner = new OwnerTranslator().visitOwnerType(ctx.ownerType());
         } catch (Exception ParseException) {
-            logger.severe("Error in parsing the owner at line " + LoggerUtils.getErrorPosition(ctx));
-            return new Triplet<>(-1, null, null);
+            log.severe("Error in parsing the owner at line " + LoggerUtils.getErrorPosition(ctx));
+            return new Quartet<>(-1, null, null, null);
         }
 
         // Find the outgoing edges
@@ -81,15 +91,15 @@ public class EdgesTranslator
         ArrayList<Integer> targetVertices = new ArrayList<>();
         ctx.outgoingEdges.forEach(edge -> {
             try {
-                Pair<Integer, Integer> edgePairs = new EdgeTranslator().visitEdge(edge);
+                Pair<Integer, MultiLabel<Integer>> edgePairs = new EdgeTranslator().visitEdge(edge);
                 // Validate the target vertex for the outgoing edge
                 if (edgePairs.getValue0() < 0 || edgePairs.getValue0() > totalVertices) {
-                    logger.severe("Target vertex is out of range at line " + LoggerUtils.getErrorPosition(edge)
+                    log.severe("Target vertex is out of range at line " + LoggerUtils.getErrorPosition(edge)
                             + ". Skipping this edge");
                 }
                 // Check if there is already an edge to the target vertex from the current source vertex
                 if (targetVertices.contains(edgePairs.getValue0())) {
-                    logger.severe("Duplicate target vertex at line " + LoggerUtils.getErrorPosition(edge)
+                    log.severe("Duplicate target vertex at line " + LoggerUtils.getErrorPosition(edge)
                             + ". Skipping this edge");
                 } else {
                     // Add the target vertex to the list of target vertices
@@ -98,10 +108,10 @@ public class EdgesTranslator
                     edges.add(new Pair<>(edgePairs.getValue0(), edgePairs.getValue1()));
                 }
             } catch (Exception ParseException) {
-                logger.severe("Error in parsing the outgoing edge at line " + LoggerUtils.getErrorPosition(edge));
+                log.severe("Error in parsing the outgoing edge at line " + LoggerUtils.getErrorPosition(edge));
             }
         });
 
-        return new Triplet<>(source, owner, edges);
+        return new Quartet<>(source, priorities, owner, edges);
     }
 }

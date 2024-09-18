@@ -1,5 +1,5 @@
 /*
- * EnergyGameTranslator
+ * GameTranslator
  * <p>
  * This file is a part of the project com.energygamessolver.
  * Created by ashwani on 28/08/2024.
@@ -8,17 +8,17 @@
 package com.energygamessolver.translator;
 
 import com.energygamessolver.Player;
-import com.parser.generated.MpgGrammarBaseVisitor;
-import com.parser.generated.MpgGrammarParser;
+import com.parser.generated.EpgGrammarBaseVisitor;
+import com.parser.generated.EpgGrammarParser;
 import com.utils.LoggerUtils;
 
 import java.util.logging.Logger;
 
-public class OwnerTranslator extends MpgGrammarBaseVisitor<Player> {
+public class OwnerTranslator extends EpgGrammarBaseVisitor<Player> {
     private static final Logger logger = Logger.getLogger(OwnerTranslator.class.getName());
 
     @Override
-    public Player visitOwnerType(MpgGrammarParser.OwnerTypeContext ctx) {
+    public Player visitOwnerType(EpgGrammarParser.OwnerTypeContext ctx) {
         try {
             String owner = ctx.getChild(0).getText();
             if (!owner.equals("MAX") && !owner.equals("MIN")) {

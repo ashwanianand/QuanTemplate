@@ -1,4 +1,4 @@
-// Generated from MpgGrammar.g4 by ANTLR 4.13.1
+// Generated from EpgGrammar.g4 by ANTLR 4.13.1
 package com.parser.generated;
 import org.antlr.v4.runtime.Lexer;
 import org.antlr.v4.runtime.CharStream;
@@ -10,7 +10,7 @@ import org.antlr.v4.runtime.dfa.DFA;
 import org.antlr.v4.runtime.misc.*;
 
 @SuppressWarnings({"all", "warnings", "unchecked", "unused", "cast", "CheckReturnValue", "this-escape"})
-public class MpgGrammarLexer extends Lexer {
+public class EpgGrammarLexer extends Lexer {
 	static { RuntimeMetaData.checkVersion("4.13.1", RuntimeMetaData.VERSION); }
 
 	protected static final DFA[] _decisionToDFA;
@@ -35,7 +35,7 @@ public class MpgGrammarLexer extends Lexer {
 
 	private static String[] makeLiteralNames() {
 		return new String[] {
-			null, "';'", "','", "'MIN'", "'MAX'", "':'", "'-'"
+			null, "';'", "':'", "','", "'MIN'", "'MAX'", "'-'"
 		};
 	}
 	private static final String[] _LITERAL_NAMES = makeLiteralNames();
@@ -79,13 +79,13 @@ public class MpgGrammarLexer extends Lexer {
 	}
 
 
-	public MpgGrammarLexer(CharStream input) {
+	public EpgGrammarLexer(CharStream input) {
 		super(input);
 		_interp = new LexerATNSimulator(this,_ATN,_decisionToDFA,_sharedContextCache);
 	}
 
 	@Override
-	public String getGrammarFileName() { return "MpgGrammar.g4"; }
+	public String getGrammarFileName() { return "EpgGrammar.g4"; }
 
 	@Override
 	public String[] getRuleNames() { return ruleNames; }
@@ -107,8 +107,8 @@ public class MpgGrammarLexer extends Lexer {
 		"\u0007\u0001\u0002\u0002\u0007\u0002\u0002\u0003\u0007\u0003\u0002\u0004"+
 		"\u0007\u0004\u0002\u0005\u0007\u0005\u0002\u0006\u0007\u0006\u0002\u0007"+
 		"\u0007\u0007\u0002\b\u0007\b\u0001\u0000\u0001\u0000\u0001\u0001\u0001"+
-		"\u0001\u0001\u0002\u0001\u0002\u0001\u0002\u0001\u0002\u0001\u0003\u0001"+
-		"\u0003\u0001\u0003\u0001\u0003\u0001\u0004\u0001\u0004\u0001\u0005\u0001"+
+		"\u0001\u0001\u0002\u0001\u0002\u0001\u0003\u0001\u0003\u0001\u0003\u0001"+
+		"\u0003\u0001\u0004\u0001\u0004\u0001\u0004\u0001\u0004\u0001\u0005\u0001"+
 		"\u0005\u0001\u0006\u0004\u0006%\b\u0006\u000b\u0006\f\u0006&\u0001\u0006"+
 		"\u0001\u0006\u0001\u0007\u0004\u0007,\b\u0007\u000b\u0007\f\u0007-\u0001"+
 		"\u0007\u0001\u0007\u0001\b\u0004\b3\b\b\u000b\b\f\b4\u0000\u0000\t\u0001"+
@@ -120,15 +120,15 @@ public class MpgGrammarLexer extends Lexer {
 		"\u0000\u0000\u0000\u0000\r\u0001\u0000\u0000\u0000\u0000\u000f\u0001\u0000"+
 		"\u0000\u0000\u0000\u0011\u0001\u0000\u0000\u0000\u0001\u0013\u0001\u0000"+
 		"\u0000\u0000\u0003\u0015\u0001\u0000\u0000\u0000\u0005\u0017\u0001\u0000"+
-		"\u0000\u0000\u0007\u001b\u0001\u0000\u0000\u0000\t\u001f\u0001\u0000\u0000"+
+		"\u0000\u0000\u0007\u0019\u0001\u0000\u0000\u0000\t\u001d\u0001\u0000\u0000"+
 		"\u0000\u000b!\u0001\u0000\u0000\u0000\r$\u0001\u0000\u0000\u0000\u000f"+
 		"+\u0001\u0000\u0000\u0000\u00112\u0001\u0000\u0000\u0000\u0013\u0014\u0005"+
-		";\u0000\u0000\u0014\u0002\u0001\u0000\u0000\u0000\u0015\u0016\u0005,\u0000"+
-		"\u0000\u0016\u0004\u0001\u0000\u0000\u0000\u0017\u0018\u0005M\u0000\u0000"+
-		"\u0018\u0019\u0005I\u0000\u0000\u0019\u001a\u0005N\u0000\u0000\u001a\u0006"+
-		"\u0001\u0000\u0000\u0000\u001b\u001c\u0005M\u0000\u0000\u001c\u001d\u0005"+
-		"A\u0000\u0000\u001d\u001e\u0005X\u0000\u0000\u001e\b\u0001\u0000\u0000"+
-		"\u0000\u001f \u0005:\u0000\u0000 \n\u0001\u0000\u0000\u0000!\"\u0005-"+
+		";\u0000\u0000\u0014\u0002\u0001\u0000\u0000\u0000\u0015\u0016\u0005:\u0000"+
+		"\u0000\u0016\u0004\u0001\u0000\u0000\u0000\u0017\u0018\u0005,\u0000\u0000"+
+		"\u0018\u0006\u0001\u0000\u0000\u0000\u0019\u001a\u0005M\u0000\u0000\u001a"+
+		"\u001b\u0005I\u0000\u0000\u001b\u001c\u0005N\u0000\u0000\u001c\b\u0001"+
+		"\u0000\u0000\u0000\u001d\u001e\u0005M\u0000\u0000\u001e\u001f\u0005A\u0000"+
+		"\u0000\u001f \u0005X\u0000\u0000 \n\u0001\u0000\u0000\u0000!\"\u0005-"+
 		"\u0000\u0000\"\f\u0001\u0000\u0000\u0000#%\u0007\u0000\u0000\u0000$#\u0001"+
 		"\u0000\u0000\u0000%&\u0001\u0000\u0000\u0000&$\u0001\u0000\u0000\u0000"+
 		"&\'\u0001\u0000\u0000\u0000\'(\u0001\u0000\u0000\u0000()\u0006\u0006\u0000"+

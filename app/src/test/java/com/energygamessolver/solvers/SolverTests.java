@@ -10,7 +10,9 @@ package com.energygamessolver.solvers;
 
 import com.energygamessolver.Player;
 import com.energygamessolver.games.EnergyGameGraph;
-import com.energygamessolver.translator.EnergyGameTranslator;
+import com.energygamessolver.games.graphs.MultiLabelledGameGraph;
+import com.energygamessolver.translator.GameTranslator;
+import com.utils.GraphsUtils;
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.CharStreams;
 import org.junit.jupiter.api.Test;
@@ -25,33 +27,33 @@ public class SolverTests {
     void testStandardEnergySolverConstructor() {
 
         EnergyGameGraph energyGameGraph = new EnergyGameGraph();
-        energyGameGraph.addVertex(Player.MIN);
-        energyGameGraph.addVertex(Player.MAX);
-        energyGameGraph.addVertex(Player.MAX);
-        energyGameGraph.addEdge(0, 1, -1);
+        energyGameGraph.addVertex(0, Player.MIN);
+        energyGameGraph.addVertex(2, Player.MAX);
+        energyGameGraph.addVertex(3, Player.MAX);
         energyGameGraph.addEdge(0, 2, -1);
-        energyGameGraph.addEdge(1, 0, 2);
-        energyGameGraph.addEdge(1, 1, 0);
+        energyGameGraph.addEdge(0, 3, -1);
         energyGameGraph.addEdge(2, 0, 2);
-        energyGameGraph.addEdge(2, 2, -1);
+        energyGameGraph.addEdge(2, 3, 0);
+        energyGameGraph.addEdge(3, 0, 2);
+        energyGameGraph.addEdge(3, 2, -1);
 
         StandardEnergySolver solver = new StandardEnergySolver(energyGameGraph);
         assertNotNull(solver, "solver should be created");
     }
-
-    @Test
-    void testStandardEnergySolverValues() {
-        EnergyGameGraph energyGameGraph = new EnergyGameGraph();
-        energyGameGraph.addVertex(Player.MIN);
-        energyGameGraph.addVertex(Player.MAX);
-        energyGameGraph.addVertex(Player.MAX);
-        energyGameGraph.addEdge(0, 1, -1);
-        energyGameGraph.addEdge(0, 2, -1);
-        energyGameGraph.addEdge(1, 0, 2);
-        energyGameGraph.addEdge(1, 1, 0);
-        energyGameGraph.addEdge(2, 0, 2);
-        energyGameGraph.addEdge(2, 2, -1);
-    }
+//
+//    @Test
+//    void testStandardEnergySolverValues() {
+//        EnergyGameGraph energyGameGraph = new EnergyGameGraph();
+//        energyGameGraph.addVertex(0, Player.MIN);
+//        energyGameGraph.addVertex(2, Player.MAX);
+//        energyGameGraph.addVertex(3, Player.MAX);
+//        energyGameGraph.addEdge(0, 2, -1);
+//        energyGameGraph.addEdge(0, 3, -1);
+//        energyGameGraph.addEdge(2, 0, 2);
+//        energyGameGraph.addEdge(2, 3, 0);
+//        energyGameGraph.addEdge(3, 0, 2);
+//        energyGameGraph.addEdge(3, 2, -1);
+//    }
 
     @Test
     void testEnergySolversEquivalence() {
@@ -64,14 +66,27 @@ public class SolverTests {
             System.out.println("File not found");
             e.printStackTrace();
         }
-        EnergyGameGraph gameGraph = new EnergyGameTranslator().translateEnergyGame(input);
+        MultiLabelledGameGraph<Integer, Integer> multiGameGraph = (MultiLabelledGameGraph<Integer, Integer>) new GameTranslator().translateMultiLabelledGameGraph(input);
+
+
+        System.out.println("multi graph created");
+        System.out.println(multiGameGraph);
+        EnergyGameGraph energyGameGraph = new GraphsUtils().getEnergyGameGraphFromMultiLabelledGameGraph(multiGameGraph, 0);
+
         System.out.println("graph created");
 
-        StandardEnergySolver solver = new StandardEnergySolver(gameGraph);
+        System.out.println(energyGameGraph);
+
+        StandardEnergySolver solver = new StandardEnergySolver(energyGameGraph);
         System.out.println("standard");
 
-        PermissiveEnergySolver permissiveEnergySolver = new PermissiveEnergySolver(gameGraph);
+
+        PermissiveEnergySolver permissiveEnergySolver = new PermissiveEnergySolver(energyGameGraph);
         System.out.println("permissive");
+        System.out.println("standard solving");
+        System.out.println(solver.solveForPlayer(Player.MIN));
+        System.out.println("permissive solving");
+        System.out.println(solver.solveForPlayer(Player.MIN));
         assert solver.solveForPlayer(Player.MIN).equals(permissiveEnergySolver.solveForPlayer(Player.MIN));
         System.out.println("asserted");
         assert solver.solveForPlayer(Player.MAX).equals(permissiveEnergySolver.solveForPlayer(Player.MAX));

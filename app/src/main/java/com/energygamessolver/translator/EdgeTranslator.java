@@ -1,5 +1,5 @@
 /*
- * EnergyGameTranslator
+ * GameTranslator
  * <p>
  * This file is a part of the project com.energygamessolver.
  * Created by ashwani on 28/08/2024.
@@ -7,9 +7,11 @@
 
 package com.energygamessolver.translator;
 
-import com.parser.generated.MpgGrammarBaseVisitor;
-import com.parser.generated.MpgGrammarParser;
+import com.energygamessolver.games.graphs.MultiLabel;
+import com.parser.generated.EpgGrammarBaseVisitor;
+import com.parser.generated.EpgGrammarParser;
 import com.utils.LoggerUtils;
+import lombok.extern.java.Log;
 import org.javatuples.Pair;
 
 import java.util.logging.Logger;
@@ -22,10 +24,10 @@ import java.util.logging.Logger;
  * The antlr parser reads outgoing edges from a vertex and generates an EdgeContext for each edge.
  * This class returns the target vertex (first coordinate) and weight (second coordinate) of the edge.
  */
-public class EdgeTranslator extends MpgGrammarBaseVisitor<Pair<Integer, Integer>> {
+@Log
+public class EdgeTranslator extends EpgGrammarBaseVisitor<Pair<Integer, MultiLabel<Integer>>> {
 
     // Logger to log errors
-    private static final Logger logger = Logger.getLogger(EdgeTranslator.class.getName());
 
     /**
      * This method is used to visit the edge and get the target vertex and weight of the edge.
@@ -34,21 +36,23 @@ public class EdgeTranslator extends MpgGrammarBaseVisitor<Pair<Integer, Integer>
      * @return A Pair of integer values: target vertex and weight of the edge.
      */
     @Override
-    public Pair<Integer, Integer> visitEdge(MpgGrammarParser.EdgeContext ctx) {
+    public Pair<Integer, MultiLabel<Integer>> visitEdge(EpgGrammarParser.EdgeContext ctx) {
 
-        Pair<Integer, Integer> edge;
+        Pair<Integer, MultiLabel<Integer>> edge;
         try {
             Integer target = new VertexTranslator().visitNextVertex(ctx.nextVertex());
-            Integer weight;
-            if (ctx.edgeWeight instanceof MpgGrammarParser.PositiveIntContext) { // Check if the edge weight is positive
-                weight = new WeightTranslator().visitPositiveInt((MpgGrammarParser.PositiveIntContext) ctx.edgeWeight);
-            } else { // Else if the input weight is negative (i.e. starts with a '-')
-                weight = new WeightTranslator().visitNegativeInt((MpgGrammarParser.NegativeIntContext) ctx.edgeWeight);
+            MultiLabel<Integer> weights = new MultiLabel<>();
+            for (EpgGrammarParser.WeightContext weightCtx : ctx.edgeWeights) {
+                if (weightCtx instanceof EpgGrammarParser.PositiveIntContext) {
+                    weights.addLabel(new WeightTranslator().visitPositiveInt((EpgGrammarParser.PositiveIntContext) weightCtx));
+                } else {
+                    weights.addLabel(new WeightTranslator().visitNegativeInt((EpgGrammarParser.NegativeIntContext) weightCtx));
+                }
             }
-            edge = new Pair<>(target, weight);
+            edge = new Pair<>(target, weights);
             return edge;
         } catch (Exception ParseException) {
-            logger.severe("Error in parsing edge at line "
+            log.severe("Error in parsing edge at line "
                     + LoggerUtils.getErrorPosition(ctx));
             return null;
         }

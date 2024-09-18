@@ -16,37 +16,32 @@ import org.javatuples.Pair;
 
 import java.util.*;
 
-public class PermissiveEnergyStrategy extends Strategy{
+public class PermissiveEnergyStrategy<VER> extends Strategy<VER> {
 
     // @see RangeMap
     // A good guide here: https://www.baeldung.com/guava-rangemap
     // Documentation: https://javadoc.scijava.org/Guava/com/google/common/collect/TreeRangeMap.html#putCoalescing(com.google.common.collect.Range,V)
-    private final HashMap<Integer, RangeMap<Integer, HashSet<Integer>>> permissiveEnergyStrategy = new HashMap<>();
-//    private final HashMap<Integer, HashMap<Integer, Integer>> activationEnergy = new HashMap<>();
+    private final HashMap<VER, RangeMap<Integer, HashSet<VER>>> permissiveEnergyStrategy = new HashMap<>();
 
-    /**
-     * Constructor for the Strategy class.
-     *
-     * @param numVertices           an Integer representing the number of vertices in the game graph
-     * @param player                a Player object representing the player for which the strategy is defined
-     * @param verticesOwnedByPlayer an ArrayList of Integers representing the vertices owned by the player
-     */
-    public PermissiveEnergyStrategy(Integer numVertices, Player player, ArrayList<Integer> verticesOwnedByPlayer) {
-        super(numVertices, player, verticesOwnedByPlayer);
-        initializePermissiveEnergyStrategy(numVertices);
+
+    public PermissiveEnergyStrategy(HashSet<VER> vertices,
+                                    Player player,
+                                    HashSet<VER> verticesOwnedByPlayer) {
+        super(vertices, player, verticesOwnedByPlayer);
+        initializePermissiveEnergyStrategy(vertices);
     }
 
-    public void initializePermissiveEnergyStrategy(Integer numVertices) {
-        for (int i = 0; i <= numVertices; i++) {
-            RangeMap<Integer, HashSet<Integer>> valueForEdges = TreeRangeMap.create();
+    public void initializePermissiveEnergyStrategy(HashSet<VER> vertices) {
+        for (VER vertex: vertices) {
+            RangeMap<Integer, HashSet<VER>> valueForEdges = TreeRangeMap.create();
             valueForEdges.put(Range.atLeast(0), new HashSet<>());
-            permissiveEnergyStrategy.put(i, valueForEdges);
+            permissiveEnergyStrategy.put(vertex, valueForEdges);
         }
     }
 
-    public void computePermissiveEnergyStrategy(HashMap<Integer, HashMap<Integer, Integer>> activationEnergyOfEdges,
+    public void computePermissiveEnergyStrategy(HashMap<VER, HashMap<VER, Integer>> activationEnergyOfEdges,
                                                 Integer infinity) {
-        for (Map.Entry<Integer, HashMap<Integer, Integer>> edgeValueEntry : activationEnergyOfEdges.entrySet()) {
+        for (Map.Entry<VER, HashMap<VER, Integer>> edgeValueEntry : activationEnergyOfEdges.entrySet()) {
             // create a sorted arraylist of activation energies of all edges from sourceVertex that are not infinity
 
             ArrayList<Integer> allActivationEnergies = new ArrayList<>(List.of(0, infinity));
@@ -54,7 +49,7 @@ public class PermissiveEnergyStrategy extends Strategy{
             ArrayList<Integer> allActivationEnergiesSorted = new ArrayList<>(allActivationEnergies
                     .stream().distinct().sorted().toList());
 
-            RangeMap<Integer, HashSet<Integer>> energyRange = permissiveEnergyStrategy.get(edgeValueEntry.getKey());
+            RangeMap<Integer, HashSet<VER>> energyRange = permissiveEnergyStrategy.get(edgeValueEntry.getKey());
             // Todo: why -2? and mention that at least 2 elements are there, 0 and infinity.
             // -2 because the very last element is infinity, and we do not want another range starting from infinity
             for (int i = 0; i < allActivationEnergiesSorted.size() - 2; i++) {
@@ -64,7 +59,7 @@ public class PermissiveEnergyStrategy extends Strategy{
             }
 
 
-            for (Integer targetVertex : edgeValueEntry.getValue().keySet()) {
+            for (VER targetVertex : edgeValueEntry.getValue().keySet()) {
                 Integer energy = edgeValueEntry.getValue().get(targetVertex);
                 // The following part is a bit tricky. It finds the best strategy for both players at a node.
                 if ((player == Player.MIN && verticesOwnedByPlayer.contains(edgeValueEntry.getKey()))
@@ -95,7 +90,7 @@ public class PermissiveEnergyStrategy extends Strategy{
 
     public String toString() {
         StringBuilder permissiveEnergyStrategyString = new StringBuilder();
-        for (Map.Entry<Integer, RangeMap<Integer, HashSet<Integer>>> strategyForVertex : permissiveEnergyStrategy.entrySet()) {
+        for (Map.Entry<VER, RangeMap<Integer, HashSet<VER>>> strategyForVertex : permissiveEnergyStrategy.entrySet()) {
             permissiveEnergyStrategyString.append("Vertex ").append(strategyForVertex.getKey()).append(": ").append(strategyForVertex.getValue()).append("\n");
         }
 
@@ -103,7 +98,7 @@ public class PermissiveEnergyStrategy extends Strategy{
     }
 
 
-    public Pair<Boolean, ArrayList<Integer>> isStrategyWellDefined() {
+    public Pair<Boolean, ArrayList<VER>> isStrategyWellDefined() {
         return null;
     }
 

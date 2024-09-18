@@ -1,5 +1,5 @@
 /*
- * EnergyGameTranslator
+ * GameTranslator
  * <p>
  * This file is a part of the project com.energygamessolver.
  * Created by ashwani on 28/08/2024.
@@ -7,8 +7,8 @@
 
 package com.energygamessolver.translator;
 
-import com.parser.generated.MpgGrammarBaseVisitor;
-import com.parser.generated.MpgGrammarParser;
+import com.parser.generated.EpgGrammarBaseVisitor;
+import com.parser.generated.EpgGrammarParser;
 import com.utils.LoggerUtils;
 
 import java.util.logging.Logger;
@@ -18,7 +18,7 @@ import java.util.logging.Logger;
  * The antlr parser reads a weight which may be positive (labelled as positiveInt) or negative(labelled as negtiveInt).
  * This class returns the weight of the edge.
  */
-public class WeightTranslator extends MpgGrammarBaseVisitor<Integer> {
+public class WeightTranslator extends EpgGrammarBaseVisitor<Integer> {
 
     private static final Logger logger = Logger.getLogger(WeightTranslator.class.getName());
 
@@ -28,7 +28,7 @@ public class WeightTranslator extends MpgGrammarBaseVisitor<Integer> {
      * @return The positive weight of the edge.
      */
     @Override
-    public Integer visitPositiveInt(MpgGrammarParser.PositiveIntContext ctx) {
+    public Integer visitPositiveInt(EpgGrammarParser.PositiveIntContext ctx) {
         try {
             String weight = ctx.getChild(0).getText();
             return Integer.parseInt(weight);
@@ -45,7 +45,7 @@ public class WeightTranslator extends MpgGrammarBaseVisitor<Integer> {
      * The weight is multiplied by -1 to make it negative.
      */
     @Override
-    public Integer visitNegativeInt(MpgGrammarParser.NegativeIntContext ctx) {
+    public Integer visitNegativeInt(EpgGrammarParser.NegativeIntContext ctx) {
         try {
             String negWeight = ctx.getChild(1).getText();
             return Integer.parseInt(negWeight) * -1;
