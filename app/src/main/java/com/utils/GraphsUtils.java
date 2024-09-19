@@ -8,8 +8,7 @@ import com.energygamessolver.games.graphs.MultiLabel;
 import com.energygamessolver.games.graphs.MultiLabelledGameGraph;
 import org.javatuples.Pair;
 
-import java.util.HashMap;
-import java.util.HashSet;
+import java.util.*;
 
 public final class GraphsUtils {
 
@@ -119,6 +118,40 @@ public final class GraphsUtils {
             newMap.put(key, newInnerMap);
         }
         return newMap;
+    }
+
+    public static ArrayList<Integer> getUniqueValues(HashMap<Integer, Integer> map) {
+        ArrayList<Integer> values = new ArrayList<>();
+        for (Integer value : map.values()) {
+            if (!values.contains(value)) {
+                values.add(value);
+            }
+        }
+        values.sort(Integer::compareTo);
+        return values;
+    }
+
+    public static HashMap<Integer, Integer> getOptimizedParityValues(ArrayList<Integer> parityValues) {
+        HashMap<Integer, Integer> optimizedValues = new HashMap<>();
+        Integer reducedParity = 0;
+        boolean wasLastEven = true;
+        for (Integer priority : parityValues) {
+            if (priority % 2 == 0) {
+                if (!wasLastEven) {
+                    reducedParity++;
+                    wasLastEven = true;
+                }
+            } else {
+                if (wasLastEven) {
+                    reducedParity++;
+                    wasLastEven = false;
+                }
+
+            }
+
+            optimizedValues.put(priority, reducedParity);
+        }
+        return optimizedValues;
     }
 
 

@@ -15,6 +15,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 
+import static com.utils.GraphsUtils.getOptimizedParityValues;
+import static com.utils.GraphsUtils.getUniqueValues;
+
 public class ParityGameGraph extends VertexLabelledGameGraph<Integer, Integer> {
     public ParityGameGraph() {
         super();
@@ -55,6 +58,13 @@ public class ParityGameGraph extends VertexLabelledGameGraph<Integer, Integer> {
 
     public Integer getMaximumPriority() {
         return super.getMaximumVertexLabel();
+    }
+
+    public void reduceParity() {
+        HashMap<Integer, Integer> priorities = this.getVertexLabels();
+        ArrayList<Integer> parityValues = getUniqueValues(priorities);
+        HashMap<Integer, Integer> optimizedValues = getOptimizedParityValues(parityValues);
+        priorities.replaceAll((v, w) -> optimizedValues.get(priorities.get(v)));
     }
 
 }

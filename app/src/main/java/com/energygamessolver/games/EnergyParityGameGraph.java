@@ -17,6 +17,9 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Objects;
 
+import static com.utils.GraphsUtils.getOptimizedParityValues;
+import static com.utils.GraphsUtils.getUniqueValues;
+
 public class EnergyParityGameGraph extends OneDimensionalLabelledGameGraph<Integer, Integer> {
 
     public EnergyParityGameGraph() {
@@ -88,6 +91,17 @@ public class EnergyParityGameGraph extends OneDimensionalLabelledGameGraph<Integ
             }
         }
         return verticesWithPriority;
+    }
+
+    public void reduceParity() {
+        HashMap<Integer, MultiLabel<Integer>> prioritiesMultiLabel = this.getVertexLabels();
+        HashMap<Integer, Integer> priorities = new HashMap<>();
+        for (Integer vertex : prioritiesMultiLabel.keySet()) {
+            priorities.put(vertex, prioritiesMultiLabel.get(vertex).getLabel(0));
+        }
+        ArrayList<Integer> parityValues = getUniqueValues(priorities);
+        HashMap<Integer, Integer> optimizedValues = getOptimizedParityValues(parityValues);
+        priorities.replaceAll((v, w) -> optimizedValues.get(priorities.get(v)));
     }
 
 }
