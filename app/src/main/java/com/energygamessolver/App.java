@@ -103,7 +103,7 @@ public class App {
         }
         MultiLabelledGameGraph<Integer, Integer> gameGraph = (MultiLabelledGameGraph<Integer, Integer>) new GameTranslator().translateMultiLabelledGameGraph(input);
 
-        EnergyGameGraph energyGameGraph = new GraphsUtils().getEnergyGameGraphFromMultiLabelledGameGraph(gameGraph, 0);
+        EnergyGameGraph energyGameGraph = GraphsUtils.getEnergyGameGraphFromMultiLabelledGameGraph(gameGraph, 0);
         StandardEnergySolver solver = new StandardEnergySolver(energyGameGraph);
 
         long usedMemoryAfterStandardComputation = runtime.totalMemory() - runtime.freeMemory();

@@ -43,26 +43,41 @@ public class SolverTests {
         StandardEnergySolver solver = new StandardEnergySolver(energyGameGraph);
         assertNotNull(solver, "solver should be created");
     }
-//
-//    @Test
-//    void testStandardEnergySolverValues() {
-//        EnergyGameGraph energyGameGraph = new EnergyGameGraph();
-//        energyGameGraph.addVertex(0, Player.MIN);
-//        energyGameGraph.addVertex(2, Player.MAX);
-//        energyGameGraph.addVertex(3, Player.MAX);
-//        energyGameGraph.addEdge(0, 2, -1);
-//        energyGameGraph.addEdge(0, 3, -1);
-//        energyGameGraph.addEdge(2, 0, 2);
-//        energyGameGraph.addEdge(2, 3, 0);
-//        energyGameGraph.addEdge(3, 0, 2);
-//        energyGameGraph.addEdge(3, 2, -1);
-//    }
+    @Test
+    void testEnergySolvers() {
+        Runtime runtime = Runtime.getRuntime();
+        long usedMemoryBefore = runtime.totalMemory() - runtime.freeMemory();
+        System.out.println("Used Memory before " + usedMemoryBefore);
+        CharStream input = null;
+        try {
+//            input = CharStreams.fromFileName("src/test/resources/energyGame.epg"); //HUGE FILE
+            input = CharStreams.fromFileName("src/test/resources/sampleFileCorrect.epg");
+        } catch (IOException e) {
+            // Handle the exception here
+            System.out.println("File not found");
+            e.printStackTrace();
+        }
+        MultiLabelledGameGraph<Integer, Integer> gameGraph = (MultiLabelledGameGraph<Integer, Integer>) new GameTranslator().translateMultiLabelledGameGraph(input);
+
+        EnergyGameGraph energyGameGraph = GraphsUtils.getEnergyGameGraphFromMultiLabelledGameGraph(gameGraph, 0);
+        StandardEnergySolver solver = new StandardEnergySolver(energyGameGraph);
+
+        long usedMemoryAfterStandardComputation = runtime.totalMemory() - runtime.freeMemory();
+
+        System.out.println("Memory increased:" + (usedMemoryAfterStandardComputation - usedMemoryBefore));
+
+        PermissiveEnergySolver permissiveEnergySolver = new PermissiveEnergySolver(energyGameGraph);
+        assertEquals(solver.solveForPlayer(Player.MIN), permissiveEnergySolver.solveForPlayer(Player.MIN));
+        assertEquals(solver.solveForPlayer(Player.MAX), permissiveEnergySolver.solveForPlayer(Player.MAX));
+        long usedMemoryAfter = runtime.totalMemory() - runtime.freeMemory();
+        System.out.println("Memory increased:" + (usedMemoryAfter - usedMemoryAfterStandardComputation));
+    }
 
     @Test
     void testEnergySolversEquivalence() {
         CharStream input = null;
         try {
-            input = CharStreams.fromFileName("src/test/resources/sampleFileCorrect.mpg");
+            input = CharStreams.fromFileName("src/test/resources/sampleFileCorrect.epg");
             System.out.println("File found");
         } catch (IOException e) {
             // Handle the exception here
@@ -74,7 +89,7 @@ public class SolverTests {
 
         System.out.println("multi graph created");
         System.out.println(multiGameGraph);
-        EnergyGameGraph energyGameGraph = new GraphsUtils().getEnergyGameGraphFromMultiLabelledGameGraph(multiGameGraph, 0);
+        EnergyGameGraph energyGameGraph = GraphsUtils.getEnergyGameGraphFromMultiLabelledGameGraph(multiGameGraph, 0);
 
         System.out.println("graph created");
 

@@ -19,7 +19,7 @@ public class TranslationTests {
 
         CharStream input = null;
         try {
-            input = CharStreams.fromFileName("src/test/resources/sampleFileCorrect.mpg");
+            input = CharStreams.fromFileName("src/test/resources/sampleFileCorrect.epg");
         } catch (IOException e) {
             // Handle the exception here
             System.out.println("File not found");
