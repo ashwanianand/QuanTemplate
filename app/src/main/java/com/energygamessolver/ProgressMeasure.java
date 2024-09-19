@@ -11,6 +11,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Objects;
 
@@ -27,10 +28,10 @@ import java.util.Objects;
  * - INFINITY: an Integer representing the value of infinity for the computation
  */
 
-public class ProgressMeasure {
+public class ProgressMeasure<VER> {
 
     // The progressMeasures HashMap stores the progress measures for each vertex
-    private final HashMap<Integer, Integer> progressMeasures;
+    private final HashMap<VER, Integer> progressMeasures;
 
     // INFINITY is set to the maximum value of Integer by default
     // Lombok annotations to generate getters and setters for INFINITY
@@ -47,39 +48,39 @@ public class ProgressMeasure {
     /**
      * Constructor for the ProgressMeasure class that take the number of vertices in the game graph
      * and initializes the progress measures for each vertex to 0.
-     * @param numVertices
-     *          the number of vertices in the graph
+     * @param vertices
+     *          the HashSet of vertices in the graph
      * Creates a progress measure with 0 as the value for each vertex.
      */
-    public ProgressMeasure(Integer numVertices) {
+    public ProgressMeasure(HashSet<VER> vertices) {
         this.progressMeasures = new HashMap<>();
-        initializeProgressMeasures(numVertices);
+        initializeProgressMeasures(vertices);
     }
 
     /**
      * Constructor for the ProgressMeasure class that take the number of vertices in the game graph
      * and the value of infinity for the computation.
      * The value of INFINITY usually depends on the input game graph.
-     * @param numVertices
-     *          the number of vertices in the graph
+     * @param vertices
+     *      *          the HashSet of vertices in the graph
      * @param infinity
      *          the value of infinity for the computation
      * Creates a progress measure with 0 as the value for each vertex.
      */
-    public ProgressMeasure(Integer numVertices, Integer infinity) {
+    public ProgressMeasure(HashSet<VER> vertices, Integer infinity) {
         this.progressMeasures = new HashMap<>();
         this.INFINITY = infinity;
-        initializeProgressMeasures(numVertices);
+        initializeProgressMeasures(vertices);
     }
 
     /**
      * Method to initialize the progress measures for each vertex to 0.
-     * @param numVertices
-     *          the number of vertices in the graph
+     * @param vertices
+     *          the HashSet of vertices in the graph
      */
-    public void initializeProgressMeasures(Integer numVertices) {
-        for (int i = 0; i < numVertices + 1; i++) {
-            progressMeasures.put(i, 0);
+    public void initializeProgressMeasures(HashSet<VER> vertices) {
+        for (VER vertex: vertices) {
+            progressMeasures.put(vertex, 0);
         }
     }
 
@@ -93,7 +94,7 @@ public class ProgressMeasure {
      * @param newValue
      *          the new value for the progress measure
      */
-    public void updateProgressMeasure(Integer vertex, Integer newValue) {
+    public void updateProgressMeasure(VER vertex, Integer newValue) {
         progressMeasures.put(vertex, Math.min(INFINITY, newValue));
     }
 
@@ -103,7 +104,7 @@ public class ProgressMeasure {
      *          the vertex for which the progress measure is to be retrieved
      * @return the value of the progress measure for the given vertex
      */
-    public Integer getValueForVertex(Integer vertex) {
+    public Integer getValueForVertex(VER vertex) {
         return progressMeasures.get(vertex);
     }
 
@@ -113,7 +114,7 @@ public class ProgressMeasure {
      */
     public String toString() {
         StringBuilder progressMeasuresString = new StringBuilder();
-        for (Map.Entry<Integer, Integer> progressMeasureAtVertex : progressMeasures.entrySet()) {
+        for (Map.Entry<VER, Integer> progressMeasureAtVertex : progressMeasures.entrySet()) {
             progressMeasuresString.append(progressMeasureAtVertex.getKey()).append(" : ");
             if (Objects.equals(progressMeasureAtVertex.getValue(), INFINITY)) {
                 progressMeasuresString.append("Infinity");

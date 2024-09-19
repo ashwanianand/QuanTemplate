@@ -15,19 +15,18 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Objects;
-import java.util.stream.IntStream;
 
 @Getter
 public class PermissiveEnergySolver extends StandardEnergySolver{
 
-    private PermissiveProgressMeasure permissiveProgressMeasure;
-    private PermissiveEnergyStrategy permissiveEnergyStrategy;
+    private PermissiveProgressMeasure<Integer> permissiveProgressMeasure;
+    private PermissiveEnergyStrategy<Integer> permissiveEnergyStrategy;
 
     public PermissiveEnergySolver(EnergyGameGraph energyGameGraph) {
         super(energyGameGraph);
     }
 
-    public ArrayList<Integer> solveForPlayer(Player player) {
+    public HashSet<Integer> solveForPlayer(Player player) {
         initialize(player);
 
         while (!incorrectVertices.isEmpty()) {
@@ -45,14 +44,14 @@ public class PermissiveEnergySolver extends StandardEnergySolver{
         }
 
         HashMap<Integer, HashMap<Integer, Integer>> activationEnergyOfEdges = new HashMap<>();
-        IntStream.range(0, energyGameGraph.getNumVertices() + 1).forEach(vertex -> {
-            for (Integer outgoingVertex : energyGameGraph.outNeighbors(vertex).keySet()) {
+        for (Integer vertex : energyGameGraph.getVertices()) {
+            for (Integer outgoingVertex : energyGameGraph.getOutNeighbors(vertex).keySet()) {
                 activationEnergyOfEdges.putIfAbsent(vertex, new HashMap<>());
                 activationEnergyOfEdges.get(vertex)
                         .put(outgoingVertex, permissiveProgressMeasure.getValueForEdge(vertex, outgoingVertex));
 //                activationEnergyOfEdges.put(vertex, new HashMap<>());
             }
-        });
+        }
 
         permissiveEnergyStrategy.computePermissiveEnergyStrategy(activationEnergyOfEdges,
                 permissiveProgressMeasure.getINFINITY());
@@ -61,18 +60,18 @@ public class PermissiveEnergySolver extends StandardEnergySolver{
 
 
     protected void initialize(Player player) {
-        ArrayList<Integer> verticesOwnedByPlayer = energyGameGraph.getVerticesOwnedByPlayer(player);
-        Integer numVertices = energyGameGraph.getNumVertices();
+        HashSet<Integer> verticesOwnedByPlayer = energyGameGraph.getVerticesOwnedBy(player);
+        HashSet<Integer> vertices = energyGameGraph.getVertices();
         HashMap<Integer, HashSet<Integer>> outNeighbors = new HashMap<>();
-        IntStream.range(0, numVertices + 1).forEach(vertex -> {
+        for (Integer vertex : vertices) {
             outNeighbors.put(vertex, new HashSet<>(energyGameGraph.getOutNeighbors(vertex).keySet()));
-        });
+        }
 
         // Initialize the progress measure and the strategy
-        permissiveProgressMeasure = new PermissiveProgressMeasure(numVertices,
+        permissiveProgressMeasure = new PermissiveProgressMeasure<>(vertices,
                 outNeighbors,
-                (energyGameGraph.getMaxEnergy() * energyGameGraph.getNumVertices()) + 1);
-        permissiveEnergyStrategy = new PermissiveEnergyStrategy(numVertices, player, verticesOwnedByPlayer);
+                (energyGameGraph.getMaximumEnergy() * energyGameGraph.getVertices().size()) + 1);
+        permissiveEnergyStrategy = new PermissiveEnergyStrategy<>(vertices, player, verticesOwnedByPlayer);
 
         super.initialize(player);
     }
@@ -80,7 +79,7 @@ public class PermissiveEnergySolver extends StandardEnergySolver{
 
     protected ArrayList<Integer> findIncorrectEdges(Integer vertex) {
         ArrayList<Integer> incorrectEdges = new ArrayList<>();
-        ArrayList<Integer> outgoingVertices = new ArrayList<>(energyGameGraph.outNeighbors(vertex).keySet());
+        ArrayList<Integer> outgoingVertices = new ArrayList<>(energyGameGraph.getOutNeighbors(vertex).keySet());
         // If there are no outgoing edges from the vertex, it has no incorrect edges
         if (outgoingVertices.isEmpty()) {
             return incorrectEdges;
@@ -109,7 +108,7 @@ public class PermissiveEnergySolver extends StandardEnergySolver{
             //          max{calculateValueForEdge(value of target vertex v, weight on edge w) | (vertex, v) is an edge}
             // new edge = argmax{calculateValueForEdge(value of target vertex v, weight on edge w)
             //              | (vertex, v) is an edge}
-            for (Integer outgoingVertex : energyGameGraph.outNeighbors(vertex).keySet()) {
+            for (Integer outgoingVertex : energyGameGraph.getOutNeighbors(vertex).keySet()) {
                 Integer valueForEdge = calculateValueForEdge(vertex, outgoingVertex);
                 if (newValue == null || valueForEdge > newValue) {
                     newValue = valueForEdge;
@@ -120,7 +119,7 @@ public class PermissiveEnergySolver extends StandardEnergySolver{
             //          min{calculateValueForEdge(value of target vertex v, weight on edge w) | (vertex, v) is an edge}
             // new edge = argmin{calculateValueForEdge(value of target vertex v, weight on edge w)
             //              | (vertex, v) is an edge}
-            for (Integer outgoingVertex : energyGameGraph.outNeighbors(vertex).keySet()) {
+            for (Integer outgoingVertex : energyGameGraph.getOutNeighbors(vertex).keySet()) {
                 Integer valueForEdge = calculateValueForEdge(vertex, outgoingVertex);
                 if (newValue == null || valueForEdge < newValue) {
                     newValue = valueForEdge;
@@ -139,7 +138,7 @@ public class PermissiveEnergySolver extends StandardEnergySolver{
             //          max{calculateValueForEdge(value of target vertex v, weight on edge w) | (vertex, v) is an edge}
             // new edge = argmax{calculateValueForEdge(value of target vertex v, weight on edge w)
             //              | (vertex, v) is an edge}
-            for (Integer outgoingVertex : energyGameGraph.outNeighbors(vertex).keySet()) {
+            for (Integer outgoingVertex : energyGameGraph.getOutNeighbors(vertex).keySet()) {
                 Integer valueForEdge = permissiveProgressMeasure.getValueForEdge(vertex, outgoingVertex);
                 if (newValue == null || valueForEdge > newValue) {
                     newValue = valueForEdge;
@@ -150,7 +149,7 @@ public class PermissiveEnergySolver extends StandardEnergySolver{
             //          min{calculateValueForEdge(value of target vertex v, weight on edge w) | (vertex, v) is an edge}
             // new edge = argmin{calculateValueForEdge(value of target vertex v, weight on edge w)
             //              | (vertex, v) is an edge}
-            for (Integer outgoingVertex : energyGameGraph.outNeighbors(vertex).keySet()) {
+            for (Integer outgoingVertex : energyGameGraph.getOutNeighbors(vertex).keySet()) {
                 Integer valueForEdge = permissiveProgressMeasure.getValueForEdge(vertex, outgoingVertex);
                 if (newValue == null || valueForEdge < newValue) {
                     newValue = valueForEdge;

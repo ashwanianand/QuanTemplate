@@ -1,119 +1,58 @@
 /*
- * This file is part of the Energy Games Solver.
+ * EnergyGameGraph
  *
- * Created by Ashwani Anand
+ * This file is a part of the project com.energygamessolver.
+ * Created by ashwani on 9/18/24.
  */
 
 package com.energygamessolver.games;
 
 import com.energygamessolver.Player;
+import com.energygamessolver.games.graphs.EdgeLabelledGameGraph;
+import lombok.Builder;
 import org.javatuples.Triplet;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Map;
+import java.util.HashSet;
 
-
-/**
- * This class extends the Graph class and adds a HashMap to store the energy of each vertex.
- * It also adds methods to get the energy of a vertex and modify the energy of a vertex.
- * <p>
- * If numVertices is k, the vertices in the graph are 0, 1, 2, ..., k.
- * Empty graphs are allowed, and numVertices is set to -1 in that case.
- * @see Graph
- */
-public class EnergyGameGraph extends GameGraph {
-
-
-    /**
-     * Constructor for the EnergyGameGraph class
-     * Creates an empty graph with 0 vertices.
-     */
+public class EnergyGameGraph extends EdgeLabelledGameGraph<Integer, Integer> {
     public EnergyGameGraph() {
         super();
     }
 
-
-    /**
-     * Constructor for the EnergyGameGraph class
-     * @param numVertices
-     *          the number of vertices in the graph
-     * @param ownership
-     *          a HashMap with the owner of each vertex
-     * Creates an edge free graph with **numVertices + 1** many vertices.
-     * Vertex enumeration starts from 0.
-     * Returns an IllegalArgumentException if the energy map is not total.
-     */
-    public EnergyGameGraph(Integer numVertices, HashMap<Integer, Player> ownership) {
-        super(numVertices, ownership);
+    public EnergyGameGraph(EnergyGameGraph graph) {
+        super(graph);
     }
 
-    /**
-     * Constructor for the EnergyGameGraph class
-     * @param numVertices
-     *          the number of vertices in the graph
-     * @param ownership
-     *          a HashMap with the owner of each vertex
-     * @param edges
-     *        a list of edges in the graph in the form of a triplet (source, target, weight)
-     * Creates a graph with **numVertices + 1** many vertices, and edges given in the list.
-     * Vertex enumeration starts from 0.
-     * Returns an IllegalArgumentException if the energy map is not total.
-     */
-    public EnergyGameGraph(Integer numVertices,
+    public EnergyGameGraph(HashSet<Integer> vertices,
+                           HashMap<Integer, Player> ownership) {
+        super(vertices, ownership);
+    }
+
+    public EnergyGameGraph(HashSet<Integer> vertices,
+                           HashMap<Integer, HashMap<Integer, Integer>> outgoingEdges,
+                           HashMap<Integer, HashMap<Integer, Integer>> incomingEdges,
+                           HashMap<Integer, Player> ownership) {
+        super(vertices, outgoingEdges, incomingEdges, ownership);
+    }
+
+    @Builder(builderMethodName = "builderWithEdgesList")
+    public EnergyGameGraph(HashSet<Integer> vertices,
                            HashMap<Integer, Player> ownership,
                            ArrayList<Triplet<Integer, Integer, Integer>> edges) {
-        super(numVertices, ownership, edges);
+        super(vertices, ownership, edges);
     }
 
-    /**
-     * This method returns the energy of an edge.
-     * @param u
-     *        the source vertex
-     * @param v
-     *        the target vertex
-     * @return the energy of the edge
-     */
-    public int getEnergy(Integer u, Integer v) {
-        return getWeight(u, v);
+    public Integer getEnergy(Integer source, Integer target) {
+        return super.getEdgeLabel(source, target);
     }
 
-    /**
-     * This method returns the maximum absolute energy in the graph.
-     * @return the maximum energy in the graph, denoted by W.
-     */
-    public int getMaxEnergy() {
-        return super.getMaxWeight();
+    public void setEnergy(Integer source, Integer target, Integer energy) {
+        super.setEdgeLabel(source, target, energy);
     }
 
-    /**
-     * Modifies the energy of an edge.
-     * @param u
-     *        a vertex in the graph
-     * @param v
-     *         a vertex in the graph
-     * @param e
-     *         the new energy of the vertex
-     * <br><br>
-     * Throws an IllegalArgumentException if the vertex is out of bounds.
-     */
-    public void modifyEnergy(Integer u, Integer v, Integer e) {
-        addEdge(u, v, e);
-    }
-
-    /**
-     * Returns the graph as a string.
-     * @return A string in the .mpg format
-     */
-    @Override
-    public String toString() {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i <= numVertices; i++) {
-            if (outNeighbors.containsKey(i)) {
-                sb.append(i).append(" ").append(getOwner(i)).append(" ");
-                sb.append(edgesFromVertex(i));
-            }
-        }
-        return sb.toString();
+    public Integer getMaximumEnergy() {
+        return super.getMaximumEdgeLabel();
     }
 }

@@ -11,6 +11,7 @@ import lombok.Getter;
 import org.javatuples.Pair;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 
 
 /**
@@ -25,19 +26,21 @@ import java.util.ArrayList;
  */
 
 @Getter
-public abstract class Strategy {
-    protected Integer numVertices;
+public abstract class Strategy<VER> {
+    protected HashSet<VER> vertices;
     protected Player player;
-    protected ArrayList<Integer> verticesOwnedByPlayer = new ArrayList<>();
+    protected HashSet<VER> verticesOwnedByPlayer = new HashSet<>();
 
     /**
      * Constructor for the Strategy class.
-     * @param numVertices an Integer representing the number of vertices in the game graph
+     * @param vertices a HashSet of VER representing the number of vertices in the game graph
      * @param player a Player object representing the player for which the strategy is defined
-     * @param verticesOwnedByPlayer an ArrayList of Integers representing the vertices owned by the player
+     * @param verticesOwnedByPlayer a Hashset of VER representing the vertices owned by the player
      */
-    public Strategy(Integer numVertices, Player player, ArrayList<Integer> verticesOwnedByPlayer) {
-        this.numVertices = numVertices;
+    public Strategy(HashSet<VER> vertices,
+                    Player player,
+                    HashSet<VER> verticesOwnedByPlayer) {
+        this.vertices = vertices;
         this.player = player;
         this.verticesOwnedByPlayer.addAll(verticesOwnedByPlayer);
     }
@@ -45,6 +48,6 @@ public abstract class Strategy {
     /**
      * Abstract method to check if the strategy defines an outgoing edge for every vertex
      */
-    public abstract Pair<Boolean, ArrayList<Integer>> isStrategyWellDefined();
+    public abstract Pair<Boolean, ArrayList<VER>> isStrategyWellDefined();
 
 }

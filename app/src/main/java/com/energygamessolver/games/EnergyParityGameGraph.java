@@ -2,92 +2,92 @@
  * EnergyParityGameGraph
  *
  * This file is a part of the project com.energygamessolver.
- * Created by ashwani on 9/16/24.
+ * Created by ashwani on 9/19/24.
  */
 
 package com.energygamessolver.games;
 
 import com.energygamessolver.Player;
+import com.energygamessolver.games.graphs.MultiLabel;
+import com.energygamessolver.games.graphs.OneDimensionalLabelledGameGraph;
 import org.javatuples.Triplet;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Objects;
 
-import static com.utils.GraphsUtils.getDistinctParityValues;
-import static com.utils.GraphsUtils.getNewPriorityMap;
+public class EnergyParityGameGraph extends OneDimensionalLabelledGameGraph<Integer, Integer> {
 
-public class EnergyParityGameGraph extends GeneralizedGameGraph {
     public EnergyParityGameGraph() {
         super();
     }
 
-    public EnergyParityGameGraph(EnergyParityGameGraph energyParityGameGraph) {
-        super(energyParityGameGraph);
+    public EnergyParityGameGraph(EnergyParityGameGraph graph) {
+        super(graph);
     }
 
-    public EnergyParityGameGraph(Integer numVertices, HashMap<Integer, Player> ownership) {
-        super(numVertices, ownership);
+    public EnergyParityGameGraph(HashSet<Integer> vertices,
+                                 HashMap<Integer, Integer> parity,
+                                 HashMap<Integer, HashMap<Integer, Integer>> outgoingEdges,
+                                 HashMap<Integer, HashMap<Integer, Integer>> incomingEdges,
+                                 HashMap<Integer, Player> ownership) {
+        super(vertices, parity, outgoingEdges, incomingEdges, ownership);
     }
 
-    public EnergyParityGameGraph(Integer numVertices,
+    public EnergyParityGameGraph(HashSet<Integer> vertices,
+                                 HashMap<Integer, Integer> parity,
+                                 HashMap<Integer, Player> ownership) {
+        super(vertices, parity, ownership);
+    }
+
+    public EnergyParityGameGraph(HashSet<Integer> vertices,
+                                 HashMap<Integer, Integer> parity,
                                  HashMap<Integer, Player> ownership,
-                                 ArrayList<Triplet<Integer, Integer, MultiLabel>>edges) {
-        super(numVertices, ownership,1, 1, edges);
+                                 ArrayList<Triplet<Integer, Integer, Integer>> edges) {
+        super(vertices, parity, edges, ownership);
     }
 
-    public Integer getPriority(Integer sourceVertex, Integer targetVertex) {
-        return getLabels(sourceVertex, targetVertex).getLabel(1);
+    public void addVertex(Integer vertex, Integer parity, Player owner) {
+        super.addVertex(vertex, new MultiLabel<>(parity), owner);
     }
 
-    public Integer getEnergy(Integer sourceVertex, Integer targetVertex) {
-        return getLabels(sourceVertex, targetVertex).getLabel(0);
+    public void addEdge(Integer source, Integer target, Integer energy) {
+        super.addEdge(source, target, new MultiLabel<>(energy));
     }
 
-    public Integer getMaxPriority() {
-        return super.getMaxLabel(1);
+    public Integer getParity(Integer vertex) {
+        return super.getVertexLabel(vertex).getLabel(0);
     }
 
-    public Integer getMaxEnergy() {
-        return super.getMaxLabel(0);
+    public void setParity(Integer vertex, Integer parity) {
+        super.setVertexLabel(vertex, new MultiLabel<>(parity));
     }
 
-    public void modifyPriority(Integer sourceVertex, Integer targetVertex, Integer priority) {
-        MultiLabel labels = getLabels(sourceVertex, targetVertex);
-        labels.changeLabel(1, priority);
-        addEdge(sourceVertex, targetVertex, labels);
+    public Integer getMaximumParity() {
+        return super.getMaximumVertexLabel();
     }
 
-    public void modifyEnergy(Integer sourceVertex, Integer targetVertex, Integer energy) {
-        MultiLabel labels = getLabels(sourceVertex, targetVertex);
-        labels.changeLabel(0, energy);
-        addEdge(sourceVertex, targetVertex, labels);
+    public Integer getEnergy(Integer source, Integer target) {
+        return super.getEdgeLabel(source, target).getLabel();
     }
 
-    public void reduceParity() {
-        ArrayList<Integer> distinctParityValues = getDistinctParityValues(this);
-        HashMap<Integer, Integer> newPriorityMap = getNewPriorityMap(distinctParityValues);
+    public void setEnergy(Integer source, Integer target, Integer energy) {
+        super.setEdgeLabel(source, target, new MultiLabel<>(energy));
+    }
 
-        for (int i = 0; i <= numVertices; i++) {
-            for (Integer target : outNeighbors.get(i).keySet()) {
-                Integer priority = getPriority(i, target);
-                modifyPriority(i, target, newPriorityMap.get(priority));
+    public Integer getMaximumEnergy() {
+        return super.getMaximumEdgeLabel();
+    }
+
+    public HashSet<Integer> getVerticesWithPriority(Integer priority) {
+        HashSet<Integer> verticesWithPriority = new HashSet<>();
+        for (Integer vertex : getVertices()) {
+            if (Objects.equals(getParity(vertex), priority)) {
+                verticesWithPriority.add(vertex);
             }
         }
+        return verticesWithPriority;
     }
-
-    @Override
-    public EnergyGameGraph getEnergyGameGraph(int index) {
-        return super.getEnergyGameGraph(0);
-    }
-
-    @Override
-    public ParityGameGraph getParityGameGraph(int index) {
-        return super.getParityGameGraph(1);
-    }
-
-    public ArrayList<Integer> allVerticesWithPriority(int priority) {
-
-    }
-
 
 }

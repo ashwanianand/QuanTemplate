@@ -1,5 +1,5 @@
 /*
- * GeneralizedGameTranslator
+ * GameTranslator
  * <p>
  * This file is a part of the project com.energygamessolver.
  * Created by ashwani on 23/08/2024.

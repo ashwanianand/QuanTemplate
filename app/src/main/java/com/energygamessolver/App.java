@@ -5,24 +5,21 @@ package com.energygamessolver;
 
 
 import com.energygamessolver.games.EnergyGameGraph;
-import com.energygamessolver.games.GeneralizedGameGraph;
+import com.energygamessolver.games.graphs.MultiLabelledGameGraph;
 import com.energygamessolver.solvers.PermissiveEnergySolver;
 import com.energygamessolver.solvers.StandardEnergySolver;
-import com.energygamessolver.translator.GeneralizedGameTranslator;
+import com.energygamessolver.translator.GameTranslator;
 import com.utils.GraphsUtils;
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.CharStreams;
+import org.javatuples.Triplet;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class App {
     /*
      * @return a greeting
-     * @see Solver
      * description: This method returns a greeting
      */
     public String getGreeting() {
@@ -34,17 +31,16 @@ public class App {
 
         System.out.println(new App().getGreeting());
 
-
-        EnergyGameGraph energyGameGraph = new EnergyGameGraph();
-        energyGameGraph.addVertex(Player.MIN);
-        energyGameGraph.addVertex(Player.MAX);
-        energyGameGraph.addVertex(Player.MAX);
-        energyGameGraph.addEdge(0, 1, -1);
-        energyGameGraph.addEdge(0, 2, -1);
-        energyGameGraph.addEdge(1, 0, 2);
-        energyGameGraph.addEdge(1, 1, 0);
-        energyGameGraph.addEdge(2, 0, 2);
-        energyGameGraph.addEdge(2, 2, -1);
+        EnergyGameGraph energyGameGraph = EnergyGameGraph.builderWithEdgesList()
+                .vertices(new HashSet<>(List.of(0, 1, 2)))
+                .ownership(new HashMap<>(Map.of(0, Player.MIN, 1, Player.MAX, 2, Player.MAX)))
+                .edges(new ArrayList<>(List.of(new Triplet<>(0, 1, -1),
+                        new Triplet<>(0, 2, -1),
+                        new Triplet<>(1, 0, 2),
+                        new Triplet<>(1, 1, 0),
+                        new Triplet<>(2, 0, 2),
+                        new Triplet<>(2, 2, -1))))
+                .build();
         System.out.println(energyGameGraph);
 
         StandardEnergySolver solver = new StandardEnergySolver(energyGameGraph);
@@ -69,26 +65,17 @@ public class App {
         System.out.println(permissiveEnergySolver.getPermissiveEnergyStrategy());
 
 
+        System.out.println("Big game:");
+        testEnergySolvers();
 
-        System.out.println("Predecessor:");
-        System.out.println(GraphsUtils.predecessor(energyGameGraph, new ArrayList<>(List.of(0, 2)), Player.MIN));
-        System.out.println("Attractor:");
-        System.out.println(GraphsUtils.attractor(energyGameGraph, new ArrayList<>(List.of(0, 2)), Player.MIN));
-
-        GraphsUtils.subgraph(energyGameGraph, new ArrayList<>(List.of(0, 2)));
-        System.out.println(energyGameGraph);
-
-//        testEnergySolvers();
-
-
-
-//        permissiveEnergyStrategy();
+        permissiveEnergyStrategy();
     }
 
     public static void permissiveEnergyStrategy() {
 
-        PermissiveEnergyStrategy permissiveEnergyStrategy = new PermissiveEnergyStrategy(
-                3, Player.MAX, new ArrayList<>(List.of(0, 2)));
+        System.out.println("Solving permissively");
+        PermissiveEnergyStrategy<Integer> permissiveEnergyStrategy = new PermissiveEnergyStrategy<>(
+                new HashSet<>(Set.of(0,1,2,3)), Player.MAX, new HashSet<>(List.of(0, 2)));
         System.out.println(permissiveEnergyStrategy);
         Integer infinity = 5;
         HashMap<Integer, HashMap<Integer, Integer>> activationEnergyOfEdges = new HashMap<>();
@@ -98,6 +85,8 @@ public class App {
         activationEnergyOfEdges.put(3, new HashMap<>(Map.of(0, 5, 1,5)));
         permissiveEnergyStrategy.computePermissiveEnergyStrategy(activationEnergyOfEdges, infinity);
         System.out.println(permissiveEnergyStrategy);
+
+        System.out.println("Solving permissively");
     }
 
     public static void testEnergySolvers() {
@@ -106,17 +95,15 @@ public class App {
         System.out.println("Used Memory before " + usedMemoryBefore);
         CharStream input = null;
         try {
-            input = CharStreams.fromFileName("app/src/test/resources/sampleEnergyParity.epg");
+            input = CharStreams.fromFileName("app/src/test/resources/energyGame.mpg");
         } catch (IOException e) {
             // Handle the exception here
             System.out.println("File not found");
             e.printStackTrace();
         }
-        GeneralizedGameGraph gameGraph = new GeneralizedGameTranslator().translateGeneralizedGame(input);
+        MultiLabelledGameGraph<Integer, Integer> gameGraph = (MultiLabelledGameGraph<Integer, Integer>) new GameTranslator().translateMultiLabelledGameGraph(input);
 
-        EnergyGameGraph energyGameGraph = gameGraph.getEnergyGameGraph(0);
-
-
+        EnergyGameGraph energyGameGraph = new GraphsUtils().getEnergyGameGraphFromMultiLabelledGameGraph(gameGraph, 0);
         StandardEnergySolver solver = new StandardEnergySolver(energyGameGraph);
 
         long usedMemoryAfterStandardComputation = runtime.totalMemory() - runtime.freeMemory();

@@ -17,23 +17,23 @@ public interface EpgGrammarVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitEpgFile(EpgGrammarParser.EpgFileContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link EpgGrammarParser#fileType}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitFileType(EpgGrammarParser.FileTypeContext ctx);
-	/**
 	 * Visit a parse tree produced by {@link EpgGrammarParser#vertices}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
 	T visitVertices(EpgGrammarParser.VerticesContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link EpgGrammarParser#edgesFromVertex}.
+	 * Visit a parse tree produced by {@link EpgGrammarParser#outgoingEdgesFromVertex}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitEdgesFromVertex(EpgGrammarParser.EdgesFromVertexContext ctx);
+	T visitOutgoingEdgesFromVertex(EpgGrammarParser.OutgoingEdgesFromVertexContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link EpgGrammarParser#priority}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPriority(EpgGrammarParser.PriorityContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link EpgGrammarParser#vertex}.
 	 * @param ctx the parse tree
