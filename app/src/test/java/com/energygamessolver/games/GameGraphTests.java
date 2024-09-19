@@ -2,7 +2,11 @@
 package com.energygamessolver.games;
 
 import com.energygamessolver.Player;
+import com.energygamessolver.templates.CoLive;
+import com.energygamessolver.templates.Group;
+import com.energygamessolver.templates.LiveGroup;
 import com.utils.GraphsUtils;
+import org.javatuples.Pair;
 import org.javatuples.Triplet;
 import org.junit.jupiter.api.Test;
 
@@ -159,13 +163,104 @@ class GameGraphTests {
         energyParityGameGraph.addEdge(0, 1, 1);
         energyParityGameGraph.addEdge(1, 0, 2);
 
-        EnergyGameGraph energyGameGraphA = GraphsUtils.getEnergyGameGraphFromEnergyParityGameGraph(energyParityGameGraph);
+        EnergyGameGraph energyGameGraphA = GraphsUtils.getEnergyGameGraphFromMultiLabelledGameGraph(energyParityGameGraph, 0);
         assertEquals(energyGameGraphA.getEnergy(0, 1), 1, "energy of edge 0->1 should be 1");
         assertEquals(energyGameGraphA.getEnergy(1, 0), 2, "energy of edge 1->0 should be 2");
 
         EnergyGameGraph energyGameGraphB = GraphsUtils.getEnergyGameGraphFromMultiLabelledGameGraph(energyParityGameGraph, 0);
         assertEquals(energyGameGraphB.getOutNeighbors(0), energyGameGraphA.getOutNeighbors(0),
                 "out neighbors of 0 should be same");
+    }
+
+    @Test
+    void testEnergyGames() {
+        EnergyGameGraph energyGameGraph = EnergyGameGraph.builderWithEdgesList()
+                .vertices(new HashSet<>(List.of(0, 1, 2)))
+                .ownership(new HashMap<>(Map.of(0, Player.MIN, 1, Player.MAX, 2, Player.MAX)))
+                .edges(new ArrayList<>(List.of(new Triplet<>(0, 1, -1),
+                        new Triplet<>(0, 2, -1),
+                        new Triplet<>(1, 0, 2),
+                        new Triplet<>(1, 1, 0),
+                        new Triplet<>(2, 0, 2),
+                        new Triplet<>(2, 2, -3))))
+                .build();
+        assertEquals(energyGameGraph.getMaximumEnergy(), 2, "maximum energy should be 2");
+        assertEquals(energyGameGraph.getMaximumAbsoluteEnergy(), 3, "maximum absolute energy should be 3");
+        assertEquals(energyGameGraph.getEnergy(0, 1), -1, "energy of edge 0->1 should be -1");
+
+        energyGameGraph.setEnergy(0, 1, 1);
+        assertEquals(energyGameGraph.getEnergy(0, 1), 1, "energy of edge 0->1 should be 1");
+    }
+
+    @Test
+    void testParityGames() {
+        ParityGameGraph parityGameGraph = new ParityGameGraph();
+        parityGameGraph.addVertex(0, 0, Player.MAX);
+        parityGameGraph.addVertex(1, 1, Player.MIN);
+        parityGameGraph.addVertex(2, 0, Player.MAX);
+        parityGameGraph.addEdge(0, 1);
+        parityGameGraph.addEdge(1, 0);
+        parityGameGraph.addEdge(1, 1);
+
+        assertEquals(parityGameGraph.getPriority(0), 0, "priority of 0 should be 0");
+        assertEquals(parityGameGraph.getOwner(0), Player.MAX, "owner of 0 should be MAX");
+
+        parityGameGraph.setPriority(0, 1);
+        assertEquals(parityGameGraph.getPriority(0), 1, "priority of 0 should be 1");
+
+        assertEquals(parityGameGraph.getMaximumPriority(), 1, "maximum priority should be 1");
+        parityGameGraph.setPriority(2, 2);
+        assertEquals(parityGameGraph.getMaximumPriority(), 2, "maximum priority should be 2");
+
+    }
+
+    @Test
+    void testTemplates() {
+        CoLive<Integer> coLive = new CoLive<>();
+        coLive.addEdge(0, 1);
+        coLive.addEdge(0, 2);
+        coLive.addEdge(1, 0);
+        coLive.addEdge(1, 1);
+        coLive.addEdge(2, 0);
+        coLive.addEdge(2, 2);
+
+        assertEquals(coLive.getOutgoingEdges(0), new HashSet<>(List.of(1, 2)),
+                "outgoing edges of 0 should be 1, 2");
+        assertEquals(coLive.getOutgoingEdges(1), new HashSet<>(List.of(0, 1)),
+                "outgoing edges of 1 should be 0, 1");
+        assertEquals(coLive.getOutgoingEdges(2), new HashSet<>(List.of(0, 2)),
+                "outgoing edges of 2 should be 0, 2");
+
+        Group<Integer> group = new Group<>();
+        group.addEdge(0, 1);
+        group.addEdge(0, 2);
+        group.addEdge(1, 0);
+        group.addEdge(1, 1);
+        group.addEdge(2, 0);
+        group.addEdge(2, 2);
+
+        assertEquals(group.getOutgoingEdges(0), new HashSet<>(List.of(1, 2)),
+                "outgoing edges of 0 should be 1, 2");
+        assertEquals(group.getOutgoingEdges(1), new HashSet<>(List.of(0, 1)),
+                "outgoing edges of 1 should be 0, 1");
+        assertEquals(group.getOutgoingEdges(2), new HashSet<>(List.of(0, 2)),
+                "outgoing edges of 2 should be 0, 2");
+
+        LiveGroup<Integer> liveGroup = new LiveGroup<>();
+        liveGroup.addGroup(new Group<>(new ArrayList<>(List.of(new Pair<>(0, 1), new Pair<>(0, 2)))));
+        liveGroup.addGroup(new Group<>(new ArrayList<>(List.of(new Pair<>(1, 0), new Pair<>(1, 1)))));
+        liveGroup.addGroup(new Group<>(new ArrayList<>(List.of(new Pair<>(2, 0), new Pair<>(2, 2)))));
+
+        assertEquals(liveGroup.getLiveGroups().size(), 3, "live groups should have 3 groups");
+
+        liveGroup.addEdgeToGroup(0, 1, 1);
+        Group<Integer> group1 = liveGroup.getLiveGroups().get(1);
+        liveGroup.addEdgeToGroup(group1, 1, 2);
+
+        assertEquals(liveGroup.getLiveGroups().get(0).getOutgoingEdges(1), new HashSet<>(List.of(1)),
+                "outgoing edges of 1 in group 0 should be 1");
+        assertEquals(liveGroup.getLiveGroups().get(1).getOutgoingEdges(1), new HashSet<>(List.of(0, 1, 2)),
+                "outgoing edges of 1 in group 1 should be 0");
     }
 
     @Test

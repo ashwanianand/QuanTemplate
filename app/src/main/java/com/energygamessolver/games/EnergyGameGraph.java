@@ -55,4 +55,17 @@ public class EnergyGameGraph extends EdgeLabelledGameGraph<Integer, Integer> {
     public Integer getMaximumEnergy() {
         return super.getMaximumEdgeLabel();
     }
+
+    public Integer getMaximumAbsoluteEnergy() {
+        int maxAbsoluteEnergy = 0;
+        for (Integer vertex : vertices) {
+            for (Integer target : outgoingEdges.get(vertex).keySet()) {
+                int absEnergy = Math.abs(getEnergy(vertex, target));
+                if (absEnergy > maxAbsoluteEnergy) {
+                    maxAbsoluteEnergy = absEnergy;
+                }
+            }
+        }
+        return maxAbsoluteEnergy;
+    }
 }

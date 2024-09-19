@@ -115,7 +115,7 @@ public class StandardEnergySolver {
 
         // Initialize the progress measure and the strategy
         progressMeasure = new ProgressMeasure<>(verticesInGraph,
-                (energyGameGraph.getMaximumEnergy() * energyGameGraph.getVertices().size()) + 1);
+                (energyGameGraph.getMaximumAbsoluteEnergy() * energyGameGraph.getVertices().size()) + 1);
         energyStrategy = new MemorylessStrategy<>(verticesInGraph, player, verticesOwnedByPlayer);
 
 

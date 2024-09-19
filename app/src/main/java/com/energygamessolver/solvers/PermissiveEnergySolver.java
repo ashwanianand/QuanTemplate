@@ -70,7 +70,7 @@ public class PermissiveEnergySolver extends StandardEnergySolver{
         // Initialize the progress measure and the strategy
         permissiveProgressMeasure = new PermissiveProgressMeasure<>(vertices,
                 outNeighbors,
-                (energyGameGraph.getMaximumEnergy() * energyGameGraph.getVertices().size()) + 1);
+                (energyGameGraph.getMaximumAbsoluteEnergy() * energyGameGraph.getVertices().size()) + 1);
         permissiveEnergyStrategy = new PermissiveEnergyStrategy<>(vertices, player, verticesOwnedByPlayer);
 
         super.initialize(player);

@@ -14,6 +14,7 @@ import org.javatuples.Pair;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 
 
 @Log
@@ -36,20 +37,31 @@ public class VertexLabelledGameGraph<VER, VLABEL extends Comparable<VLABEL>> ext
 
     public VertexLabelledGameGraph(HashSet<VER> vertices,
                                    HashMap<VER, VLABEL> vertexLabels,
-                                   HashMap<VER, HashMap<VER, Void>> outgoingEdges,
-                                   HashMap<VER, HashMap<VER, Void>> incomingEdges,
-                                   HashMap<VER, Player> ownership) {
-        super(vertices, vertexLabels, outgoingEdges, incomingEdges, ownership);
-    }
-
-    public VertexLabelledGameGraph(HashSet<VER> vertices,
-                                   HashMap<VER, VLABEL> vertexLabels,
                                    ArrayList<Pair<VER, VER>> edges,
                                    HashMap<VER, Player> ownership) {
         super(vertices, vertexLabels, ownership);
         for (Pair<VER, VER> edge : edges) {
             addEdge(edge.getValue0(), edge.getValue1());
         }
+    }
+
+    public VertexLabelledGameGraph(HashSet<VER> vertices,
+                                   HashMap<VER, VLABEL> vertexLabels,
+                                   HashMap<VER, HashSet<VER>> outgoingEdges,
+                                   HashMap<VER, HashSet<VER>> incomingEdges,
+                                   HashMap<VER, Player> ownership) {
+        super(vertices, vertexLabels, getEdgesMaps(outgoingEdges), getEdgesMaps(incomingEdges), ownership);
+    }
+
+    private static <VER> HashMap<VER, HashMap<VER, Void>> getEdgesMaps(HashMap<VER, HashSet<VER>> map) {
+        HashMap<VER, HashMap<VER, Void>> edges = new HashMap<>();
+        for (Map.Entry<VER, HashSet<VER>> entry : map.entrySet()) {
+            for (VER target : entry.getValue()) {
+                edges.putIfAbsent(entry.getKey(), new HashMap<>());
+                edges.get(entry.getKey()).put(target, null);
+            }
+        }
+        return edges;
     }
 
     public void addEdge(VER source, VER target) {

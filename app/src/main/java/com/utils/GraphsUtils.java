@@ -3,6 +3,7 @@ package com.utils;
 import com.energygamessolver.Player;
 import com.energygamessolver.games.EnergyGameGraph;
 import com.energygamessolver.games.EnergyParityGameGraph;
+import com.energygamessolver.games.ParityGameGraph;
 import com.energygamessolver.games.graphs.MultiLabel;
 import com.energygamessolver.games.graphs.MultiLabelledGameGraph;
 import org.javatuples.Pair;
@@ -62,6 +63,16 @@ public final class GraphsUtils {
                 multiGameGraph.getOwnership());
     }
 
+    public static ParityGameGraph getParityGameGraphFromMultiLabelledGameGraph(
+            MultiLabelledGameGraph<Integer, Integer> multiGameGraph,
+            int index) {
+
+        return new ParityGameGraph(multiGameGraph.getVertices(),
+                projectVertexMapToIndex(multiGameGraph.getVertexLabels(), index),
+                getNeighboursMap(multiGameGraph.getOutgoingEdges()),
+                getNeighboursMap(multiGameGraph.getIncomingEdges()),
+                multiGameGraph.getOwnership());
+    }
 
     public static EnergyParityGameGraph getEnergyParityGameGraphFromMultiLabelledGameGraph(
             MultiLabelledGameGraph<Integer, Integer> multiGameGraph,
@@ -99,12 +110,17 @@ public final class GraphsUtils {
         return newMap;
     }
 
-    public static EnergyGameGraph getEnergyGameGraphFromEnergyParityGameGraph(
-            EnergyParityGameGraph energyParityGameGraph) {
-        return new EnergyGameGraph(energyParityGameGraph.getVertices(),
-                projectEdgeMapToIndex(energyParityGameGraph.getOutgoingEdges(), 0),
-                projectEdgeMapToIndex(energyParityGameGraph.getIncomingEdges(), 0),
-                energyParityGameGraph.getOwnership());
+    private static HashMap<Integer, HashSet<Integer>> getNeighboursMap(
+            HashMap<Integer, HashMap<Integer, MultiLabel<Integer>>> map) {
+        HashMap<Integer, HashSet<Integer>> newMap = new HashMap<>();
+        for (Integer key : map.keySet()) {
+            HashMap<Integer, MultiLabel<Integer>> innerMap = map.get(key);
+            HashSet<Integer> newInnerMap = new HashSet<>(innerMap.keySet());
+            newMap.put(key, newInnerMap);
+        }
+        return newMap;
     }
+
+
 
 }
