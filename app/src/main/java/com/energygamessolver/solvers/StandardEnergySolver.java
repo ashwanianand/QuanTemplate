@@ -126,7 +126,7 @@ public class StandardEnergySolver {
             incorrectEdgesFromVertexCount.put(vertex, incorrectEdges.size());
             incorrectEdgesFromVertexList.put(vertex, incorrectEdges);
             markVertexIncorrect(vertex, incorrectEdges);
-        };
+        }
     }
 
     /**
