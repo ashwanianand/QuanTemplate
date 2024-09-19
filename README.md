@@ -24,11 +24,11 @@ The source files are located in ```/app/src/main/java/com/energygamessolver```
 
 ### TODOs
 - [x] Setup CI/CD pipeline
-- [] Setup checkstyle (code commented out due to issues)
 - [x] toString for the newly defined classes
 - [x] Parser for energy games
 - [x] Old solver for energy games
 - [x] New solver for energy games
+- [x] Standard energy parity solver
 - [] Multi-energy games
 - [] Energy parity games
 - [] Script to run the tool
