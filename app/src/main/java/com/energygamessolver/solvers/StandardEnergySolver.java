@@ -70,7 +70,7 @@ public class StandardEnergySolver {
      * @return
      *       a memoryless strategy for the player
      */
-    public ArrayList<Integer> solveForPlayer(Player player) {
+    public HashSet<Integer> solveForPlayer(Player player) {
 
         // Initialize all the variables
         initialize(player);
@@ -390,9 +390,9 @@ public class StandardEnergySolver {
      * @return
      *    the list of vertices in the graph that are in the winning region of the player
      */
-    public ArrayList<Integer> getWinningRegion(Player player) {
-        ArrayList<Integer> minWinningRegion = new ArrayList<>();
-        ArrayList<Integer> maxWinningRegion = new ArrayList<>();
+    public HashSet<Integer> getWinningRegion(Player player) {
+        HashSet<Integer> minWinningRegion = new HashSet<>();
+        HashSet<Integer> maxWinningRegion = new HashSet<>();
         for (Integer vertex : energyGameGraph.getVertices()) {
             if (progressMeasure.getValueForVertex(vertex) < progressMeasure.getINFINITY()) {
                 minWinningRegion.add(vertex);

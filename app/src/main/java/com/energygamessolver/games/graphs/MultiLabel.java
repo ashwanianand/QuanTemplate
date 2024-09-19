@@ -21,6 +21,11 @@ public class MultiLabel<T> {
         labels = new ArrayList<>();
     }
 
+    public MultiLabel(T label) {
+        labels = new ArrayList<>();
+        labels.add(label);
+    }
+
     public MultiLabel(ArrayList<T> labels) {
         this.labels = labels;
     }
@@ -51,5 +56,13 @@ public class MultiLabel<T> {
 
     public int getDimension() {
         return labels.size();
+    }
+
+    public Label<T> toLabel() {
+        if (labels.size() == 1) {
+            return new Label<>(labels.get(0));
+        } else {
+            throw new IllegalStateException("Cannot convert to Label because dimension is greater than 1");
+        }
     }
 }

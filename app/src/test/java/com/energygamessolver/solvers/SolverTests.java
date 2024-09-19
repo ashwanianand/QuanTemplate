@@ -10,6 +10,7 @@ package com.energygamessolver.solvers;
 
 import com.energygamessolver.Player;
 import com.energygamessolver.games.EnergyGameGraph;
+import com.energygamessolver.games.EnergyParityGameGraph;
 import com.energygamessolver.games.graphs.MultiLabelledGameGraph;
 import com.energygamessolver.translator.GameTranslator;
 import com.utils.GraphsUtils;
@@ -18,6 +19,8 @@ import org.antlr.v4.runtime.CharStreams;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.util.HashSet;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -94,6 +97,38 @@ public class SolverTests {
 
         System.out.println("done");
 
+    }
+
+    @Test
+    void testStandardEnergyParitySolver() {
+        CharStream input = null;
+        try {
+            input = CharStreams.fromFileName("src/test/resources/simpleEnergyParity.epg");
+            System.out.println("File found");
+        } catch (IOException e) {
+            // Handle the exception here
+            System.out.println("File not found");
+            e.printStackTrace();
+        }
+        MultiLabelledGameGraph<Integer, Integer> multiGameGraph = (MultiLabelledGameGraph<Integer, Integer>) new GameTranslator().translateMultiLabelledGameGraph(input);
+        System.out.println(multiGameGraph);
+        EnergyParityGameGraph energyParityGameGraph = GraphsUtils.getEnergyParityGameGraphFromMultiLabelledGameGraph(multiGameGraph, 0);
+
+        StandardEnergyParitySolver solver = new StandardEnergyParitySolver(energyParityGameGraph);
+        assertEquals(solver.solveForPlayer(Player.MIN), new HashSet<>(Set.of(1,2)), "Solutions should be same");
+    }
+
+    @Test
+    void testSimplerEnergyParity() {
+        EnergyGameGraph energyGameGraph = new EnergyGameGraph();
+        energyGameGraph.addVertex(1, Player.MIN);
+        energyGameGraph.addVertex(2, Player.MIN);
+        energyGameGraph.addEdge(1, 1, -18);
+        energyGameGraph.addEdge(1, 2, 9);
+        energyGameGraph.addEdge(2, 1, 0);
+
+        StandardEnergySolver solver = new StandardEnergySolver(energyGameGraph);
+        assertEquals(solver.solveForPlayer(Player.MIN), new HashSet<>(Set.of(1, 2)), "Solutions should be same");
     }
 
 }

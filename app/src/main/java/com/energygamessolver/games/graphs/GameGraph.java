@@ -8,6 +8,7 @@
 package com.energygamessolver.games.graphs;
 
 import com.energygamessolver.Player;
+import com.utils.GraphsUtils;
 import lombok.Data;
 import org.javatuples.Triplet;
 
@@ -87,8 +88,15 @@ public abstract class GameGraph<VER, VLABEL, ELABEL> {
     public GameGraph(GameGraph<VER, VLABEL, ELABEL> graph) {
         this.vertices = new HashSet<>(graph.vertices);
         this.vertexLabels = new HashMap<>(graph.vertexLabels);
-        this.outgoingEdges = new HashMap<>(graph.outgoingEdges);
-        this.incomingEdges = new HashMap<>(graph.incomingEdges);
+        this.outgoingEdges = new HashMap<>();
+        for (VER vertex : graph.outgoingEdges.keySet()) {
+            this.outgoingEdges.put(vertex, new HashMap<>(graph.outgoingEdges.get(vertex)));
+        }
+        this.incomingEdges = new HashMap<>();
+        for (VER vertex : graph.incomingEdges.keySet()) {
+            this.incomingEdges.put(vertex, new HashMap<>(graph.incomingEdges.get(vertex)));
+        }
+//        this.incomingEdges = new HashMap<>(graph.incomingEdges);
         this.ownership = new HashMap<>(graph.ownership);
     }
 
@@ -113,12 +121,14 @@ public abstract class GameGraph<VER, VLABEL, ELABEL> {
         vertices.remove(vertex);
         vertexLabels.remove(vertex);
         ownership.remove(vertex);
+        for (VER outNeighbor : outgoingEdges.get(vertex).keySet()) {
+            incomingEdges.get(outNeighbor).remove(vertex);
+        }
+        for (VER inNeighbor : incomingEdges.get(vertex).keySet()) {
+            outgoingEdges.get(inNeighbor).remove(vertex);
+        }
         outgoingEdges.remove(vertex);
         incomingEdges.remove(vertex);
-        for (VER v : vertices) {
-            outgoingEdges.get(v).remove(vertex);
-            incomingEdges.get(v).remove(vertex);
-        }
     }
 
     public void removeEdge(VER source,
@@ -195,7 +205,55 @@ public abstract class GameGraph<VER, VLABEL, ELABEL> {
     }
 
 
+    public void subgraph(HashSet<VER> vertices) {
+        HashSet<VER> verticesToRemove = GraphsUtils.complementOfSet(this.vertices, vertices);
+        for (VER vertex : verticesToRemove) {
+            removeVertex(vertex);
+        }
+    }
 
+    public HashSet<VER> predecessors(HashSet<VER> vertices, Player player) {
+        HashSet<VER> predecessors = new HashSet<>();
+        for (VER vertex : vertices) {
+            for (VER predecessor : incomingEdges.get(vertex).keySet()) {
+                if ((ownership.get(predecessor) == player && isOneOutgoingEdgeInSet(predecessor, vertices))
+                        || (ownership.get(predecessor) != player && areAllOutgoingEdgesInSet(predecessor, vertices))) {
+                    predecessors.add(predecessor);
+                }
+            }
+        }
+        return predecessors;
+    }
+
+    public HashSet<VER> attractor(HashSet<VER> vertices, Player player) {
+        Integer oldSizeOfAttractor = 0;
+        HashSet<VER> attractor = new HashSet<>(vertices);
+        Integer newSizeOfAttractor = attractor.size();
+        do {
+            oldSizeOfAttractor = newSizeOfAttractor;
+            attractor.addAll(predecessors(attractor, player));
+            newSizeOfAttractor = attractor.size();
+        } while (!newSizeOfAttractor.equals(oldSizeOfAttractor));
+        return attractor;
+    }
+
+    private boolean isOneOutgoingEdgeInSet(VER vertex, HashSet<VER> vertices) {
+        for (VER target : outgoingEdges.get(vertex).keySet()) {
+            if (vertices.contains(target)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean areAllOutgoingEdgesInSet(VER vertex, HashSet<VER> vertices) {
+        for (VER target : outgoingEdges.get(vertex).keySet()) {
+            if (!vertices.contains(target)) {
+                return false;
+            }
+        }
+        return true;
+    }
 
 
 }

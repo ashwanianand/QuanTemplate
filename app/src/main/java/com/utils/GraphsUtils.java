@@ -2,6 +2,7 @@ package com.utils;
 
 import com.energygamessolver.Player;
 import com.energygamessolver.games.EnergyGameGraph;
+import com.energygamessolver.games.EnergyParityGameGraph;
 import com.energygamessolver.games.graphs.MultiLabel;
 import com.energygamessolver.games.graphs.MultiLabelledGameGraph;
 import org.javatuples.Pair;
@@ -28,19 +29,52 @@ public final class GraphsUtils {
         return vertices;
     }
 
+    public static <VER> HashSet<VER> complementOfSet(HashSet<VER> vertices, HashSet<VER> winningRegion) {
+        return setMinusSet(vertices, winningRegion);
+    }
+
+    public static <VER> HashSet<VER> setMinusSet(HashSet<VER> setA, HashSet<VER> setB) {
+        HashSet<VER> set = new HashSet<>(setA);
+        set.removeAll(setB);
+        return set;
+    }
+
+    public static <VER> HashSet<VER> setUnionSet(HashSet<VER> setA, HashSet<VER> setB) {
+        HashSet<VER> set = new HashSet<>(setA);
+        set.addAll(setB);
+        return set;
+    }
+
+    public static <VER> HashSet<VER> setIntersectionSet(HashSet<VER> setA, HashSet<VER> setB) {
+        HashSet<VER> set = new HashSet<>(setA);
+        set.retainAll(setB);
+        return set;
+    }
 
 
-    public EnergyGameGraph getEnergyGameGraphFromMultiLabelledGameGraph(
+    public static EnergyGameGraph getEnergyGameGraphFromMultiLabelledGameGraph(
             MultiLabelledGameGraph<Integer, Integer> multiGameGraph,
             int index) {
 
         return new EnergyGameGraph(multiGameGraph.getVertices(),
-                projectMapToIndex(multiGameGraph.getOutgoingEdges(), index),
-                projectMapToIndex(multiGameGraph.getIncomingEdges(), index),
+                projectEdgeMapToIndex(multiGameGraph.getOutgoingEdges(), index),
+                projectEdgeMapToIndex(multiGameGraph.getIncomingEdges(), index),
                 multiGameGraph.getOwnership());
     }
 
-    private HashMap<Integer, HashMap<Integer, Integer>> projectMapToIndex(
+
+    public static EnergyParityGameGraph getEnergyParityGameGraphFromMultiLabelledGameGraph(
+            MultiLabelledGameGraph<Integer, Integer> multiGameGraph,
+            int index) {
+
+        return new EnergyParityGameGraph(multiGameGraph.getVertices(),
+                projectVertexMapToIndex(multiGameGraph.getVertexLabels(), index),
+                projectEdgeMapToIndex(multiGameGraph.getOutgoingEdges(), index),
+                projectEdgeMapToIndex(multiGameGraph.getIncomingEdges(), index),
+                multiGameGraph.getOwnership());
+    }
+
+    private static HashMap<Integer, HashMap<Integer, Integer>> projectEdgeMapToIndex(
             HashMap<Integer, HashMap<Integer, MultiLabel<Integer>>> map,
             int index) {
         HashMap<Integer, HashMap<Integer, Integer>> newMap = new HashMap<>();
@@ -53,6 +87,24 @@ public final class GraphsUtils {
             newMap.put(key, newInnerMap);
         }
         return newMap;
+    }
+
+    private static HashMap<Integer, Integer> projectVertexMapToIndex(
+            HashMap<Integer, MultiLabel<Integer>> map,
+            int index) {
+        HashMap<Integer, Integer> newMap = new HashMap<>();
+        for (Integer key : map.keySet()) {
+            newMap.put(key, map.get(key).getLabel(index));
+        }
+        return newMap;
+    }
+
+    public static EnergyGameGraph getEnergyGameGraphFromEnergyParityGameGraph(
+            EnergyParityGameGraph energyParityGameGraph) {
+        return new EnergyGameGraph(energyParityGameGraph.getVertices(),
+                projectEdgeMapToIndex(energyParityGameGraph.getOutgoingEdges(), 0),
+                projectEdgeMapToIndex(energyParityGameGraph.getIncomingEdges(), 0),
+                energyParityGameGraph.getOwnership());
     }
 
 }

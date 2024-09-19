@@ -1,49 +1,55 @@
 
 package com.energygamessolver.games;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-
 import com.energygamessolver.Player;
+import com.utils.GraphsUtils;
 import org.javatuples.Triplet;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
-class SimpleGameGraphTest {
+import java.util.*;
 
-//    @Test
-//    void testGameGraphConstructor() {
-//        HashMap<Integer, Player> ownership = new HashMap<>();
-//        ownership.put(0, Player.MAX);
-//        ownership.put(1, Player.MIN);
-//        SimpleGameGraph graph = new SimpleGameGraph(1, ownership);
-//        assertNotNull(graph, "graph should be created");
-//    }
-//
-//    @Test
-//    void testNegativeGameGraphConstructor() {
-//        assertThrows(IllegalArgumentException.class, () -> {
-//            SimpleGameGraph graph = new SimpleGameGraph(-4, new HashMap<>());
-//        });
-//    }
-//
-//    @Test
-//    void testGraphAddEdge() {
-//        HashMap<Integer, Player> ownership = new HashMap<>();
-//        ownership.put(0, Player.MAX);
-//        ownership.put(1, Player.MIN);
-//        SimpleGameGraph graph = new SimpleGameGraph(1, ownership);
-//
-//        graph.addEdge(0, 1, 1);
-//        graph.addEdge(1, 0, 2);
-//
-//        HashMap<Integer, Integer> expectedNeighbors = new HashMap<>();
-//        expectedNeighbors.put(1, 1);
-//
-//        assertEquals(graph.outNeighbors(0), expectedNeighbors,
-//        "out neighbors of 0 should be 1 with weight 1");
-//    }
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
+class GameGraphTests {
+
+    @Test
+    void testEnergyGameGraphConstructor() {
+        EnergyGameGraph energyGameGraph = EnergyGameGraph.builderWithEdgesList()
+                .vertices(new HashSet<>(List.of(0, 1, 2)))
+                .ownership(new HashMap<>(Map.of(0, Player.MIN, 1, Player.MAX, 2, Player.MAX)))
+                .edges(new ArrayList<>(List.of(new Triplet<>(0, 1, -1),
+                        new Triplet<>(0, 2, -1),
+                        new Triplet<>(1, 0, 2),
+                        new Triplet<>(1, 1, 0),
+                        new Triplet<>(2, 0, 2),
+                        new Triplet<>(2, 2, -1))))
+                .build();
+        assertNotNull(energyGameGraph, "graph should be created");
+    }
+
+    @Test
+    void testGraphAddEdge() {
+        EnergyGameGraph energyGameGraph = EnergyGameGraph.builderWithEdgesList()
+                .vertices(new HashSet<>(List.of(0, 1, 2)))
+                .ownership(new HashMap<>(Map.of(0, Player.MIN, 1, Player.MAX, 2, Player.MAX)))
+                .edges(new ArrayList<>(List.of(new Triplet<>(0, 1, -1),
+                        new Triplet<>(1, 0, 2),
+                        new Triplet<>(1, 1, 0),
+                        new Triplet<>(2, 0, 2),
+                        new Triplet<>(2, 2, -1))))
+                .build();
+
+        energyGameGraph.addEdge(1, 1, 1);
+        energyGameGraph.addEdge(0, 2, 2);
+        HashMap<Integer, Integer> expectedNeighbors0 = new HashMap<>(Map.of(1, -1, 2, 2));
+        HashMap<Integer, Integer> expectedNeighbors1 = new HashMap<>(Map.of(1, 1, 0, 2));
+
+        assertEquals(energyGameGraph.getOutNeighbors(0), expectedNeighbors0,
+                "out neighbors of 0 should be same");
+        assertEquals(energyGameGraph.getOutNeighbors(1), expectedNeighbors1,
+                "out neighbors of 1 should be same");
+    }
 //
 //    @Test
 //    void testGameGraphOwnershipNotTotal() {
@@ -144,4 +150,28 @@ class SimpleGameGraphTest {
 //        assertEquals(graph.getEnergy(0, 1), 1, "energy of edge 0->1 should be 1");
 //        assertEquals(graph.getEnergy(1, 0), 2, "energy of edge 1->0 should be 2");
 //    }
+
+    @Test
+    void testEnergyParityToEnergy() {
+        EnergyParityGameGraph energyParityGameGraph = new EnergyParityGameGraph();
+        energyParityGameGraph.addVertex(0, 0, Player.MAX);
+        energyParityGameGraph.addVertex(1, 1, Player.MIN);
+        energyParityGameGraph.addEdge(0, 1, 1);
+        energyParityGameGraph.addEdge(1, 0, 2);
+
+        EnergyGameGraph energyGameGraphA = GraphsUtils.getEnergyGameGraphFromEnergyParityGameGraph(energyParityGameGraph);
+        assertEquals(energyGameGraphA.getEnergy(0, 1), 1, "energy of edge 0->1 should be 1");
+        assertEquals(energyGameGraphA.getEnergy(1, 0), 2, "energy of edge 1->0 should be 2");
+
+        EnergyGameGraph energyGameGraphB = GraphsUtils.getEnergyGameGraphFromMultiLabelledGameGraph(energyParityGameGraph, 0);
+        assertEquals(energyGameGraphB.getOutNeighbors(0), energyGameGraphA.getOutNeighbors(0),
+                "out neighbors of 0 should be same");
+    }
+
+    @Test
+    void tempTest() {
+//        assertEquals(~0, 1, "0 should be 1");
+//        assertEquals(~1, -1, "1 should be -1");
+//        assertEquals(~2, 1, "2 should be 1");
+    }
 }

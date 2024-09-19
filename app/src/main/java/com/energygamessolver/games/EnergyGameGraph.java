@@ -48,6 +48,10 @@ public class EnergyGameGraph extends EdgeLabelledGameGraph<Integer, Integer> {
         return super.getEdgeLabel(source, target);
     }
 
+    public void setEnergy(Integer source, Integer target, Integer energy) {
+        super.setEdgeLabel(source, target, energy);
+    }
+
     public Integer getMaximumEnergy() {
         return super.getMaximumEdgeLabel();
     }

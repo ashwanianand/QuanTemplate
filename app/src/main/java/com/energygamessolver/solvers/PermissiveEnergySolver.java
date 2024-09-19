@@ -26,7 +26,7 @@ public class PermissiveEnergySolver extends StandardEnergySolver{
         super(energyGameGraph);
     }
 
-    public ArrayList<Integer> solveForPlayer(Player player) {
+    public HashSet<Integer> solveForPlayer(Player player) {
         initialize(player);
 
         while (!incorrectVertices.isEmpty()) {
