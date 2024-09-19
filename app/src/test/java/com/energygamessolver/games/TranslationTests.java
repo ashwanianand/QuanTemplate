@@ -27,7 +27,7 @@ public class TranslationTests {
         }
         MultiLabelledGameGraph<Integer, Integer> multiGameGraph = (MultiLabelledGameGraph<Integer, Integer>) new GameTranslator().translateMultiLabelledGameGraph(input);
 
-        EnergyGameGraph energyGameGraph = new GraphsUtils().getEnergyGameGraphFromMultiLabelledGameGraph(multiGameGraph, 0);
+        EnergyGameGraph energyGameGraph = GraphsUtils.getEnergyGameGraphFromMultiLabelledGameGraph(multiGameGraph, 0);
 
         EnergyGameGraph expectedGraph = EnergyGameGraph.builderWithEdgesList()
                 .vertices(new HashSet<>(Set.of(0, 1, 2, 3, 4)))
