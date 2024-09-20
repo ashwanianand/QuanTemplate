@@ -11,6 +11,8 @@ import lombok.Getter;
 import org.javatuples.Pair;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 
 @Getter
 public class LiveGroup<VER> {
@@ -33,16 +35,28 @@ public class LiveGroup<VER> {
             addGroup(group);
         }
     }
+//
+//    public LiveGroup(ArrayList<ArrayList<Pair<VER, VER>>> edgesList) {
+//        liveGroups = new ArrayList<>();
+//        for (ArrayList<Pair<VER, VER>> edges : edgesList) {
+//            addGroup(edges);
+//        }
+//    }
 
-    public LiveGroup(ArrayList<ArrayList<Pair<VER, VER>>> edgesList) {
+    public LiveGroup(ArrayList<HashMap<VER, HashSet<VER>>> edgesList) {
         liveGroups = new ArrayList<>();
-        for (ArrayList<Pair<VER, VER>> edges : edgesList) {
+        for (HashMap<VER, HashSet<VER>> edges : edgesList) {
             addGroup(edges);
         }
     }
 
     public void addGroup(ArrayList<Pair<VER, VER>> edgesList) {
         Group<VER> group = new Group<>(edgesList);
+        liveGroups.add(group);
+    }
+
+    public void addGroup(HashMap<VER, HashSet<VER>> edges) {
+        Group<VER> group = new Group<>(edges);
         liveGroups.add(group);
     }
 
@@ -56,10 +70,6 @@ public class LiveGroup<VER> {
 
     public void removeGroup(int index) {
         liveGroups.remove(index);
-    }
-
-    public void clearGroups() {
-        liveGroups.clear();
     }
 
     public void addEdgeToGroup(int groupIndex, VER source, VER destination) {

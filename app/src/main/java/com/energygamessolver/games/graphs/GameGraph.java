@@ -226,7 +226,7 @@ public abstract class GameGraph<VER, VLABEL, ELABEL> {
     }
 
     public HashSet<VER> attractor(HashSet<VER> vertices, Player player) {
-        Integer oldSizeOfAttractor = 0;
+        Integer oldSizeOfAttractor;
         HashSet<VER> attractor = new HashSet<>(vertices);
         Integer newSizeOfAttractor = attractor.size();
         do {

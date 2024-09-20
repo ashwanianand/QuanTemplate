@@ -41,8 +41,6 @@ public class App {
                         new Triplet<>(2, 0, 2),
                         new Triplet<>(2, 2, -1))))
                 .build();
-        System.out.println(energyGameGraph);
-
         StandardEnergySolver solver = new StandardEnergySolver(energyGameGraph);
         System.out.println(solver.solveForPlayer(Player.MIN));
         System.out.println(solver.getProgressMeasure());

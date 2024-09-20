@@ -212,6 +212,20 @@ class GameGraphTests {
         parityGameGraph.setPriority(2, 2);
         assertEquals(parityGameGraph.getMaximumPriority(), 2, "maximum priority should be 2");
 
+        parityGameGraph.reduceParity();
+        assertEquals(parityGameGraph.getPriority(0), 1, "priority of 0 should be 1");
+        assertEquals(parityGameGraph.getPriority(1), 1, "priority of 1 should be 1");
+        assertEquals(parityGameGraph.getPriority(2), 2, "priority of 2 should be 2");
+
+        parityGameGraph.setPriority(2, 8);
+        parityGameGraph.reduceParity();
+        assertEquals(parityGameGraph.getPriority(2), 2, "priority of 2 should be 2");
+
+        parityGameGraph.setPriority(0, 3);
+        parityGameGraph.reduceParity();
+        assertEquals(parityGameGraph.getPriority(0), 3, "priority of 0 should be 3");
+        assertEquals(parityGameGraph.getPriority(1), 1, "priority of 1 should be 1");
+        assertEquals(parityGameGraph.getPriority(2), 2, "priority of 2 should be 2");
     }
 
     @Test

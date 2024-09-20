@@ -15,6 +15,8 @@ plugins {
     // Use antlr plugin for generating parser code.
     antlr
 
+
+
     // Use spotbugs plugin for static code analysis.
 //    id("com.github.spotbugs") version "6.0.20"
 
@@ -89,7 +91,9 @@ java {
 application {
     // Define the main class for the application.
     mainClass = "com.energygamessolver.App"
+    applicationDefaultJvmArgs += listOf("-Djava.library.path=build/jniLibs")
 }
+
 
 tasks.named<Test>("test") {
     // Use JUnit Platform for unit tests.
@@ -97,6 +101,9 @@ tasks.named<Test>("test") {
 
     // show standard out and standard error of the test JVM(s) on the console
     testLogging.showStandardStreams = true
+
+    systemProperty("java.library.path", "build/jniLibs")
+    systemProperty("Xcheck", "jni")
 
     // set heap size for the test JVM(s)
     minHeapSize = "128m"
@@ -130,3 +137,52 @@ tasks.named { it == "generateEffectiveLombokConfig" }.configureEach { dependsOn(
 //        html.required = true
 //    }
 //}
+tasks.register("createJniLibsDir") {
+    description = "Create the build/jniLibs directory if it does not exist"
+    group = "build"
+
+    doLast {
+        val outputDir = file("build/jniLibs")
+        if (!outputDir.exists()) {
+            outputDir.mkdirs()
+        }
+    }
+}
+
+tasks.register<Exec>("compileJNI") {
+    description = "Compile C++ code into a shared library for JNI"
+    group = "build"
+
+    val cppSourceFiles = listOf(
+        "src/main/cpp/templateJNI.cpp",
+        "src/main/cpp/Game.hpp" // Add more C++ source files as needed
+    )
+    // Ensure the output directory exists
+    val outputDir = file("build/jniLibs")
+    if (!outputDir.exists()) {
+        outputDir.mkdirs()
+    }
+
+    // Choose different compiler commands depending on the platform
+    val isWindows = org.gradle.internal.os.OperatingSystem.current().isWindows
+    val outputLib = if (isWindows) "templateJNI.dll" else "libtemplateJNI.so"
+
+    // Common compilation arguments
+    val compileArgs = listOf(
+        "-fPIC", // Position Independent Code, needed for shared libraries
+        "-I", "${System.getProperty("java.home")}/include", // Include JNI headers
+        "-I", "${System.getProperty("java.home")}/include/linux", // For Linux (modify to mac if needed)
+        "-shared", // Create shared library
+        "-o", "build/jniLibs/$outputLib" // Output path
+    )
+
+    // Add C++ source files
+    commandLine = listOf("g++") + compileArgs + cppSourceFiles
+}
+
+tasks.named("compileJNI") {
+    dependsOn("createJniLibsDir")
+}
+tasks.named("compileJava") {
+    dependsOn("compileJNI")
+}

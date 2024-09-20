@@ -11,6 +11,7 @@ package com.energygamessolver.solvers;
 import com.energygamessolver.Player;
 import com.energygamessolver.games.EnergyGameGraph;
 import com.energygamessolver.games.EnergyParityGameGraph;
+import com.energygamessolver.games.ParityGameGraph;
 import com.energygamessolver.games.graphs.MultiLabelledGameGraph;
 import com.energygamessolver.translator.GameTranslator;
 import com.utils.GraphsUtils;
@@ -86,32 +87,15 @@ public class SolverTests {
         }
         MultiLabelledGameGraph<Integer, Integer> multiGameGraph = (MultiLabelledGameGraph<Integer, Integer>) new GameTranslator().translateMultiLabelledGameGraph(input);
 
-
-        System.out.println("multi graph created");
-        System.out.println(multiGameGraph);
         EnergyGameGraph energyGameGraph = GraphsUtils.getEnergyGameGraphFromMultiLabelledGameGraph(multiGameGraph, 0);
 
-        System.out.println("graph created");
-
-        System.out.println(energyGameGraph);
 
         StandardEnergySolver solver = new StandardEnergySolver(energyGameGraph);
-        System.out.println("standard");
 
 
         PermissiveEnergySolver permissiveEnergySolver = new PermissiveEnergySolver(energyGameGraph);
-        System.out.println("permissive");
-        System.out.println("standard solving");
-        System.out.println(solver.solveForPlayer(Player.MIN));
-        System.out.println("permissive solving");
-        System.out.println(solver.solveForPlayer(Player.MIN));
         assert solver.solveForPlayer(Player.MIN).equals(permissiveEnergySolver.solveForPlayer(Player.MIN));
-        System.out.println("asserted");
         assert solver.solveForPlayer(Player.MAX).equals(permissiveEnergySolver.solveForPlayer(Player.MAX));
-        System.out.println("asserted");
-
-        System.out.println("done");
-
     }
 
     @Test
@@ -126,7 +110,6 @@ public class SolverTests {
             e.printStackTrace();
         }
         MultiLabelledGameGraph<Integer, Integer> multiGameGraph = (MultiLabelledGameGraph<Integer, Integer>) new GameTranslator().translateMultiLabelledGameGraph(input);
-        System.out.println(multiGameGraph);
         EnergyParityGameGraph energyParityGameGraph = GraphsUtils.getEnergyParityGameGraphFromMultiLabelledGameGraph(multiGameGraph, 0);
 
         StandardEnergyParitySolver solver = new StandardEnergyParitySolver(energyParityGameGraph);
@@ -146,4 +129,19 @@ public class SolverTests {
         assertEquals(solver.solveForPlayer(Player.MIN), new HashSet<>(Set.of(1, 2)), "Solutions should be same");
     }
 
+    @Test
+    void testParityTemplateFinder() {
+
+        ParityGameGraph parityGameGraph = new ParityGameGraph();
+        parityGameGraph.addVertex(0, 0, Player.MAX);
+        parityGameGraph.addVertex(1, 1, Player.MIN);
+        parityGameGraph.addVertex(2, 0, Player.MAX);
+        parityGameGraph.addEdge(0, 1);
+        parityGameGraph.addEdge(1, 0);
+        parityGameGraph.addEdge(1, 1);
+
+        ParityTemplateFinder finder = new ParityTemplateFinder(parityGameGraph);
+        finder.findStrategyTemplate();
+
+    }
 }

@@ -28,8 +28,8 @@ The source files are located in ```/app/src/main/java/com/energygamessolver```
 - [x] Parser for energy games
 - [x] Old solver for energy games
 - [x] New solver for energy games
-- [x] Standard energy parity solver
 - [] Multi-energy games
-- [] Energy parity games
+- [x] Standard energy parity solver
+- [] Permissive Energy parity games
 - [] Script to run the tool
 - [] Benchmarking the solvers
