@@ -10,24 +10,29 @@ package com.energygamessolver.solvers;
 import com.energygamessolver.*;
 import com.energygamessolver.games.EnergyGameGraph;
 import lombok.Getter;
+import lombok.extern.java.Log;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Objects;
 
-@Getter
+@Getter @Log
 public class PermissiveEnergySolver extends StandardEnergySolver{
 
     private PermissiveProgressMeasure<Integer> permissiveProgressMeasure;
     private PermissiveEnergyStrategy<Integer> permissiveEnergyStrategy;
+    private boolean solved = false;
 
     public PermissiveEnergySolver(EnergyGameGraph energyGameGraph) {
         super(energyGameGraph);
     }
 
     public HashSet<Integer> solveForPlayer(Player player) {
+
+        // Initialize all the variables
         initialize(player);
+
 
         while (!incorrectVertices.isEmpty()) {
             // Pick the first incorrect vertex
@@ -55,6 +60,7 @@ public class PermissiveEnergySolver extends StandardEnergySolver{
 
         permissiveEnergyStrategy.computePermissiveEnergyStrategy(activationEnergyOfEdges,
                 permissiveProgressMeasure.getINFINITY());
+        solved = true;
         return getWinningRegion(player);
     }
 
@@ -67,11 +73,13 @@ public class PermissiveEnergySolver extends StandardEnergySolver{
             outNeighbors.put(vertex, new HashSet<>(energyGameGraph.getOutNeighbors(vertex).keySet()));
         }
 
-        // Initialize the progress measure and the strategy
-        permissiveProgressMeasure = new PermissiveProgressMeasure<>(vertices,
-                outNeighbors,
-                (energyGameGraph.getMaximumAbsoluteEnergy() * energyGameGraph.getVertices().size()) + 1);
-        permissiveEnergyStrategy = new PermissiveEnergyStrategy<>(vertices, player, verticesOwnedByPlayer);
+        if (!solved) {
+            // Initialize the progress measure and the strategy
+            permissiveProgressMeasure = new PermissiveProgressMeasure<>(vertices,
+                    outNeighbors,
+                    (energyGameGraph.getMaximumAbsoluteEnergy() * energyGameGraph.getVertices().size()) + 1);
+            permissiveEnergyStrategy = new PermissiveEnergyStrategy<>(vertices, player, verticesOwnedByPlayer);
+        }
 
         super.initialize(player);
     }
@@ -95,8 +103,10 @@ public class PermissiveEnergySolver extends StandardEnergySolver{
     }
 
     protected Boolean isEdgeCorrect(Integer sourceVertex, Integer targetVertex) {
-        return Objects.equals(permissiveProgressMeasure.getValueForVertex(sourceVertex).get(targetVertex),
-                calculateValueForEdge(sourceVertex, targetVertex));
+//        return Objects.equals(permissiveProgressMeasure.getValueForVertex(sourceVertex).get(targetVertex),
+//                calculateValueForEdge(sourceVertex, targetVertex));
+        return permissiveProgressMeasure.getValueForVertex(sourceVertex).get(targetVertex)
+                >= calculateValueForEdge(sourceVertex, targetVertex);
     }
 
     private Integer calculateCorrectValueForVertex(Integer vertex) {
@@ -193,10 +203,20 @@ public class PermissiveEnergySolver extends StandardEnergySolver{
         ArrayList<Integer> incorrectEdges = findIncorrectEdges(vertex);
         for (Integer incorrectEdge: incorrectEdges) { // calls calculateValueForEdge which is also called below
             while (!isEdgeCorrect(vertex, incorrectEdge)) {
-                permissiveProgressMeasure.updateProgressMeasure(vertex, incorrectEdge, calculateValueForEdge(vertex, incorrectEdge));
+                permissiveProgressMeasure.updateProgressMeasure(vertex,
+                        incorrectEdge,
+                        calculateValueForEdge(vertex, incorrectEdge));
             }
         }
-        progressMeasure.updateProgressMeasure(vertex, calculateCorrectValueForVertex(vertex));
+//        progressMeasure.updateProgressMeasure(vertex, calculateCorrectValueForVertex(vertex));
+    }
+
+    public void updateMeasuresForMinEdgeDeletion(Integer sourceVertex, Integer targetVertex) {
+        if (energyGameGraph.getOwner(sourceVertex) == Player.MIN) {
+            permissiveProgressMeasure.updateProgressMeasure(sourceVertex, targetVertex, permissiveProgressMeasure.getINFINITY());
+        } else {
+            log.warning("Cannot update progress measure for edge deletion for MAX player");
+        }
     }
 
 

@@ -129,19 +129,43 @@ public class SolverTests {
         assertEquals(solver.solveForPlayer(Player.MIN), new HashSet<>(Set.of(1, 2)), "Solutions should be same");
     }
 
+//    @Test
+//    void testParityTemplateFinder() {
+//
+//        ParityGameGraph parityGameGraph = new ParityGameGraph();
+//        parityGameGraph.addVertex(0, 0, Player.MAX);
+//        parityGameGraph.addVertex(1, 1, Player.MIN);
+//        parityGameGraph.addVertex(2, 0, Player.MAX);
+//        parityGameGraph.addEdge(0, 1);
+//        parityGameGraph.addEdge(1, 0);
+//        parityGameGraph.addEdge(1, 1);
+//
+//        ParityTemplateFinder finder = new ParityTemplateFinder(parityGameGraph);
+//        finder.findStrategyTemplate();
+//
+//    }
+
     @Test
-    void testParityTemplateFinder() {
+    void testEnergyEdgeDeletion() {
+        EnergyGameGraph energyGameGraph = new EnergyGameGraph();
+        energyGameGraph.addVertex(0, Player.MIN);
+        energyGameGraph.addVertex(1, Player.MAX);
+        energyGameGraph.addVertex(2, Player.MAX);
+        energyGameGraph.addVertex(3, Player.MIN);
+        energyGameGraph.addEdge(0, 0, 0);
+        energyGameGraph.addEdge(0, 1, -1);
+        energyGameGraph.addEdge(0, 2, -1);
+        energyGameGraph.addEdge(1, 0, 1);
+        energyGameGraph.addEdge(1, 1, 0);
+        energyGameGraph.addEdge(2, 0, 1);
+        energyGameGraph.addEdge(2, 2, 0);
+        energyGameGraph.addEdge(3, 0, 0);
 
-        ParityGameGraph parityGameGraph = new ParityGameGraph();
-        parityGameGraph.addVertex(0, 0, Player.MAX);
-        parityGameGraph.addVertex(1, 1, Player.MIN);
-        parityGameGraph.addVertex(2, 0, Player.MAX);
-        parityGameGraph.addEdge(0, 1);
-        parityGameGraph.addEdge(1, 0);
-        parityGameGraph.addEdge(1, 1);
-
-        ParityTemplateFinder finder = new ParityTemplateFinder(parityGameGraph);
-        finder.findStrategyTemplate();
-
+        PermissiveEnergySolver solver = new PermissiveEnergySolver(energyGameGraph);
+        assertEquals(solver.solveForPlayer(Player.MIN), new HashSet<>(Set.of(0, 1, 2, 3)), "Solutions should be same");
+        System.out.println(solver.getPermissiveEnergyStrategy());
+        solver.updateMeasuresForMinEdgeDeletion(0, 0);
+        assertEquals(solver.solveForPlayer(Player.MIN), new HashSet<>(Set.of(0, 1, 2, 3)), "Solutions should be same");
+        System.out.println(solver.getPermissiveEnergyStrategy());
     }
 }

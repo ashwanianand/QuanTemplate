@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @ToString
-public class MultiLabel<T> {
+public class MultiLabel<T extends Comparable<T>> {
     private final ArrayList<T> labels;
 
     public MultiLabel() {

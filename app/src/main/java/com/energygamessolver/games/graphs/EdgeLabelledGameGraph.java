@@ -16,7 +16,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 
 @Log
-public class EdgeLabelledGameGraph<VER, ELABEL extends Comparable<ELABEL>> extends GameGraph<VER, Void, ELABEL> {
+public class EdgeLabelledGameGraph<VER, ELABEL> extends GameGraph<VER, Void, ELABEL> {
 
     public EdgeLabelledGameGraph() {
         super();
@@ -62,19 +62,6 @@ public class EdgeLabelledGameGraph<VER, ELABEL extends Comparable<ELABEL>> exten
     public void setEdgeLabel(VER source, VER target, ELABEL label) {
         outgoingEdges.get(source).put(target, label);
         incomingEdges.get(target).put(source, label);
-    }
-
-    public ELABEL getMaximumEdgeLabel() {
-        ELABEL max = null;
-        for (VER vertex : vertices) {
-            for (VER target : outgoingEdges.get(vertex).keySet()) {
-                ELABEL label = getEdgeLabel(vertex, target);
-                if (max == null || label.compareTo(max) > 0) {
-                    max = label;
-                }
-            }
-        }
-        return max;
     }
 
 

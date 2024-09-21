@@ -14,6 +14,7 @@ import com.energygamessolver.MemorylessStrategy;
 import com.energygamessolver.Player;
 import com.energygamessolver.ProgressMeasure;
 import lombok.Getter;
+import lombok.extern.java.Log;
 import org.javatuples.Pair;
 
 import java.util.ArrayList;
@@ -37,12 +38,14 @@ import java.util.Objects;
  *      since it would just check whether there is a vertex for which the computation is needed
  *      (it is not needed, if the progress measure is computed once already).
  */
+@Log
 public class StandardEnergySolver {
     protected final EnergyGameGraph energyGameGraph;
     @Getter
     protected MemorylessStrategy<Integer> energyStrategy;
     @Getter
     protected ProgressMeasure<Integer> progressMeasure;
+    private boolean solved = false;
 
     protected final ArrayList<Integer> incorrectVertices;
     protected final HashMap<Integer, Integer> incorrectEdgesFromVertexCount;
@@ -98,6 +101,7 @@ public class StandardEnergySolver {
 
         // Make the strategy well-defined based on the progress measure
         makeStrategyWellDefined();
+        solved = true;
 
         return getWinningRegion(player);
     }
@@ -113,11 +117,12 @@ public class StandardEnergySolver {
         HashSet<Integer> verticesInGraph = energyGameGraph.getVertices();
         HashSet<Integer> verticesOwnedByPlayer = energyGameGraph.getVerticesOwnedBy(player);
 
-        // Initialize the progress measure and the strategy
-        progressMeasure = new ProgressMeasure<>(verticesInGraph,
-                (energyGameGraph.getMaximumAbsoluteEnergy() * energyGameGraph.getVertices().size()) + 1);
-        energyStrategy = new MemorylessStrategy<>(verticesInGraph, player, verticesOwnedByPlayer);
-
+        if (!solved) {
+            // Initialize the progress measure and the strategy
+            progressMeasure = new ProgressMeasure<>(verticesInGraph,
+                    (energyGameGraph.getMaximumAbsoluteEnergy() * energyGameGraph.getVertices().size()) + 1);
+            energyStrategy = new MemorylessStrategy<>(verticesInGraph, player, verticesOwnedByPlayer);
+        }
 
 
         // Find the initial set of vertices that need value recomputation
@@ -218,8 +223,10 @@ public class StandardEnergySolver {
      * @return true if the edge is correct, false otherwise
      */
     protected Boolean isEdgeCorrect(Integer sourceVertex, Integer targetVertex) {
-        return Objects.equals(progressMeasure.getValueForVertex(sourceVertex),
-                calculateValueForEdge(sourceVertex, targetVertex));
+        return progressMeasure.getValueForVertex(sourceVertex) >=
+                calculateValueForEdge(sourceVertex, targetVertex);
+//        return Objects.equals(progressMeasure.getValueForVertex(sourceVertex),
+//                calculateValueForEdge(sourceVertex, targetVertex));
     }
 
     /**
@@ -403,5 +410,4 @@ public class StandardEnergySolver {
         }
         return player == Player.MIN ? minWinningRegion : maxWinningRegion;
     }
-
 }

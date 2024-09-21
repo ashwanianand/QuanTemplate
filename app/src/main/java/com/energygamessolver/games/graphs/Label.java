@@ -10,7 +10,7 @@ package com.energygamessolver.games.graphs;
 import lombok.ToString;
 
 @ToString
-public class Label<T> extends MultiLabel<T> {
+public class Label<T extends Comparable<T>> extends MultiLabel<T> {
 
     public Label(T label) {
         super();
