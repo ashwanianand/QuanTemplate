@@ -11,4 +11,4 @@ plugins {
 }
 
 rootProject.name = "com.energygamessolver"
-include("app")
+include("permissiveQuantitative")

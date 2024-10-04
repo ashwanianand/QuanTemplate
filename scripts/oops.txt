@@ -1,0 +1,5274 @@
+
+
+Testing abcg_arbiter.tlsf.epg
+
+
+Testing ABP_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing abcg_arbiter.tlsf.epg
+
+
+Testing ABP_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ActionConverter.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_2.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_3.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_4.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_5.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_6.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_7.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_8.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_9.tlsf.epg
+
+
+Testing amba_decomposed_arbiter.tlsf.epg
+
+
+Testing amba_decomposed_decode.tlsf.epg
+
+
+Testing amba_decomposed_encode_10.tlsf.epg
+
+
+Testing amba_decomposed_encode_2.tlsf.epg
+
+
+Testing amba_decomposed_encode_3.tlsf.epg
+
+
+Testing amba_decomposed_encode_4.tlsf.epg
+
+
+Testing amba_decomposed_encode_5.tlsf.epg
+
+
+Testing amba_decomposed_encode_6.tlsf.epg
+
+
+Testing amba_decomposed_encode_7.tlsf.epg
+
+
+Testing amba_decomposed_encode_8.tlsf.epg
+
+
+Testing amba_decomposed_encode_9.tlsf.epg
+
+
+Testing amba_decomposed_encode.tlsf.epg
+
+
+Testing amba_decomposed_lock_2.tlsf.epg
+
+
+Testing amba_decomposed_lock_3.tlsf.epg
+
+
+Testing amba_decomposed_lock_4.tlsf.epg
+
+
+Testing amba_decomposed_lock_5.tlsf.epg
+
+
+Testing amba_decomposed_lock_6.tlsf.epg
+
+
+Testing amba_decomposed_lock.tlsf.epg
+
+
+Testing amba_decomposed_shift.tlsf.epg
+
+
+Testing amba_decomposed_tburst4.tlsf.epg
+
+
+Testing amba_decomposed_tincr.tlsf.epg
+
+
+Testing amba_decomposed_tsingle.tlsf.epg
+
+
+Testing arbiter.tlsf.epg
+
+
+Testing arbiter_with_buffer.tlsf.epg
+
+
+Testing arbiter_with_cancel.tlsf.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=2_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=3_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=4_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Button.tlsf.epg
+
+
+Testing CABP_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing CABP_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing DemriKillerFormulan=1_compact.gm.bz2.epg
+
+
+Testing DemriKillerFormulan=1.gm.bz2.epg
+
+
+Testing detector.tlsf.epg
+
+
+Testing detector_unreal.tlsf.epg
+
+
+Testing EnemeyModule.tlsf.epg
+
+
+Testing EscalatorBidirectionalInit.tlsf.epg
+
+
+Testing EscalatorBidirectional.tlsf.epg
+
+
+Testing EscalatorCountingInit.tlsf.epg
+
+
+Testing EscalatorCounting.tlsf.epg
+
+
+Testing EscalatorNonCounting.tlsf.epg
+
+
+Testing EscalatorNonReactive.tlsf.epg
+
+
+Testing EscalatorSmart.tlsf.epg
+
+
+Testing FLCTLLimitClosuren=1_compact.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=1.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=2_compact.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=2.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=3_compact.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=4_compact.gm.bz2.epg
+
+
+Testing full_arbiter_2.tlsf.epg
+
+
+Testing full_arbiter_3.tlsf.epg
+
+
+Testing full_arbiter_4.tlsf.epg
+
+
+Testing full_arbiter_5.tlsf.epg
+
+
+Testing full_arbiter.tlsf.epg
+
+
+Testing full_arbiter_unreal1.tlsf.epg
+
+
+Testing full_arbiter_unreal2.tlsf.epg
+
+
+Testing GamemodeChooser.tlsf.epg
+
+
+Testing Gamemodule.tlsf.epg
+
+
+Testing Hesselink_(Implementation)_Hesselink_(Specification)_(datasize=2)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Hesselink_(Implementation)_Hesselink_(Specification)_(datasize=3)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Hesselink_(Specification)_Hesselink_(Implementation)_(datasize=2)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Hesselink_(Specification)_Hesselink_(Implementation)_(datasize=3)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Increment.tlsf.epg
+
+
+Testing KitchenTimerV0.tlsf.epg
+
+
+Testing KitchenTimerV1.tlsf.epg
+
+
+Testing KitchenTimerV2.tlsf.epg
+
+
+Testing KitchenTimerV3.tlsf.epg
+
+
+Testing KitchenTimerV4.tlsf.epg
+
+
+Testing KitchenTimerV5.tlsf.epg
+
+
+Testing KitchenTimerV6.tlsf.epg
+
+
+Testing KitchenTimerV7.tlsf.epg
+
+
+Testing lilydemo01.tlsf.epg
+
+
+Testing lilydemo02.tlsf.epg
+
+
+Testing lilydemo03.tlsf.epg
+
+
+Testing lilydemo04.tlsf.epg
+
+
+Testing lilydemo05.tlsf.epg
+
+
+Testing lilydemo06.tlsf.epg
+
+
+Testing lilydemo07.tlsf.epg
+
+
+Testing lilydemo08.tlsf.epg
+
+
+Testing lilydemo09.tlsf.epg
+
+
+Testing lilydemo10.tlsf.epg
+
+
+Testing lilydemo11.tlsf.epg
+
+
+Testing lilydemo12.tlsf.epg
+
+
+Testing lilydemo13.tlsf.epg
+
+
+Testing lilydemo14.tlsf.epg
+
+
+Testing lilydemo15.tlsf.epg
+
+
+Testing lilydemo16.tlsf.epg
+
+
+Testing lilydemo19.tlsf.epg
+
+
+Testing lilydemo20.tlsf.epg
+
+
+Testing lilydemo21.tlsf.epg
+
+
+Testing lilydemo22.tlsf.epg
+
+
+Testing lilydemo23.tlsf.epg
+
+
+Testing lilydemo24.tlsf.epg
+
+
+Testing load_balancer.tlsf.epg
+
+
+Testing load_balancer_unreal1.tlsf.epg
+
+
+Testing load_balancer_unreal2.tlsf.epg
+
+
+Testing loadcomp2.tlsf.epg
+
+
+Testing loadcomp3.tlsf.epg
+
+
+Testing loadcomp4.tlsf.epg
+
+
+Testing loadcomp5.tlsf.epg
+
+
+Testing loadfull2.tlsf.epg
+
+
+Testing loadfull3.tlsf.epg
+
+
+Testing loadfull4.tlsf.epg
+
+
+Testing loadfull5.tlsf.epg
+
+
+Testing ltl2dba01.tlsf.epg
+
+
+Testing ltl2dba02.tlsf.epg
+
+
+Testing ltl2dba03.tlsf.epg
+
+
+Testing ltl2dba04.tlsf.epg
+
+
+Testing abcg_arbiter.tlsf.epg
+
+
+Testing ABP_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ActionConverter.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_2.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_3.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_4.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_5.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_6.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_7.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_8.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_9.tlsf.epg
+
+
+Testing amba_decomposed_arbiter.tlsf.epg
+
+
+Testing amba_decomposed_decode.tlsf.epg
+
+
+Testing amba_decomposed_encode_10.tlsf.epg
+
+
+Testing amba_decomposed_encode_2.tlsf.epg
+
+
+Testing amba_decomposed_encode_3.tlsf.epg
+
+
+Testing amba_decomposed_encode_4.tlsf.epg
+
+
+Testing amba_decomposed_encode_5.tlsf.epg
+
+
+Testing amba_decomposed_encode_6.tlsf.epg
+
+
+Testing amba_decomposed_encode_7.tlsf.epg
+
+
+Testing amba_decomposed_encode_8.tlsf.epg
+
+
+Testing amba_decomposed_encode_9.tlsf.epg
+
+
+Testing amba_decomposed_encode.tlsf.epg
+
+
+Testing amba_decomposed_lock_2.tlsf.epg
+
+
+Testing amba_decomposed_lock_3.tlsf.epg
+
+
+Testing amba_decomposed_lock_4.tlsf.epg
+
+
+Testing amba_decomposed_lock_5.tlsf.epg
+
+
+Testing amba_decomposed_lock_6.tlsf.epg
+
+
+Testing amba_decomposed_lock.tlsf.epg
+
+
+Testing amba_decomposed_shift.tlsf.epg
+
+
+Testing amba_decomposed_tburst4.tlsf.epg
+
+
+Testing amba_decomposed_tincr.tlsf.epg
+
+
+Testing amba_decomposed_tsingle.tlsf.epg
+
+
+Testing arbiter.tlsf.epg
+
+
+Testing arbiter_with_buffer.tlsf.epg
+
+
+Testing arbiter_with_cancel.tlsf.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=2_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=3_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=4_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Button.tlsf.epg
+
+
+Testing CABP_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing CABP_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing DemriKillerFormulan=1_compact.gm.bz2.epg
+
+
+Testing DemriKillerFormulan=1.gm.bz2.epg
+
+
+Testing detector.tlsf.epg
+
+
+Testing detector_unreal.tlsf.epg
+
+
+Testing EnemeyModule.tlsf.epg
+
+
+Testing EscalatorBidirectionalInit.tlsf.epg
+
+
+Testing EscalatorBidirectional.tlsf.epg
+
+
+Testing EscalatorCountingInit.tlsf.epg
+
+
+Testing EscalatorCounting.tlsf.epg
+
+
+Testing EscalatorNonCounting.tlsf.epg
+
+
+Testing EscalatorNonReactive.tlsf.epg
+
+
+Testing EscalatorSmart.tlsf.epg
+
+
+Testing FLCTLLimitClosuren=1_compact.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=1.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=2_compact.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=2.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=3_compact.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=4_compact.gm.bz2.epg
+
+
+Testing full_arbiter_2.tlsf.epg
+
+
+Testing full_arbiter_3.tlsf.epg
+
+
+Testing full_arbiter_4.tlsf.epg
+
+
+Testing full_arbiter_5.tlsf.epg
+
+
+Testing full_arbiter.tlsf.epg
+
+
+Testing full_arbiter_unreal1.tlsf.epg
+
+
+Testing full_arbiter_unreal2.tlsf.epg
+
+
+Testing GamemodeChooser.tlsf.epg
+
+
+Testing Gamemodule.tlsf.epg
+
+
+Testing Hesselink_(Implementation)_Hesselink_(Specification)_(datasize=2)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Hesselink_(Implementation)_Hesselink_(Specification)_(datasize=3)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Hesselink_(Specification)_Hesselink_(Implementation)_(datasize=2)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Hesselink_(Specification)_Hesselink_(Implementation)_(datasize=3)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Increment.tlsf.epg
+
+
+Testing KitchenTimerV0.tlsf.epg
+
+
+Testing KitchenTimerV1.tlsf.epg
+
+
+Testing KitchenTimerV2.tlsf.epg
+
+
+Testing KitchenTimerV3.tlsf.epg
+
+
+Testing KitchenTimerV4.tlsf.epg
+
+
+Testing KitchenTimerV5.tlsf.epg
+
+
+Testing KitchenTimerV6.tlsf.epg
+
+
+Testing KitchenTimerV7.tlsf.epg
+
+
+Testing lilydemo01.tlsf.epg
+
+
+Testing lilydemo02.tlsf.epg
+
+
+Testing lilydemo03.tlsf.epg
+
+
+Testing lilydemo04.tlsf.epg
+
+
+Testing lilydemo05.tlsf.epg
+
+
+Testing lilydemo06.tlsf.epg
+
+
+Testing lilydemo07.tlsf.epg
+
+
+Testing lilydemo08.tlsf.epg
+
+
+Testing lilydemo09.tlsf.epg
+
+
+Testing lilydemo10.tlsf.epg
+
+
+Testing lilydemo11.tlsf.epg
+
+
+Testing lilydemo12.tlsf.epg
+
+
+Testing lilydemo13.tlsf.epg
+
+
+Testing lilydemo14.tlsf.epg
+
+
+Testing lilydemo15.tlsf.epg
+
+
+Testing lilydemo16.tlsf.epg
+
+
+Testing lilydemo19.tlsf.epg
+
+
+Testing lilydemo20.tlsf.epg
+
+
+Testing lilydemo21.tlsf.epg
+
+
+Testing lilydemo22.tlsf.epg
+
+
+Testing lilydemo23.tlsf.epg
+
+
+Testing lilydemo24.tlsf.epg
+
+
+Testing load_balancer.tlsf.epg
+
+
+Testing load_balancer_unreal1.tlsf.epg
+
+
+Testing load_balancer_unreal2.tlsf.epg
+
+
+Testing loadcomp2.tlsf.epg
+
+
+Testing loadcomp3.tlsf.epg
+
+
+Testing loadcomp4.tlsf.epg
+
+
+Testing loadcomp5.tlsf.epg
+
+
+Testing loadfull2.tlsf.epg
+
+
+Testing loadfull3.tlsf.epg
+
+
+Testing loadfull4.tlsf.epg
+
+
+Testing loadfull5.tlsf.epg
+
+
+Testing ltl2dba01.tlsf.epg
+
+
+Testing ltl2dba02.tlsf.epg
+
+
+Testing ltl2dba03.tlsf.epg
+
+
+Testing ltl2dba04.tlsf.epg
+
+
+Testing ltl2dba05.tlsf.epg
+
+
+Testing ltl2dba06.tlsf.epg
+
+
+Testing ltl2dba07.tlsf.epg
+
+
+Testing ltl2dba08.tlsf.epg
+
+
+Testing ltl2dba09.tlsf.epg
+
+
+Testing ltl2dba10.tlsf.epg
+
+
+Testing ltl2dba11.tlsf.epg
+
+
+Testing ltl2dba12.tlsf.epg
+
+
+Testing ltl2dba13.tlsf.epg
+
+
+Testing ltl2dba14.tlsf.epg
+
+
+Testing ltl2dba15.tlsf.epg
+
+
+Testing ltl2dba16.tlsf.epg
+
+
+Testing ltl2dba17.tlsf.epg
+
+
+Testing ltl2dba18.tlsf.epg
+
+
+Testing ltl2dba19.tlsf.epg
+
+
+Testing ltl2dba20.tlsf.epg
+
+
+Testing ltl2dba21.tlsf.epg
+
+
+Testing ltl2dba22.tlsf.epg
+
+
+Testing ltl2dba23.tlsf.epg
+
+
+Testing ltl2dba24.tlsf.epg
+
+
+Testing ltl2dba25.tlsf.epg
+
+
+Testing ltl2dba26.tlsf.epg
+
+
+Testing ltl2dba27.tlsf.epg
+
+
+Testing ltl2dba_alpha.tlsf.epg
+
+
+Testing ltl2dba_beta.tlsf.epg
+
+
+Testing ltl2dba_C2.tlsf.epg
+
+
+Testing ltl2dba_E.tlsf.epg
+
+
+Testing ltl2dba_Q.tlsf.epg
+
+
+Testing ltl2dba_R.tlsf.epg
+
+
+Testing ltl2dba_theta.tlsf.epg
+
+
+Testing ltl2dba_U1.tlsf.epg
+
+
+Testing ltl2dpa01.tlsf.epg
+
+
+Testing ltl2dpa02.tlsf.epg
+
+
+Testing ltl2dpa04.tlsf.epg
+
+
+Testing ltl2dpa05.tlsf.epg
+
+
+Testing ltl2dpa06.tlsf.epg
+
+
+Testing ltl2dpa07.tlsf.epg
+
+
+Testing ltl2dpa08.tlsf.epg
+
+
+Testing ltl2dpa09.tlsf.epg
+
+
+Testing ltl2dpa10.tlsf.epg
+
+
+Testing ltl2dpa11.tlsf.epg
+
+
+Testing ltl2dpa12.tlsf.epg
+
+
+Testing ltl2dpa13.tlsf.epg
+
+
+Testing ltl2dpa14.tlsf.epg
+
+
+Testing ltl2dpa15.tlsf.epg
+
+
+Testing ltl2dpa16.tlsf.epg
+
+
+Testing ltl2dpa17.tlsf.epg
+
+
+Testing ltl2dpa18.tlsf.epg
+
+
+Testing ltl2dpa19.tlsf.epg
+
+
+Testing ltl2dpa20.tlsf.epg
+
+
+Testing ltl2dpa21.tlsf.epg
+
+
+Testing ltl2dpa23.tlsf.epg
+
+
+Testing ltl2dpa24.tlsf.epg
+
+
+Testing LTMucalcBinaryCountern=1_compact.gm.bz2.epg
+
+
+Testing LTMucalcBinaryCountern=1.gm.bz2.epg
+
+
+Testing MuCalcLimitClosurephi=p_n=0_compact.gm.bz2.epg
+
+
+Testing MuCalcLimitClosurephi=p_n=0.gm.bz2.epg
+
+
+Testing MusicAppFeedback.tlsf.epg
+
+
+Testing MusicAppMotivating.tlsf.epg
+
+
+Testing MusicAppSimple.tlsf.epg
+
+
+Testing Nestern=1_compact.gm.bz2.epg
+
+
+Testing Nestern=1.gm.bz2.epg
+
+
+Testing OneCounterGuiA0.tlsf.epg
+
+
+Testing OneCounterGuiA1.tlsf.epg
+
+
+Testing OneCounterGuiA2.tlsf.epg
+
+
+Testing OneCounterGuiA3.tlsf.epg
+
+
+Testing OneCounterGuiA4.tlsf.epg
+
+
+Testing OneCounterGuiA5.tlsf.epg
+
+
+Testing OneCounterGuiA6.tlsf.epg
+
+
+Testing OneCounterGuiA7.tlsf.epg
+
+
+Testing OneCounterGuiA8.tlsf.epg
+
+
+Testing OneCounterGuiA9.tlsf.epg
+
+
+Testing OneCounterGui.tlsf.epg
+
+
+Testing OneCounterInRangeA0.tlsf.epg
+
+
+Testing OneCounterInRangeA1.tlsf.epg
+
+
+Testing OneCounterInRangeA2.tlsf.epg
+
+
+Testing OneCounterInRangeA3.tlsf.epg
+
+
+Testing OneCounterInRange.tlsf.epg
+
+
+Testing OneCounter.tlsf.epg
+
+
+Testing ParityAndBuechin=1_compact.gm.bz2.epg
+
+
+Testing ParityAndBuechin=1.gm.bz2.epg
+
+
+Testing Par_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Par_Onebit_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Par_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Par_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Par_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Par_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=1_compact.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=1.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=2_compact.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=2.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=3_compact.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=3.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=4_compact.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=5_compact.gm.bz2.epg
+
+
+Testing Petrin=1_compact.gm.bz2.epg
+
+
+Testing Petrin=1.gm.bz2.epg
+
+
+Testing Petrin=2_compact.gm.bz2.epg
+
+
+Testing Petrin=2.gm.bz2.epg
+
+
+Testing Petrin=3.gm.bz2.epg
+
+
+Testing prioritized_arbiter.tlsf.epg
+
+
+Testing prioritized_arbiter_unreal1.tlsf.epg
+
+
+Testing prioritized_arbiter_unreal2.tlsf.epg
+
+
+Testing prioritized_arbiter_unreal3.tlsf.epg
+
+
+Testing RegManager.tlsf.epg
+
+
+Testing robot_grid.tlsf.epg
+
+
+Testing RotationCalculator.tlsf.epg
+
+
+Testing round_robin_arbiter.tlsf.epg
+
+
+Testing round_robin_arbiter_unreal1.tlsf.epg
+
+
+Testing round_robin_arbiter_unreal2.tlsf.epg
+
+
+Testing round_robin_arbiter_unreal3.tlsf.epg
+
+
+Testing Scoreboard.tlsf.epg
+
+
+Testing SensorRegister.tlsf.epg
+
+
+Testing Sensor.tlsf.epg
+
+
+Testing simple_arbiter.tlsf.epg
+
+
+Testing simple_arbiter_unreal1.tlsf.epg
+
+
+Testing simple_arbiter_unreal2.tlsf.epg
+
+
+Testing simple_arbiter_unreal3.tlsf.epg
+
+
+Testing SliderDefault.tlsf.epg
+
+
+Testing SliderDelayed.tlsf.epg
+
+
+Testing SliderScored.tlsf.epg
+
+
+Testing SPIReadClk.tlsf.epg
+
+
+Testing SPIReadSdi.tlsf.epg
+
+
+Testing SPIWriteClk.tlsf.epg
+
+
+Testing SPIWriteSdi.tlsf.epg
+
+
+Testing StarNesterk=1_n=1_compact.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=1.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=2_compact.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=2.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=3_compact.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=3.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=4_compact.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=4.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=5_compact.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=5.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=6_compact.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=7_compact.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=8_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=1_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=1.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=2_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=2.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=3_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=3.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=4_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=4.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=5_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=5.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=6_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=6.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=7_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=7.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=8_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=8.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=1_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=1.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=2_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=2.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=3_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=3.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=4_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=4.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=5_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=5.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=6_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=6.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=7_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=7.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=8_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=8.gm.bz2.epg
+
+
+Testing starve.epg
+
+
+Testing starve-smart.epg
+
+
+Testing test2.epg
+
+
+Testing TorcsAccelerating.tlsf.epg
+
+
+Testing TorcsGearing.tlsf.epg
+
+
+Testing TorcsSimple.tlsf.epg
+
+
+Testing TorcsSteeringImproved.tlsf.epg
+
+
+Testing TorcsSteeringSimple.tlsf.epg
+
+
+Testing TorcsSteeringSmart.tlsf.epg
+
+
+Testing TwoCounters2.tlsf.epg
+
+
+Testing TwoCounters3.tlsf.epg
+
+
+Testing TwoCounters4.tlsf.epg
+
+
+Testing TwoCountersInRangeA0.tlsf.epg
+
+
+Testing TwoCountersInRangeA1.tlsf.epg
+
+
+Testing TwoCountersInRangeA2.tlsf.epg
+
+
+Testing TwoCountersInRangeA3.tlsf.epg
+
+
+Testing TwoCountersInRangeA4.tlsf.epg
+
+
+Testing TwoCountersInRangeA5.tlsf.epg
+
+
+Testing TwoCountersInRangeA6.tlsf.epg
+
+
+Testing TwoCountersInRangeM0.tlsf.epg
+
+
+Testing TwoCountersInRangeM1.tlsf.epg
+
+
+Testing TwoCountersInRangeM2.tlsf.epg
+
+
+Testing TwoCountersInRangeM3.tlsf.epg
+
+
+Testing TwoCountersInRangeM4.tlsf.epg
+
+
+Testing TwoCountersInRangeM5.tlsf.epg
+
+
+Testing TwoCountersInRange.tlsf.epg
+
+
+Testing TwoCountersRefinedRefined.tlsf.epg
+
+
+Testing TwoCountersRefined.tlsf.epg
+
+
+Testing TwoCounters.tlsf.epg
+
+
+Testing UnderapproxDemo2.tlsf.epg
+
+
+Testing UnderapproxDemo.tlsf.epg
+
+
+Testing Zoo0.tlsf.epg
+
+
+Testing Zoo10.tlsf.epg
+
+
+Testing Zoo5.tlsf.epg
+
+
+Testing abcg_arbiter.tlsf.epg
+
+
+Testing ABP_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ActionConverter.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_2.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_3.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_4.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_5.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_6.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_7.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_8.tlsf.epg
+
+
+Testing abcg_arbiter.tlsf.epg
+
+
+Testing ABP_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ActionConverter.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_2.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_3.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_4.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_5.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_6.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_7.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_8.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_9.tlsf.epg
+
+
+Testing amba_decomposed_arbiter.tlsf.epg
+
+
+Testing amba_decomposed_decode.tlsf.epg
+
+
+Testing amba_decomposed_encode_10.tlsf.epg
+
+
+Testing amba_decomposed_encode_2.tlsf.epg
+
+
+Testing amba_decomposed_encode_3.tlsf.epg
+
+
+Testing amba_decomposed_encode_4.tlsf.epg
+
+
+Testing amba_decomposed_encode_5.tlsf.epg
+
+
+Testing amba_decomposed_encode_6.tlsf.epg
+
+
+Testing amba_decomposed_encode_7.tlsf.epg
+
+
+Testing amba_decomposed_encode_8.tlsf.epg
+
+
+Testing amba_decomposed_encode_9.tlsf.epg
+
+
+Testing amba_decomposed_encode.tlsf.epg
+
+
+Testing amba_decomposed_lock_2.tlsf.epg
+
+
+Testing amba_decomposed_lock_3.tlsf.epg
+
+
+Testing amba_decomposed_lock_4.tlsf.epg
+
+
+Testing amba_decomposed_lock_5.tlsf.epg
+
+
+Testing amba_decomposed_lock_6.tlsf.epg
+
+
+Testing amba_decomposed_lock.tlsf.epg
+
+
+Testing amba_decomposed_shift.tlsf.epg
+
+
+Testing amba_decomposed_tburst4.tlsf.epg
+
+
+Testing amba_decomposed_tincr.tlsf.epg
+
+
+Testing amba_decomposed_tsingle.tlsf.epg
+
+
+Testing arbiter.tlsf.epg
+
+
+Testing arbiter_with_buffer.tlsf.epg
+
+
+Testing arbiter_with_cancel.tlsf.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=2_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=3_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=4_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Button.tlsf.epg
+
+
+Testing CABP_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing CABP_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing DemriKillerFormulan=1_compact.gm.bz2.epg
+
+
+Testing DemriKillerFormulan=1.gm.bz2.epg
+
+
+Testing detector.tlsf.epg
+
+
+Testing detector_unreal.tlsf.epg
+
+
+Testing EnemeyModule.tlsf.epg
+
+
+Testing EscalatorBidirectionalInit.tlsf.epg
+
+
+Testing EscalatorBidirectional.tlsf.epg
+
+
+Testing EscalatorCountingInit.tlsf.epg
+
+
+Testing EscalatorCounting.tlsf.epg
+
+
+Testing EscalatorNonCounting.tlsf.epg
+
+
+Testing EscalatorNonReactive.tlsf.epg
+
+
+Testing EscalatorSmart.tlsf.epg
+
+
+Testing FLCTLLimitClosuren=1_compact.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=1.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=2_compact.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=2.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=3_compact.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=4_compact.gm.bz2.epg
+
+
+Testing full_arbiter_2.tlsf.epg
+
+
+Testing full_arbiter_3.tlsf.epg
+
+
+Testing full_arbiter_4.tlsf.epg
+
+
+Testing full_arbiter_5.tlsf.epg
+
+
+Testing full_arbiter.tlsf.epg
+
+
+Testing full_arbiter_unreal1.tlsf.epg
+
+
+Testing full_arbiter_unreal2.tlsf.epg
+
+
+Testing GamemodeChooser.tlsf.epg
+
+
+Testing Gamemodule.tlsf.epg
+
+
+Testing Hesselink_(Implementation)_Hesselink_(Specification)_(datasize=2)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Hesselink_(Implementation)_Hesselink_(Specification)_(datasize=3)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Hesselink_(Specification)_Hesselink_(Implementation)_(datasize=2)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Hesselink_(Specification)_Hesselink_(Implementation)_(datasize=3)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Increment.tlsf.epg
+
+
+Testing KitchenTimerV0.tlsf.epg
+
+
+Testing KitchenTimerV1.tlsf.epg
+
+
+Testing KitchenTimerV2.tlsf.epg
+
+
+Testing KitchenTimerV3.tlsf.epg
+
+
+Testing KitchenTimerV4.tlsf.epg
+
+
+Testing KitchenTimerV5.tlsf.epg
+
+
+Testing KitchenTimerV6.tlsf.epg
+
+
+Testing KitchenTimerV7.tlsf.epg
+
+
+Testing lilydemo01.tlsf.epg
+
+
+Testing lilydemo02.tlsf.epg
+
+
+Testing lilydemo03.tlsf.epg
+
+
+Testing lilydemo04.tlsf.epg
+
+
+Testing lilydemo05.tlsf.epg
+
+
+Testing lilydemo06.tlsf.epg
+
+
+Testing lilydemo07.tlsf.epg
+
+
+Testing lilydemo08.tlsf.epg
+
+
+Testing lilydemo09.tlsf.epg
+
+
+Testing lilydemo10.tlsf.epg
+
+
+Testing lilydemo11.tlsf.epg
+
+
+Testing lilydemo12.tlsf.epg
+
+
+Testing lilydemo13.tlsf.epg
+
+
+Testing lilydemo14.tlsf.epg
+
+
+Testing lilydemo15.tlsf.epg
+
+
+Testing lilydemo16.tlsf.epg
+
+
+Testing lilydemo19.tlsf.epg
+
+
+Testing lilydemo20.tlsf.epg
+
+
+Testing lilydemo21.tlsf.epg
+
+
+Testing lilydemo22.tlsf.epg
+
+
+Testing lilydemo23.tlsf.epg
+
+
+Testing lilydemo24.tlsf.epg
+
+
+Testing load_balancer.tlsf.epg
+
+
+Testing load_balancer_unreal1.tlsf.epg
+
+
+Testing load_balancer_unreal2.tlsf.epg
+
+
+Testing loadcomp2.tlsf.epg
+
+
+Testing loadcomp3.tlsf.epg
+
+
+Testing loadcomp4.tlsf.epg
+
+
+Testing loadcomp5.tlsf.epg
+
+
+Testing loadfull2.tlsf.epg
+
+
+Testing loadfull3.tlsf.epg
+
+
+Testing loadfull4.tlsf.epg
+
+
+Testing loadfull5.tlsf.epg
+
+
+Testing ltl2dba01.tlsf.epg
+
+
+Testing ltl2dba02.tlsf.epg
+
+
+Testing ltl2dba03.tlsf.epg
+
+
+Testing ltl2dba04.tlsf.epg
+
+
+Testing ltl2dba05.tlsf.epg
+
+
+Testing ltl2dba06.tlsf.epg
+
+
+Testing ltl2dba07.tlsf.epg
+
+
+Testing ltl2dba08.tlsf.epg
+
+
+Testing ltl2dba09.tlsf.epg
+
+
+Testing ltl2dba10.tlsf.epg
+
+
+Testing ltl2dba11.tlsf.epg
+
+
+Testing ltl2dba12.tlsf.epg
+
+
+Testing ltl2dba13.tlsf.epg
+
+
+Testing ltl2dba14.tlsf.epg
+
+
+Testing ltl2dba15.tlsf.epg
+
+
+Testing ltl2dba16.tlsf.epg
+
+
+Testing ltl2dba17.tlsf.epg
+
+
+Testing ltl2dba18.tlsf.epg
+
+
+Testing ltl2dba19.tlsf.epg
+
+
+Testing ltl2dba20.tlsf.epg
+
+
+Testing ltl2dba21.tlsf.epg
+
+
+Testing ltl2dba22.tlsf.epg
+
+
+Testing ltl2dba23.tlsf.epg
+
+
+Testing ltl2dba24.tlsf.epg
+
+
+Testing ltl2dba25.tlsf.epg
+
+
+Testing ltl2dba26.tlsf.epg
+
+
+Testing ltl2dba27.tlsf.epg
+
+
+Testing ltl2dba_alpha.tlsf.epg
+
+
+Testing ltl2dba_beta.tlsf.epg
+
+
+Testing ltl2dba_C2.tlsf.epg
+
+
+Testing ltl2dba_E.tlsf.epg
+
+
+Testing ltl2dba_Q.tlsf.epg
+
+
+Testing ltl2dba_R.tlsf.epg
+
+
+Testing ltl2dba_theta.tlsf.epg
+
+
+Testing ltl2dba_U1.tlsf.epg
+
+
+Testing ltl2dpa01.tlsf.epg
+
+
+Testing ltl2dpa02.tlsf.epg
+
+
+Testing ltl2dpa04.tlsf.epg
+
+
+Testing ltl2dpa05.tlsf.epg
+
+
+Testing ltl2dpa06.tlsf.epg
+
+
+Testing ltl2dpa07.tlsf.epg
+
+
+Testing ltl2dpa08.tlsf.epg
+
+
+Testing ltl2dpa09.tlsf.epg
+
+
+Testing ltl2dpa10.tlsf.epg
+
+
+Testing ltl2dpa11.tlsf.epg
+
+
+Testing ltl2dpa12.tlsf.epg
+
+
+Testing ltl2dpa13.tlsf.epg
+
+
+Testing ltl2dpa14.tlsf.epg
+
+
+Testing ltl2dpa15.tlsf.epg
+
+
+Testing ltl2dpa16.tlsf.epg
+
+
+Testing ltl2dpa17.tlsf.epg
+
+
+Testing ltl2dpa18.tlsf.epg
+
+
+Testing ltl2dpa19.tlsf.epg
+
+
+Testing ltl2dpa20.tlsf.epg
+
+
+Testing ltl2dpa21.tlsf.epg
+
+
+Testing ltl2dpa23.tlsf.epg
+
+
+Testing ltl2dpa24.tlsf.epg
+
+
+Testing LTMucalcBinaryCountern=1_compact.gm.bz2.epg
+
+
+Testing LTMucalcBinaryCountern=1.gm.bz2.epg
+
+
+Testing MuCalcLimitClosurephi=p_n=0_compact.gm.bz2.epg
+
+
+Testing MuCalcLimitClosurephi=p_n=0.gm.bz2.epg
+
+
+Testing MusicAppFeedback.tlsf.epg
+
+
+Testing MusicAppMotivating.tlsf.epg
+
+
+Testing MusicAppSimple.tlsf.epg
+
+
+Testing Nestern=1_compact.gm.bz2.epg
+
+
+Testing Nestern=1.gm.bz2.epg
+
+
+Testing OneCounterGuiA0.tlsf.epg
+
+
+Testing OneCounterGuiA1.tlsf.epg
+
+
+Testing OneCounterGuiA2.tlsf.epg
+
+
+Testing OneCounterGuiA3.tlsf.epg
+
+
+Testing OneCounterGuiA4.tlsf.epg
+
+
+Testing OneCounterGuiA5.tlsf.epg
+
+
+Testing OneCounterGuiA6.tlsf.epg
+
+
+Testing OneCounterGuiA7.tlsf.epg
+
+
+Testing OneCounterGuiA8.tlsf.epg
+
+
+Testing OneCounterGuiA9.tlsf.epg
+
+
+Testing OneCounterGui.tlsf.epg
+
+
+Testing OneCounterInRangeA0.tlsf.epg
+
+
+Testing OneCounterInRangeA1.tlsf.epg
+
+
+Testing OneCounterInRangeA2.tlsf.epg
+
+
+Testing OneCounterInRangeA3.tlsf.epg
+
+
+Testing OneCounterInRange.tlsf.epg
+
+
+Testing OneCounter.tlsf.epg
+
+
+Testing ParityAndBuechin=1_compact.gm.bz2.epg
+
+
+Testing ParityAndBuechin=1.gm.bz2.epg
+
+
+Testing Par_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Par_Onebit_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Par_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Par_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Par_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Par_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=1_compact.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=1.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=2_compact.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=2.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=3_compact.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=3.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=4_compact.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=5_compact.gm.bz2.epg
+
+
+Testing Petrin=1_compact.gm.bz2.epg
+
+
+Testing Petrin=1.gm.bz2.epg
+
+
+Testing Petrin=2_compact.gm.bz2.epg
+
+
+Testing Petrin=2.gm.bz2.epg
+
+
+Testing Petrin=3.gm.bz2.epg
+
+
+Testing prioritized_arbiter.tlsf.epg
+
+
+Testing prioritized_arbiter_unreal1.tlsf.epg
+
+
+Testing prioritized_arbiter_unreal2.tlsf.epg
+
+
+Testing prioritized_arbiter_unreal3.tlsf.epg
+
+
+Testing RegManager.tlsf.epg
+
+
+Testing robot_grid.tlsf.epg
+
+
+Testing RotationCalculator.tlsf.epg
+
+
+Testing round_robin_arbiter.tlsf.epg
+
+
+Testing round_robin_arbiter_unreal1.tlsf.epg
+
+
+Testing round_robin_arbiter_unreal2.tlsf.epg
+
+
+Testing round_robin_arbiter_unreal3.tlsf.epg
+
+
+Testing Scoreboard.tlsf.epg
+
+
+Testing SensorRegister.tlsf.epg
+
+
+Testing Sensor.tlsf.epg
+
+
+Testing simple_arbiter.tlsf.epg
+
+
+Testing simple_arbiter_unreal1.tlsf.epg
+
+
+Testing simple_arbiter_unreal2.tlsf.epg
+
+
+Testing simple_arbiter_unreal3.tlsf.epg
+
+
+Testing SliderDefault.tlsf.epg
+
+
+Testing SliderDelayed.tlsf.epg
+
+
+Testing SliderScored.tlsf.epg
+
+
+Testing SPIReadClk.tlsf.epg
+
+
+Testing SPIReadSdi.tlsf.epg
+
+
+Testing SPIWriteClk.tlsf.epg
+
+
+Testing SPIWriteSdi.tlsf.epg
+
+
+Testing StarNesterk=1_n=1_compact.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=1.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=2_compact.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=2.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=3_compact.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=3.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=4_compact.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=4.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=5_compact.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=5.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=6_compact.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=7_compact.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=8_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=1_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=1.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=2_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=2.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=3_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=3.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=4_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=4.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=5_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=5.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=6_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=6.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=7_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=7.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=8_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=8.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=1_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=1.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=2_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=2.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=3_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=3.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=4_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=4.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=5_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=5.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=6_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=6.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=7_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=7.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=8_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=8.gm.bz2.epg
+
+
+Testing starve.epg
+
+
+Testing starve-smart.epg
+
+
+Testing test2.epg
+
+
+Testing TorcsAccelerating.tlsf.epg
+
+
+Testing TorcsGearing.tlsf.epg
+
+
+Testing TorcsSimple.tlsf.epg
+
+
+Testing TorcsSteeringImproved.tlsf.epg
+
+
+Testing TorcsSteeringSimple.tlsf.epg
+
+
+Testing TorcsSteeringSmart.tlsf.epg
+
+
+Testing TwoCounters2.tlsf.epg
+
+
+Testing TwoCounters3.tlsf.epg
+
+
+Testing TwoCounters4.tlsf.epg
+
+
+Testing TwoCountersInRangeA0.tlsf.epg
+
+
+Testing TwoCountersInRangeA1.tlsf.epg
+
+
+Testing TwoCountersInRangeA2.tlsf.epg
+
+
+Testing TwoCountersInRangeA3.tlsf.epg
+
+
+Testing TwoCountersInRangeA4.tlsf.epg
+
+
+Testing TwoCountersInRangeA5.tlsf.epg
+
+
+Testing TwoCountersInRangeA6.tlsf.epg
+
+
+Testing TwoCountersInRangeM0.tlsf.epg
+
+
+Testing TwoCountersInRangeM1.tlsf.epg
+
+
+Testing TwoCountersInRangeM2.tlsf.epg
+
+
+Testing TwoCountersInRangeM3.tlsf.epg
+
+
+Testing TwoCountersInRangeM4.tlsf.epg
+
+
+Testing TwoCountersInRangeM5.tlsf.epg
+
+
+Testing TwoCountersInRange.tlsf.epg
+
+
+Testing TwoCountersRefinedRefined.tlsf.epg
+
+
+Testing TwoCountersRefined.tlsf.epg
+
+
+Testing TwoCounters.tlsf.epg
+
+
+Testing UnderapproxDemo2.tlsf.epg
+
+
+Testing UnderapproxDemo.tlsf.epg
+
+
+Testing Zoo0.tlsf.epg
+
+
+Testing Zoo10.tlsf.epg
+
+
+Testing Zoo5.tlsf.epg
+
+
+Testing abcg_arbiter.tlsf.epg
+
+
+Testing ABP_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ActionConverter.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_2.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_3.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_4.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_5.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_6.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_7.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_8.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_9.tlsf.epg
+
+
+Testing amba_decomposed_arbiter.tlsf.epg
+
+
+Testing amba_decomposed_decode.tlsf.epg
+
+
+Testing amba_decomposed_encode_10.tlsf.epg
+
+
+Testing amba_decomposed_encode_2.tlsf.epg
+
+
+Testing amba_decomposed_encode_3.tlsf.epg
+
+
+Testing amba_decomposed_encode_4.tlsf.epg
+
+
+Testing amba_decomposed_encode_5.tlsf.epg
+
+
+Testing amba_decomposed_encode_6.tlsf.epg
+
+
+Testing amba_decomposed_encode_7.tlsf.epg
+
+
+Testing amba_decomposed_encode_8.tlsf.epg
+
+
+Testing amba_decomposed_encode_9.tlsf.epg
+
+
+Testing amba_decomposed_encode.tlsf.epg
+
+
+Testing amba_decomposed_lock_2.tlsf.epg
+
+
+Testing amba_decomposed_lock_3.tlsf.epg
+
+
+Testing amba_decomposed_lock_4.tlsf.epg
+
+
+Testing amba_decomposed_lock_5.tlsf.epg
+
+
+Testing amba_decomposed_lock_6.tlsf.epg
+
+
+Testing amba_decomposed_lock.tlsf.epg
+
+
+Testing amba_decomposed_shift.tlsf.epg
+
+
+Testing amba_decomposed_tburst4.tlsf.epg
+
+
+Testing amba_decomposed_tincr.tlsf.epg
+
+
+Testing amba_decomposed_tsingle.tlsf.epg
+
+
+Testing arbiter.tlsf.epg
+
+
+Testing arbiter_with_buffer.tlsf.epg
+
+
+Testing arbiter_with_cancel.tlsf.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=2_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=3_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=4_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Button.tlsf.epg
+
+
+Testing CABP_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing CABP_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing DemriKillerFormulan=1_compact.gm.bz2.epg
+
+
+Testing DemriKillerFormulan=1.gm.bz2.epg
+
+
+Testing detector.tlsf.epg
+
+
+Testing detector_unreal.tlsf.epg
+
+
+Testing EnemeyModule.tlsf.epg
+
+
+Testing EscalatorBidirectionalInit.tlsf.epg
+
+
+Testing EscalatorBidirectional.tlsf.epg
+
+
+Testing EscalatorCountingInit.tlsf.epg
+
+
+Testing EscalatorCounting.tlsf.epg
+
+
+Testing EscalatorNonCounting.tlsf.epg
+
+
+Testing EscalatorNonReactive.tlsf.epg
+
+
+Testing EscalatorSmart.tlsf.epg
+
+
+Testing FLCTLLimitClosuren=1_compact.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=1.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=2_compact.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=2.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=3_compact.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=4_compact.gm.bz2.epg
+
+
+Testing full_arbiter_2.tlsf.epg
+
+
+Testing full_arbiter_3.tlsf.epg
+
+
+Testing full_arbiter_4.tlsf.epg
+
+
+Testing full_arbiter_5.tlsf.epg
+
+
+Testing full_arbiter.tlsf.epg
+
+
+Testing full_arbiter_unreal1.tlsf.epg
+
+
+Testing full_arbiter_unreal2.tlsf.epg
+
+
+Testing GamemodeChooser.tlsf.epg
+
+
+Testing Gamemodule.tlsf.epg
+
+
+Testing Hesselink_(Implementation)_Hesselink_(Specification)_(datasize=2)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Hesselink_(Implementation)_Hesselink_(Specification)_(datasize=3)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Hesselink_(Specification)_Hesselink_(Implementation)_(datasize=2)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Hesselink_(Specification)_Hesselink_(Implementation)_(datasize=3)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Increment.tlsf.epg
+
+
+Testing KitchenTimerV0.tlsf.epg
+
+
+Testing KitchenTimerV1.tlsf.epg
+
+
+Testing KitchenTimerV2.tlsf.epg
+
+
+Testing KitchenTimerV3.tlsf.epg
+
+
+Testing KitchenTimerV4.tlsf.epg
+
+
+Testing KitchenTimerV5.tlsf.epg
+
+
+Testing KitchenTimerV6.tlsf.epg
+
+
+Testing KitchenTimerV7.tlsf.epg
+
+
+Testing lilydemo01.tlsf.epg
+
+
+Testing lilydemo02.tlsf.epg
+
+
+Testing lilydemo03.tlsf.epg
+
+
+Testing lilydemo04.tlsf.epg
+
+
+Testing lilydemo05.tlsf.epg
+
+
+Testing lilydemo06.tlsf.epg
+
+
+Testing lilydemo07.tlsf.epg
+
+
+Testing lilydemo08.tlsf.epg
+
+
+Testing lilydemo09.tlsf.epg
+
+
+Testing lilydemo10.tlsf.epg
+
+
+Testing lilydemo11.tlsf.epg
+
+
+Testing lilydemo12.tlsf.epg
+
+
+Testing lilydemo13.tlsf.epg
+
+
+Testing lilydemo14.tlsf.epg
+
+
+Testing lilydemo15.tlsf.epg
+
+
+Testing lilydemo16.tlsf.epg
+
+
+Testing lilydemo19.tlsf.epg
+
+
+Testing lilydemo20.tlsf.epg
+
+
+Testing lilydemo21.tlsf.epg
+
+
+Testing lilydemo22.tlsf.epg
+
+
+Testing lilydemo23.tlsf.epg
+
+
+Testing lilydemo24.tlsf.epg
+
+
+Testing load_balancer.tlsf.epg
+
+
+Testing load_balancer_unreal1.tlsf.epg
+
+
+Testing load_balancer_unreal2.tlsf.epg
+
+
+Testing loadcomp2.tlsf.epg
+
+
+Testing loadcomp3.tlsf.epg
+
+
+Testing loadcomp4.tlsf.epg
+
+
+Testing loadcomp5.tlsf.epg
+
+
+Testing loadfull2.tlsf.epg
+
+
+Testing loadfull3.tlsf.epg
+
+
+Testing loadfull4.tlsf.epg
+
+
+Testing loadfull5.tlsf.epg
+
+
+Testing ltl2dba01.tlsf.epg
+
+
+Testing ltl2dba02.tlsf.epg
+
+
+Testing ltl2dba03.tlsf.epg
+
+
+Testing ltl2dba04.tlsf.epg
+
+
+Testing ltl2dba05.tlsf.epg
+
+
+Testing ltl2dba06.tlsf.epg
+
+
+Testing ltl2dba07.tlsf.epg
+
+
+Testing ltl2dba08.tlsf.epg
+
+
+Testing ltl2dba09.tlsf.epg
+
+
+Testing ltl2dba10.tlsf.epg
+
+
+Testing ltl2dba11.tlsf.epg
+
+
+Testing ltl2dba12.tlsf.epg
+
+
+Testing ltl2dba13.tlsf.epg
+
+
+Testing ltl2dba14.tlsf.epg
+
+
+Testing ltl2dba15.tlsf.epg
+
+
+Testing ltl2dba16.tlsf.epg
+
+
+Testing ltl2dba17.tlsf.epg
+
+
+Testing ltl2dba18.tlsf.epg
+
+
+Testing ltl2dba19.tlsf.epg
+
+
+Testing ltl2dba20.tlsf.epg
+
+
+Testing ltl2dba21.tlsf.epg
+
+
+Testing ltl2dba22.tlsf.epg
+
+
+Testing ltl2dba23.tlsf.epg
+
+
+Testing ltl2dba24.tlsf.epg
+
+
+Testing ltl2dba25.tlsf.epg
+
+
+Testing ltl2dba26.tlsf.epg
+
+
+Testing ltl2dba27.tlsf.epg
+
+
+Testing ltl2dba_alpha.tlsf.epg
+
+
+Testing ltl2dba_beta.tlsf.epg
+
+
+Testing ltl2dba_C2.tlsf.epg
+
+
+Testing ltl2dba_E.tlsf.epg
+
+
+Testing ltl2dba_Q.tlsf.epg
+
+
+Testing ltl2dba_R.tlsf.epg
+
+
+Testing ltl2dba_theta.tlsf.epg
+
+
+Testing ltl2dba_U1.tlsf.epg
+
+
+Testing ltl2dpa01.tlsf.epg
+
+
+Testing ltl2dpa02.tlsf.epg
+
+
+Testing ltl2dpa04.tlsf.epg
+
+
+Testing ltl2dpa05.tlsf.epg
+
+
+Testing ltl2dpa06.tlsf.epg
+
+
+Testing ltl2dpa07.tlsf.epg
+
+
+Testing ltl2dpa08.tlsf.epg
+
+
+Testing ltl2dpa09.tlsf.epg
+
+
+Testing ltl2dpa10.tlsf.epg
+
+
+Testing ltl2dpa11.tlsf.epg
+
+
+Testing ltl2dpa12.tlsf.epg
+
+
+Testing ltl2dpa13.tlsf.epg
+
+
+Testing ltl2dpa14.tlsf.epg
+
+
+Testing ltl2dpa15.tlsf.epg
+
+
+Testing ltl2dpa16.tlsf.epg
+
+
+Testing ltl2dpa17.tlsf.epg
+
+
+Testing ltl2dpa18.tlsf.epg
+
+
+Testing ltl2dpa19.tlsf.epg
+
+
+Testing ltl2dpa20.tlsf.epg
+
+
+Testing ltl2dpa21.tlsf.epg
+
+
+Testing ltl2dpa23.tlsf.epg
+
+
+Testing ltl2dpa24.tlsf.epg
+
+
+Testing LTMucalcBinaryCountern=1_compact.gm.bz2.epg
+
+
+Testing LTMucalcBinaryCountern=1.gm.bz2.epg
+
+
+Testing MuCalcLimitClosurephi=p_n=0_compact.gm.bz2.epg
+
+
+Testing MuCalcLimitClosurephi=p_n=0.gm.bz2.epg
+
+
+Testing MusicAppFeedback.tlsf.epg
+
+
+Testing MusicAppMotivating.tlsf.epg
+
+
+Testing MusicAppSimple.tlsf.epg
+
+
+Testing Nestern=1_compact.gm.bz2.epg
+
+
+Testing Nestern=1.gm.bz2.epg
+
+
+Testing OneCounterGuiA0.tlsf.epg
+
+
+Testing OneCounterGuiA1.tlsf.epg
+
+
+Testing OneCounterGuiA2.tlsf.epg
+
+
+Testing OneCounterGuiA3.tlsf.epg
+
+
+Testing OneCounterGuiA4.tlsf.epg
+
+
+Testing OneCounterGuiA5.tlsf.epg
+
+
+Testing OneCounterGuiA6.tlsf.epg
+
+
+Testing OneCounterGuiA7.tlsf.epg
+
+
+Testing OneCounterGuiA8.tlsf.epg
+
+
+Testing OneCounterGuiA9.tlsf.epg
+
+
+Testing OneCounterGui.tlsf.epg
+
+
+Testing OneCounterInRangeA0.tlsf.epg
+
+
+Testing OneCounterInRangeA1.tlsf.epg
+
+
+Testing OneCounterInRangeA2.tlsf.epg
+
+
+Testing OneCounterInRangeA3.tlsf.epg
+
+
+Testing OneCounterInRange.tlsf.epg
+
+
+Testing OneCounter.tlsf.epg
+
+
+Testing ParityAndBuechin=1_compact.gm.bz2.epg
+
+
+Testing ParityAndBuechin=1.gm.bz2.epg
+
+
+Testing Par_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Par_Onebit_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Par_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Par_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Par_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Par_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=1_compact.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=1.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=2_compact.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=2.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=3_compact.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=3.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=4_compact.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=5_compact.gm.bz2.epg
+
+
+Testing Petrin=1_compact.gm.bz2.epg
+
+
+Testing Petrin=1.gm.bz2.epg
+
+
+Testing Petrin=2_compact.gm.bz2.epg
+
+
+Testing Petrin=2.gm.bz2.epg
+
+
+Testing Petrin=3.gm.bz2.epg
+
+
+Testing prioritized_arbiter.tlsf.epg
+
+
+Testing prioritized_arbiter_unreal1.tlsf.epg
+
+
+Testing prioritized_arbiter_unreal2.tlsf.epg
+
+
+Testing prioritized_arbiter_unreal3.tlsf.epg
+
+
+Testing RegManager.tlsf.epg
+
+
+Testing robot_grid.tlsf.epg
+
+
+Testing RotationCalculator.tlsf.epg
+
+
+Testing round_robin_arbiter.tlsf.epg
+
+
+Testing round_robin_arbiter_unreal1.tlsf.epg
+
+
+Testing round_robin_arbiter_unreal2.tlsf.epg
+
+
+Testing round_robin_arbiter_unreal3.tlsf.epg
+
+
+Testing Scoreboard.tlsf.epg
+
+
+Testing SensorRegister.tlsf.epg
+
+
+Testing Sensor.tlsf.epg
+
+
+Testing simple_arbiter.tlsf.epg
+
+
+Testing simple_arbiter_unreal1.tlsf.epg
+
+
+Testing simple_arbiter_unreal2.tlsf.epg
+
+
+Testing simple_arbiter_unreal3.tlsf.epg
+
+
+Testing SliderDefault.tlsf.epg
+
+
+Testing SliderDelayed.tlsf.epg
+
+
+Testing SliderScored.tlsf.epg
+
+
+Testing SPIReadClk.tlsf.epg
+
+
+Testing SPIReadSdi.tlsf.epg
+
+
+Testing SPIWriteClk.tlsf.epg
+
+
+Testing SPIWriteSdi.tlsf.epg
+
+
+Testing StarNesterk=1_n=1_compact.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=1.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=2_compact.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=2.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=3_compact.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=3.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=4_compact.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=4.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=5_compact.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=5.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=6_compact.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=7_compact.gm.bz2.epg
+
+
+Testing StarNesterk=1_n=8_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=1_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=1.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=2_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=2.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=3_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=3.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=4_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=4.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=5_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=5.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=6_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=6.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=7_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=7.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=8_compact.gm.bz2.epg
+
+
+Testing StarNesterk=2_n=8.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=1_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=1.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=2_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=2.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=3_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=3.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=4_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=4.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=5_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=5.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=6_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=6.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=7_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=7.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=8_compact.gm.bz2.epg
+
+
+Testing StarNesterk=3_n=8.gm.bz2.epg
+
+
+Testing starve.epg
+
+
+Testing starve-smart.epg
+
+
+Testing test2.epg
+
+
+Testing TorcsAccelerating.tlsf.epg
+
+
+Testing TorcsGearing.tlsf.epg
+
+
+Testing TorcsSimple.tlsf.epg
+
+
+Testing TorcsSteeringImproved.tlsf.epg
+
+
+Testing TorcsSteeringSimple.tlsf.epg
+
+
+Testing TorcsSteeringSmart.tlsf.epg
+
+
+Testing TwoCounters2.tlsf.epg
+
+
+Testing TwoCounters3.tlsf.epg
+
+
+Testing TwoCounters4.tlsf.epg
+
+
+Testing TwoCountersInRangeA0.tlsf.epg
+
+
+Testing TwoCountersInRangeA1.tlsf.epg
+
+
+Testing TwoCountersInRangeA2.tlsf.epg
+
+
+Testing TwoCountersInRangeA3.tlsf.epg
+
+
+Testing TwoCountersInRangeA4.tlsf.epg
+
+
+Testing TwoCountersInRangeA5.tlsf.epg
+
+
+Testing TwoCountersInRangeA6.tlsf.epg
+
+
+Testing TwoCountersInRangeM0.tlsf.epg
+
+
+Testing TwoCountersInRangeM1.tlsf.epg
+
+
+Testing TwoCountersInRangeM2.tlsf.epg
+
+
+Testing TwoCountersInRangeM3.tlsf.epg
+
+
+Testing TwoCountersInRangeM4.tlsf.epg
+
+
+Testing TwoCountersInRangeM5.tlsf.epg
+
+
+Testing TwoCountersInRange.tlsf.epg
+
+
+Testing TwoCountersRefinedRefined.tlsf.epg
+
+
+Testing TwoCountersRefined.tlsf.epg
+
+
+Testing TwoCounters.tlsf.epg
+
+
+Testing UnderapproxDemo2.tlsf.epg
+
+
+Testing UnderapproxDemo.tlsf.epg
+
+
+Testing Zoo0.tlsf.epg
+
+
+Testing Zoo10.tlsf.epg
+
+
+Testing Zoo5.tlsf.epg
+
+
+Testing abcg_arbiter.tlsf.epg
+
+
+Testing ABP_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ActionConverter.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_2.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_3.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_4.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_5.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_6.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_7.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_8.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_9.tlsf.epg
+
+
+Testing amba_decomposed_arbiter.tlsf.epg
+
+
+Testing amba_decomposed_decode.tlsf.epg
+
+
+Testing amba_decomposed_encode_10.tlsf.epg
+
+
+Testing amba_decomposed_encode_2.tlsf.epg
+
+
+Testing amba_decomposed_encode_3.tlsf.epg
+
+
+Testing amba_decomposed_encode_4.tlsf.epg
+
+
+Testing amba_decomposed_encode_5.tlsf.epg
+
+
+Testing amba_decomposed_encode_6.tlsf.epg
+
+
+Testing amba_decomposed_encode_7.tlsf.epg
+
+
+Testing amba_decomposed_encode_8.tlsf.epg
+
+
+Testing amba_decomposed_encode_9.tlsf.epg
+
+
+Testing amba_decomposed_encode.tlsf.epg
+
+
+Testing amba_decomposed_lock_2.tlsf.epg
+
+
+Testing amba_decomposed_lock_3.tlsf.epg
+
+
+Testing amba_decomposed_lock_4.tlsf.epg
+
+
+Testing amba_decomposed_lock_5.tlsf.epg
+
+
+Testing amba_decomposed_lock_6.tlsf.epg
+
+
+Testing amba_decomposed_lock.tlsf.epg
+
+
+Testing amba_decomposed_shift.tlsf.epg
+
+
+Testing amba_decomposed_tburst4.tlsf.epg
+
+
+Testing amba_decomposed_tincr.tlsf.epg
+
+
+Testing amba_decomposed_tsingle.tlsf.epg
+
+
+Testing arbiter.tlsf.epg
+
+
+Testing arbiter_with_buffer.tlsf.epg
+
+
+Testing arbiter_with_cancel.tlsf.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=2_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=3_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=4_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Button.tlsf.epg
+
+
+Testing CABP_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing CABP_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing DemriKillerFormulan=1_compact.gm.bz2.epg
+
+
+Testing DemriKillerFormulan=1.gm.bz2.epg
+
+
+Testing detector.tlsf.epg
+
+
+Testing detector_unreal.tlsf.epg
+
+
+Testing EnemeyModule.tlsf.epg
+
+
+Testing EscalatorBidirectionalInit.tlsf.epg
+
+
+Testing EscalatorBidirectional.tlsf.epg
+
+
+Testing EscalatorCountingInit.tlsf.epg
+
+
+Testing EscalatorCounting.tlsf.epg
+
+
+Testing EscalatorNonCounting.tlsf.epg
+
+
+Testing EscalatorNonReactive.tlsf.epg
+
+
+Testing EscalatorSmart.tlsf.epg
+
+
+Testing FLCTLLimitClosuren=1_compact.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=1.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=2_compact.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=2.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=3_compact.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=4_compact.gm.bz2.epg
+
+
+Testing full_arbiter_2.tlsf.epg
+
+
+Testing full_arbiter_3.tlsf.epg
+
+
+Testing full_arbiter_4.tlsf.epg
+
+
+Testing full_arbiter_5.tlsf.epg
+
+
+Testing full_arbiter.tlsf.epg
+
+
+Testing full_arbiter_unreal1.tlsf.epg
+
+
+Testing full_arbiter_unreal2.tlsf.epg
+
+
+Testing GamemodeChooser.tlsf.epg
+
+
+Testing Gamemodule.tlsf.epg
+
+
+Testing Hesselink_(Implementation)_Hesselink_(Specification)_(datasize=2)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Hesselink_(Implementation)_Hesselink_(Specification)_(datasize=3)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Hesselink_(Specification)_Hesselink_(Implementation)_(datasize=2)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Hesselink_(Specification)_Hesselink_(Implementation)_(datasize=3)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Increment.tlsf.epg
+
+
+Testing KitchenTimerV0.tlsf.epg
+
+
+Testing KitchenTimerV1.tlsf.epg
+
+
+Testing KitchenTimerV2.tlsf.epg
+
+
+Testing KitchenTimerV3.tlsf.epg
+
+
+Testing KitchenTimerV4.tlsf.epg
+
+
+Testing KitchenTimerV5.tlsf.epg
+
+
+Testing KitchenTimerV6.tlsf.epg
+
+
+Testing KitchenTimerV7.tlsf.epg
+
+
+Testing lilydemo01.tlsf.epg
+
+
+Testing lilydemo02.tlsf.epg
+
+
+Testing lilydemo03.tlsf.epg
+
+
+Testing lilydemo04.tlsf.epg
+
+
+Testing lilydemo05.tlsf.epg
+
+
+Testing lilydemo06.tlsf.epg
+
+
+Testing lilydemo07.tlsf.epg
+
+
+Testing lilydemo08.tlsf.epg
+
+
+Testing lilydemo09.tlsf.epg
+
+
+Testing lilydemo10.tlsf.epg
+
+
+Testing lilydemo11.tlsf.epg
+
+
+Testing lilydemo12.tlsf.epg
+
+
+Testing lilydemo13.tlsf.epg
+
+
+Testing lilydemo14.tlsf.epg
+
+
+Testing lilydemo15.tlsf.epg
+
+
+Testing lilydemo16.tlsf.epg
+
+
+Testing lilydemo19.tlsf.epg
+
+
+Testing lilydemo20.tlsf.epg
+
+
+Testing lilydemo21.tlsf.epg
+
+
+Testing lilydemo22.tlsf.epg
+
+
+Testing lilydemo23.tlsf.epg
+
+
+Testing lilydemo24.tlsf.epg
+
+
+Testing load_balancer.tlsf.epg
+
+
+Testing load_balancer_unreal1.tlsf.epg
+
+
+Testing load_balancer_unreal2.tlsf.epg
+
+
+Testing loadcomp2.tlsf.epg
+
+
+Testing loadcomp3.tlsf.epg
+
+
+Testing loadcomp4.tlsf.epg
+
+
+Testing loadcomp5.tlsf.epg
+
+
+Testing loadfull2.tlsf.epg
+
+
+Testing loadfull3.tlsf.epg
+
+
+Testing loadfull4.tlsf.epg
+
+
+Testing loadfull5.tlsf.epg
+
+
+Testing ltl2dba01.tlsf.epg
+
+
+Testing ltl2dba02.tlsf.epg
+
+
+Testing ltl2dba03.tlsf.epg
+
+
+Testing ltl2dba04.tlsf.epg
+
+
+Testing ltl2dba05.tlsf.epg
+
+
+Testing ltl2dba06.tlsf.epg
+
+
+Testing ltl2dba07.tlsf.epg
+
+
+Testing ltl2dba08.tlsf.epg
+
+
+Testing ltl2dba09.tlsf.epg
+
+
+Testing ltl2dba10.tlsf.epg
+
+
+Testing ltl2dba11.tlsf.epg
+
+
+Testing ltl2dba12.tlsf.epg
+
+
+Testing ltl2dba13.tlsf.epg
+
+
+Testing ltl2dba14.tlsf.epg
+
+
+Testing ltl2dba15.tlsf.epg
+
+
+Testing ltl2dba16.tlsf.epg
+
+
+Testing ltl2dba17.tlsf.epg
+
+
+Testing ltl2dba18.tlsf.epg
+
+
+Testing ltl2dba19.tlsf.epg
+
+
+Testing ltl2dba20.tlsf.epg
+
+
+Testing ltl2dba21.tlsf.epg
+
+
+Testing ltl2dba22.tlsf.epg
+
+
+Testing ltl2dba23.tlsf.epg
+
+
+Testing ltl2dba24.tlsf.epg
+
+
+Testing ltl2dba25.tlsf.epg
+
+
+Testing ltl2dba26.tlsf.epg
+
+
+Testing ltl2dba27.tlsf.epg
+
+
+Testing ltl2dba_alpha.tlsf.epg
+
+
+Testing ltl2dba_beta.tlsf.epg
+
+
+Testing ltl2dba_C2.tlsf.epg
+
+
+Testing ltl2dba_E.tlsf.epg
+
+
+Testing ltl2dba_Q.tlsf.epg
+
+
+Testing ltl2dba_R.tlsf.epg
+
+
+Testing ltl2dba_theta.tlsf.epg
+
+
+Testing ltl2dba_U1.tlsf.epg
+
+
+Testing ltl2dpa01.tlsf.epg
+
+
+Testing ltl2dpa02.tlsf.epg
+
+
+Testing ltl2dpa04.tlsf.epg
+
+
+Testing ltl2dpa05.tlsf.epg
+
+
+Testing ltl2dpa06.tlsf.epg
+
+
+Testing ltl2dpa07.tlsf.epg
+
+
+Testing ltl2dpa08.tlsf.epg
+
+
+Testing ltl2dpa09.tlsf.epg
+
+
+Testing ltl2dpa10.tlsf.epg
+
+
+Testing ltl2dpa11.tlsf.epg
+
+
+Testing ltl2dpa12.tlsf.epg
+
+
+Testing ltl2dpa13.tlsf.epg
+
+
+Testing ltl2dpa14.tlsf.epg
+
+
+Testing ltl2dpa15.tlsf.epg
+
+
+Testing ltl2dpa16.tlsf.epg
+
+
+Testing ltl2dpa17.tlsf.epg
+
+
+Testing ltl2dpa18.tlsf.epg
+
+
+Testing ltl2dpa19.tlsf.epg
+
+
+Testing ltl2dpa20.tlsf.epg
+
+
+Testing ltl2dpa21.tlsf.epg
+
+
+Testing ltl2dpa23.tlsf.epg
+
+
+Testing ltl2dpa24.tlsf.epg
+
+
+Testing LTMucalcBinaryCountern=1_compact.gm.bz2.epg
+
+
+Testing LTMucalcBinaryCountern=1.gm.bz2.epg
+
+
+Testing MuCalcLimitClosurephi=p_n=0_compact.gm.bz2.epg
+
+
+Testing MuCalcLimitClosurephi=p_n=0.gm.bz2.epg
+
+
+Testing MusicAppFeedback.tlsf.epg
+
+
+Testing MusicAppMotivating.tlsf.epg
+
+
+Testing MusicAppSimple.tlsf.epg
+
+
+Testing Nestern=1_compact.gm.bz2.epg
+
+
+Testing Nestern=1.gm.bz2.epg
+
+
+Testing OneCounterGuiA0.tlsf.epg
+
+
+Testing OneCounterGuiA1.tlsf.epg
+
+
+Testing OneCounterGuiA2.tlsf.epg
+
+
+Testing OneCounterGuiA3.tlsf.epg
+
+
+Testing OneCounterGuiA4.tlsf.epg
+
+
+Testing OneCounterGuiA5.tlsf.epg
+
+
+Testing OneCounterGuiA6.tlsf.epg
+
+
+Testing OneCounterGuiA7.tlsf.epg
+
+
+Testing OneCounterGuiA8.tlsf.epg
+
+
+Testing OneCounterGuiA9.tlsf.epg
+
+
+Testing OneCounterGui.tlsf.epg
+
+
+Testing OneCounterInRangeA0.tlsf.epg
+
+
+Testing OneCounterInRangeA1.tlsf.epg
+
+
+Testing OneCounterInRangeA2.tlsf.epg
+
+
+Testing OneCounterInRangeA3.tlsf.epg
+
+
+Testing OneCounterInRange.tlsf.epg
+
+
+Testing OneCounter.tlsf.epg
+
+
+Testing ParityAndBuechin=1_compact.gm.bz2.epg
+
+
+Testing ParityAndBuechin=1.gm.bz2.epg
+
+
+Testing Par_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Par_Onebit_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Par_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Par_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Par_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Par_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=1_compact.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=1.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=2_compact.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=2.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=3_compact.gm.bz2.epg
+
+
+Testing PDLBinaryCountern=3.gm.bz2.epg
+
+
+Testing abcg_arbiter.tlsf.epg
+abcg_arbiter.tlsf.epg
+
+
+Testing ABP_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP_ABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_ABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP_ABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP(BW)_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP(BW)_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP(BW)_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP(BW)_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP(BW)_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP(BW)_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP(BW)_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP(BW)_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP(BW)_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP(BW)_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP(BW)_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ABP_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+ABP_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing ActionConverter.tlsf.epg
+ActionConverter.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_2.tlsf.epg
+amba_decomposed_arbiter_2.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_3.tlsf.epg
+amba_decomposed_arbiter_3.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_4.tlsf.epg
+amba_decomposed_arbiter_4.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_5.tlsf.epg
+amba_decomposed_arbiter_5.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_6.tlsf.epg
+amba_decomposed_arbiter_6.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_7.tlsf.epg
+amba_decomposed_arbiter_7.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_8.tlsf.epg
+amba_decomposed_arbiter_8.tlsf.epg
+
+
+Testing amba_decomposed_arbiter_9.tlsf.epg
+amba_decomposed_arbiter_9.tlsf.epg
+
+
+Testing amba_decomposed_arbiter.tlsf.epg
+amba_decomposed_arbiter.tlsf.epg
+
+
+Testing amba_decomposed_decode.tlsf.epg
+amba_decomposed_decode.tlsf.epg
+
+
+Testing amba_decomposed_encode_10.tlsf.epg
+amba_decomposed_encode_10.tlsf.epg
+
+
+Testing amba_decomposed_encode_2.tlsf.epg
+amba_decomposed_encode_2.tlsf.epg
+
+
+Testing amba_decomposed_encode_3.tlsf.epg
+amba_decomposed_encode_3.tlsf.epg
+
+
+Testing amba_decomposed_encode_4.tlsf.epg
+amba_decomposed_encode_4.tlsf.epg
+
+
+Testing amba_decomposed_encode_5.tlsf.epg
+amba_decomposed_encode_5.tlsf.epg
+
+
+Testing amba_decomposed_encode_6.tlsf.epg
+amba_decomposed_encode_6.tlsf.epg
+
+
+Testing amba_decomposed_encode_7.tlsf.epg
+amba_decomposed_encode_7.tlsf.epg
+
+
+Testing amba_decomposed_encode_8.tlsf.epg
+amba_decomposed_encode_8.tlsf.epg
+
+
+Testing amba_decomposed_encode_9.tlsf.epg
+amba_decomposed_encode_9.tlsf.epg
+
+
+Testing amba_decomposed_encode.tlsf.epg
+amba_decomposed_encode.tlsf.epg
+
+
+Testing amba_decomposed_lock_2.tlsf.epg
+amba_decomposed_lock_2.tlsf.epg
+
+
+Testing amba_decomposed_lock_3.tlsf.epg
+amba_decomposed_lock_3.tlsf.epg
+
+
+Testing amba_decomposed_lock_4.tlsf.epg
+amba_decomposed_lock_4.tlsf.epg
+
+
+Testing amba_decomposed_lock_5.tlsf.epg
+amba_decomposed_lock_5.tlsf.epg
+
+
+Testing amba_decomposed_lock_6.tlsf.epg
+amba_decomposed_lock_6.tlsf.epg
+
+
+Testing amba_decomposed_lock.tlsf.epg
+amba_decomposed_lock.tlsf.epg
+
+
+Testing amba_decomposed_shift.tlsf.epg
+amba_decomposed_shift.tlsf.epg
+
+
+Testing amba_decomposed_tburst4.tlsf.epg
+amba_decomposed_tburst4.tlsf.epg
+
+
+Testing amba_decomposed_tincr.tlsf.epg
+amba_decomposed_tincr.tlsf.epg
+
+
+Testing amba_decomposed_tsingle.tlsf.epg
+amba_decomposed_tsingle.tlsf.epg
+
+
+Testing arbiter.tlsf.epg
+arbiter.tlsf.epg
+
+
+Testing arbiter_with_buffer.tlsf.epg
+arbiter_with_buffer.tlsf.epg
+
+
+Testing arbiter_with_cancel.tlsf.epg
+arbiter_with_cancel.tlsf.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+Buffer_ABP(BW)_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+Buffer_ABP(BW)_(datasize=4_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+Buffer_ABP_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+Buffer_ABP_(datasize=4_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+Buffer_CABP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+Buffer_CABP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+Buffer_Onebit_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=2_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+Buffer_Onebit_(datasize=2_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+Buffer_Onebit_(datasize=3_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Onebit_(datasize=3_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+Buffer_Onebit_(datasize=3_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+Buffer_Par_(datasize=2_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+Buffer_Par_(datasize=4_capacity=1_windowsize=1)eq=weak-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+Buffer_SWP_(datasize=2_capacity=1_windowsize=1)eq=branching-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+Buffer_SWP_(datasize=2_capacity=1_windowsize=1)eq=branching-sim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+Buffer_SWP_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=2_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+Buffer_SWP_(datasize=2_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+Buffer_SWP_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Buffer_SWP_(datasize=4_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+Buffer_SWP_(datasize=4_capacity=2_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing Button.tlsf.epg
+Button.tlsf.epg
+
+
+Testing CABP_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+CABP_Par_(datasize=2_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing CABP_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+CABP_Par_(datasize=4_capacity=1_windowsize=1)eq=strong-bisim.gm.bz2.epg
+
+
+Testing DemriKillerFormulan=1_compact.gm.bz2.epg
+DemriKillerFormulan=1_compact.gm.bz2.epg
+
+
+Testing DemriKillerFormulan=1.gm.bz2.epg
+DemriKillerFormulan=1.gm.bz2.epg
+
+
+Testing detector.tlsf.epg
+detector.tlsf.epg
+
+
+Testing detector_unreal.tlsf.epg
+detector_unreal.tlsf.epg
+
+
+Testing EnemeyModule.tlsf.epg
+EnemeyModule.tlsf.epg
+
+
+Testing EscalatorBidirectionalInit.tlsf.epg
+EscalatorBidirectionalInit.tlsf.epg
+
+
+Testing EscalatorBidirectional.tlsf.epg
+EscalatorBidirectional.tlsf.epg
+
+
+Testing EscalatorCountingInit.tlsf.epg
+EscalatorCountingInit.tlsf.epg
+
+
+Testing EscalatorCounting.tlsf.epg
+EscalatorCounting.tlsf.epg
+
+
+Testing EscalatorNonCounting.tlsf.epg
+EscalatorNonCounting.tlsf.epg
+
+
+Testing EscalatorNonReactive.tlsf.epg
+EscalatorNonReactive.tlsf.epg
+
+
+Testing EscalatorSmart.tlsf.epg
+EscalatorSmart.tlsf.epg
+
+
+Testing FLCTLLimitClosuren=1_compact.gm.bz2.epg
+FLCTLLimitClosuren=1_compact.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=1.gm.bz2.epg
+FLCTLLimitClosuren=1.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=2_compact.gm.bz2.epg
+FLCTLLimitClosuren=2_compact.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=2.gm.bz2.epg
+FLCTLLimitClosuren=2.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=3_compact.gm.bz2.epg
+FLCTLLimitClosuren=3_compact.gm.bz2.epg
+
+
+Testing FLCTLLimitClosuren=4_compact.gm.bz2.epg
+FLCTLLimitClosuren=4_compact.gm.bz2.epg
