@@ -45,5 +45,26 @@ class PermissiveQuantitativeTest {
 //        assertDoesNotThrow(() -> PermissiveQuantitative.checkRobustness(energyGameGraph));
     }
 
+    @Test
+    void testRobustnessCriteria() {
+        EnergyGameGraph energyGameGraph = new EnergyGameGraph();
+        energyGameGraph.addVertex(0, Player.MIN);
+        energyGameGraph.addVertex(1, Player.MIN);
+        energyGameGraph.addVertex(2, Player.MIN);
+        energyGameGraph.addVertex(3, Player.MIN);
+
+        energyGameGraph.addEdge(0, 0, 1);
+        energyGameGraph.addEdge(1, 1, 1);
+        energyGameGraph.addEdge(2, 2, 1);
+        energyGameGraph.addEdge(3, 3, 1);
+
+        assertDoesNotThrow(() -> PermissiveQuantitative.checkRobustness(energyGameGraph, "noDeadend"));
+
+        energyGameGraph.addEdge(0, 1, 1);
+
+        assertDoesNotThrow(() -> PermissiveQuantitative.checkRobustness(energyGameGraph, "noDeadend"));
+
+    }
+
 }
 

@@ -1,12 +1,13 @@
 #!/bin/bash
 
 # Check if directory is provided
-if [ -z "$1" ]; then
-    echo "Usage: $0 <directory>"
+if [ -z "$2" ]; then
+    echo "Usage: $0 <stopOnDeadend|allowDeadend|noDeadend> <directory>"
     exit 1
 fi
 
-directory=$1
+directory=$2
+termination=$1
 datestamp=$(date +"%Y%m%d%H%M%S")
 output_file="results_$datestamp.csv"
 # Initialize the output CSV file only if the first line is not already the header
@@ -22,7 +23,7 @@ for file in "$directory"/*.epg; do
         printf "\nTesting %s at $(date +"%H:%M")\n" "$(basename "$file")"
 
         # Check if the file is in done
-        if grep -Fxq "$(basename "$file")" done; then
+        if grep -Fxq "$(basename "$file")" done.txt; then
             echo -e "\t\e[32mDone already!\e[0m"
             continue
         fi
@@ -37,7 +38,7 @@ for file in "$directory"/*.epg; do
             fi
             
             # Execute solver.sh and capture the output
-            output=$(./solver.sh energy checkRobustness 500000 100000 "$file")
+            output=$(./solver.sh --solver checkRobustness --robustness $termination --input "$file")
 
             # Get the last non-empty line from the output
             last_line=$(echo "$output" | awk 'NF {line=$0} END {print line}')
@@ -52,7 +53,7 @@ for file in "$directory"/*.epg; do
             else
                 if [ "$skip" = false ]; then
                     printf "\e[33mAttempt failed for %s\e[0m\n" "$(basename "$file")"
-                    # printf "Output: %s\n" "$output"
+                    printf "Output: %s\n" "$output"
                 fi
                 numbers+=("N/A")  # Use "N/A" if the first word is not a number
                 skip=true

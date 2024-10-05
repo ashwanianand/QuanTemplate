@@ -19,78 +19,121 @@ import org.javatuples.Triplet;
 import java.io.IOException;
 import java.util.*;
 
+
 public class PermissiveQuantitative {
 
 
     public static void main(String[] args) {
-    if (args.length != 5) {
-        System.out.println("Usage: java -jar <jar-file> <energy|parity> <vertex limit> <energy/parity limit> <standardSolver|permissiveSolver|assertCorrectness|checkRobustness|getReport> <file-location>");
-        return;
-    }
+        String gameType = "energy";
+        String solverType = "standard";
+        String robustness = "stopOnDeadend";
+        Integer vertexLimit = 500000; // default value
+        Integer energyOrParityLimit = 100000; // default value
+        String fileLocation = null;
 
-    String gameType = args[0];
-    String solverType = args[1];
-    Integer vertexLimit = Integer.parseInt(args[2]);
-    Integer energyOrParityLimit = Integer.parseInt(args[3]);
-    String fileLocation = args[4];
-
-    CharStream input = null;
-    try {
-        input = CharStreams.fromFileName(fileLocation);
-    } catch (IOException e) {
-        System.out.println("File not found: " + fileLocation);
-        e.printStackTrace();
-        return;
-    }
-
-    if (gameType.equals("energy")) {
-        MultiLabelledGameGraph<Integer, Integer> gameGraph = (MultiLabelledGameGraph<Integer, Integer>) new GameTranslator().translateMultiLabelledGameGraph(input);
-        EnergyGameGraph energyGameGraph = GraphsUtils.getEnergyGameGraphFromMultiLabelledGameGraph(gameGraph, 0);
-
-        HashMap<String, Integer> graphInfo = SolverUtils.reportGraphMap(energyGameGraph);
-        if (isGraphTooBig(graphInfo, vertexLimit, energyOrParityLimit)) return;
-
-        switch (solverType) {
-            case "standardSolver":
-                solveEnergyGameWithStandardSolver(energyGameGraph);
-                break;
-            case "permissiveSolver":
-                solveEnergyGameWithPermissiveSolver(energyGameGraph);
-                break;
-            case "assertCorrectness":
-                assertCorrectness(energyGameGraph);
-                break;
-            case "checkRobustness":
-                checkRobustness(energyGameGraph);
-                break;
-            case "getReport":
-                break;
-            default:
-                System.out.println("Invalid solver type: " + solverType);
+        for (int i = 0; i < args.length; i++) {
+            switch (args[i]) {
+                case "--help":
+                    showHelp(true);
+                    break;
+                case "--game":
+                    gameType = args[++i];
+                    break;
+                case "--solver":
+                    solverType = args[++i];
+                    break;
+                case "--robustness":
+                    robustness = args[++i];
+                    break;
+                case "--vertexLimit":
+                    vertexLimit = Integer.parseInt(args[++i]);
+                    break;
+                case "--weightLimit":
+                    energyOrParityLimit = Integer.parseInt(args[++i]);
+                    break;
+                case "--input":
+                    fileLocation = args[++i];
+                    break;
+                default:
+                    showHelp(false);
+                    return;
+            }
         }
-    } else if (gameType.equals("parity")) {
-        MultiLabelledGameGraph<Integer, Integer> gameGraph = (MultiLabelledGameGraph<Integer, Integer>) new GameTranslator().translateMultiLabelledGameGraph(input);
-        ParityGameGraph parityGameGraph = GraphsUtils.getParityGameGraphFromMultiLabelledGameGraph(gameGraph, 0);
-        System.out.println("Parity games not supported yet");
-//        switch (solverType) {
-//            case "standardSolver":
-//                solveParityGameWithStandardSolver(parityGameGraph);
-//                break;
-//            case "permissiveSolver":
-//                solveParityGameWithPermissiveSolver(parityGameGraph);
-//                break;
-//            case "assertCorrectness":
-//                assertCorrectness(parityGameGraph);
-//                break;
-//            default:
-//                System.out.println("Invalid solver type: " + solverType);
-//        }
-    } else {
-        System.out.println("Invalid game type: " + gameType);
+
+        if (fileLocation == null) {
+            System.out.println("Please provide an input file.");
+            return;
+        }
+
+        CharStream input = null;
+        try {
+            input = CharStreams.fromFileName(fileLocation);
+        } catch (IOException e) {
+            System.out.println("File not found: " + fileLocation);
+            e.printStackTrace();
+            return;
+        }
+
+        if (gameType.equals("energy")) {
+            MultiLabelledGameGraph<Integer, Integer> gameGraph = (MultiLabelledGameGraph<Integer, Integer>) new GameTranslator().translateMultiLabelledGameGraph(input);
+            EnergyGameGraph energyGameGraph = GraphsUtils.getEnergyGameGraphFromMultiLabelledGameGraph(gameGraph, 0);
+
+            HashMap<String, Integer> graphInfo = SolverUtils.reportGraphMap(energyGameGraph);
+            if (isGraphTooBig(graphInfo, vertexLimit, energyOrParityLimit)) return;
+
+            switch (solverType) {
+                case "standardSolver":
+                    solveEnergyGameWithStandardSolver(energyGameGraph);
+                    break;
+                case "permissiveSolver":
+                    solveEnergyGameWithPermissiveSolver(energyGameGraph);
+                    break;
+                case "assertCorrectness":
+                    assertCorrectness(energyGameGraph);
+                    break;
+                case "checkRobustness":
+                    checkRobustness(energyGameGraph, robustness);
+                    break;
+                case "getReport":
+                    break;
+                default:
+                    System.out.println("Invalid solver type: " + solverType);
+            }
+        } else if (gameType.equals("parity")) {
+            MultiLabelledGameGraph<Integer, Integer> gameGraph = (MultiLabelledGameGraph<Integer, Integer>) new GameTranslator().translateMultiLabelledGameGraph(input);
+            ParityGameGraph parityGameGraph = GraphsUtils.getParityGameGraphFromMultiLabelledGameGraph(gameGraph, 0);
+            System.out.println("Parity games not supported yet");
+        } else {
+            System.out.println("Invalid game type: " + gameType);
+        }
     }
 
-//        methodToTest();
+    private static void showHelp(boolean fullHelp) {
+        if (fullHelp) {
+            System.out.println("Usage: java -jar <jar-file> [options]");
+            System.out.println("Options:");
+            System.out.println("  --game <energy|parity>          Specify the type of game (default: energy)");
+            System.out.println("  --solver <solverType>           Specify the solver type (default: standard)");
+            System.out.println("                                  Available solver types:");
+            System.out.println("                                    - standardSolver: Uses the standard energy solver.");
+            System.out.println("                                    - permissiveSolver: Uses the permissive energy solver.");
+            System.out.println("                                    - assertCorrectness: Asserts that standard solver and the \npermissive solvers give the same winning region.");
+            System.out.println("                                    - checkRobustness: Finds how many edges need to be deleted to change the winning region.");
+            System.out.println("                                    - getReport: Generates a report of the solution.");
+            System.out.println("  --vertexLimit <limit>           Set the vertex limit (default: 500000)");
+            System.out.println("  --weightLimit <limit>           Set the weight limit (default: 100000)");
+            System.out.println("  --robustness <criteria>         Set the termination condition for the robustness check (default: stopOnDeadend)");
+            System.out.println("                                  Available criteria:");
+            System.out.println("                                    - stopOnDeadend: Stops as soon as a MIN vertex becomes a deadend.");
+            System.out.println("                                    - allowDeadend: Continues to delete edges as long as no other vertex becomes losing due to a new deadend.");
+            System.out.println("                                    - noDeadend: Ensures that the random edges deleted do not create a deadend.");
+            System.out.println("  --input <file-location>         Specify the input file location");
+            System.out.println("  --help                          Show this help message");
+        } else {
+            System.out.println("Usage: java -jar <jar-file> --game <energy|parity> --vertexLimit <limit> --weightLimit <limit> --solver <standardSolver|permissiveSolver|assertCorrectness|checkRobustness|getReport> --robustness <stopOnDeadend|allowDeadend|noDeadend> --input <file-location>");
+        }
     }
+
 
     private static boolean isGraphTooBig(HashMap<String, Integer> graphInfo, Integer vertexLimit, Integer energyOrParityLimit) {
         if (graphInfo.get("vertices") > vertexLimit || graphInfo.get("maxWeight") > energyOrParityLimit) {
@@ -218,7 +261,7 @@ public class PermissiveQuantitative {
         }
     }
 
-    public static void checkRobustness(EnergyGameGraph energyGameGraph) {
+    public static void checkRobustness(EnergyGameGraph energyGameGraph, String robustness) {
         StandardEnergySolver solver = new StandardEnergySolver(energyGameGraph);
         System.out.println("Solving the game initially");
         HashSet<Integer> winningRegion = solver.solveForPlayer(Player.MIN);
@@ -230,7 +273,14 @@ public class PermissiveQuantitative {
             System.out.println(solver.getProgressMeasure());
             Random random = new Random();
             List<Integer> minNodes = new ArrayList<>(energyGameGraph.getVerticesOwnedBy(Player.MIN));
-            minNodes.stream().filter(vertex -> energyGameGraph.getOutNeighbors(vertex).isEmpty()).forEach(minNodes::remove);
+            minNodes.removeIf(vertex -> energyGameGraph.getOutNeighbors(vertex).isEmpty());
+//            minNodes.stream().filter(vertex -> energyGameGraph.getOutNeighbors(vertex).isEmpty()).forEach(minNodes::remove);
+            if (robustness.equals("noDeadend")) {
+                System.out.println(minNodes);
+                minNodes.removeIf(vertex -> energyGameGraph.getOutNeighbors(vertex).size() == 1);
+            }
+
+            boolean deadend = false;
 
             if (!minNodes.isEmpty()) {
                 Integer randomMinNode = minNodes.get(random.nextInt(minNodes.size()));
@@ -240,17 +290,24 @@ public class PermissiveQuantitative {
                     energyGameGraph.removeEdge(randomMinNode, randomNeighbor);
                     edgesDeleted += 1;
                     System.out.println("Deleting " + randomMinNode + ":" + randomNeighbor);
+                    if (outNeighbors.size() == 1) {
+                        deadend = true;
+                    }
+
                 } else {
                     System.out.println("No out neighbors for MIN vertex");
                     break;
                 }
             } else {
-                System.out.println("No player MIN vertex in the graph");
+                System.out.println(edgesDeleted);
                 break;
             }
 
             System.out.println("Solving again");
             newWinningRegion = solver.solveForPlayer(Player.MIN);
+            if (robustness.equals("allowDeadend") && deadend && (newWinningRegion.size() == winningRegion.size() - 1)) {
+                winningRegion = new HashSet<>(newWinningRegion);
+            }
         }
         System.out.println(edgesDeleted);
 

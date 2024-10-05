@@ -1,14 +1,39 @@
 #!/bin/bash
 
-if [ "$#" -ne 5 ]; then
-    echo "Usage: $0 <energy|parity> <standardSolver|permissiveSolver|assertCorrectness|checkRobustness> <vertex limit> <energy/parity limit> <file-location>"
+# Function to display usage
+usage() {
+    echo "Usage: $0 [--game <energy|parity>] [--solver <standardSolver|permissiveSolver|assertCorrectness|checkRobustness>] [--robustness <stopOnDeadend|allowDeadend|noDeadend>] [--vertexLimit <limit>] [--weightLimit <limit>] --input <file-location>"
     exit 1
+}
+
+# Parse arguments
+while [[ "$#" -gt 0 ]]; do
+    case $1 in
+        --game) MODE="$2"; shift ;;
+        --solver) SOLVER="$2"; shift ;;
+        --robustness) ROBUSTNESS="$2"; shift ;;
+        --vertexLimit) VERTEX_LIMIT="$2"; shift ;;
+        --weightLimit) WEIGHT_LIMIT="$2"; shift ;;
+        --input) FILE_LOCATION="$2"; shift ;;
+        *) usage ;;
+    esac
+    shift
+done
+
+# Check mandatory arguments
+if [ -z "$FILE_LOCATION" ]; then
+    usage
 fi
 
-MODE=$1
-SOLVER=$2
-VERTEX_LIMIT=$3
-ENERGY_LIMIT=$4
-FILE_LOCATION=$5
+# Construct the java command
+CMD="java -jar ../permissiveQuantitative/build/libs/permissiveQuantitative-all.jar --input \"$FILE_LOCATION\""
 
-java -jar ../permissiveQuantitative/build/libs/permissiveQuantitative-all.jar "$MODE" "$SOLVER" "$VERTEX_LIMIT" "$ENERGY_LIMIT" "$FILE_LOCATION"
+# Add optional arguments if they are set
+[ -n "$MODE" ] && CMD="$CMD --game \"$MODE\""
+[ -n "$SOLVER" ] && CMD="$CMD --solver \"$SOLVER\""
+[ -n "$ROBUSTNESS" ] && CMD="$CMD --robustness \"$ROBUSTNESS\""
+[ -n "$VERTEX_LIMIT" ] && CMD="$CMD --vertexLimit \"$VERTEX_LIMIT\""
+[ -n "$WEIGHT_LIMIT" ] && CMD="$CMD --weightLimit \"$WEIGHT_LIMIT\""
+
+# Execute the command
+eval $CMD
