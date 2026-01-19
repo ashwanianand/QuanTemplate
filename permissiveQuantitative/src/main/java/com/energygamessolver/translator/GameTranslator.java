@@ -66,7 +66,7 @@ public class GameTranslator extends EpgGrammarBaseVisitor<GameGraph<Integer, Mul
     public GameGraph<Integer, MultiLabel<Integer>, MultiLabel<Integer>> visitEpgFile(EpgGrammarParser.EpgFileContext ctx) {
 
         int numVertices;
-        System.out.println("Parsing the input file...");
+        log.info("Parsing the input file...");
         // If the context has no child, it means that the input file is empty.
         if (ctx.getChildCount() - 1 == 0) {
             log.severe("The input file is empty.");
@@ -111,7 +111,7 @@ public class GameTranslator extends EpgGrammarBaseVisitor<GameGraph<Integer, Mul
         HashSet<Integer> hashSetFromNumVertex = GraphsUtils.getHashSetFromNumVertex(numVertices);
         Pair<Boolean, Integer> isTotal = GraphsUtils.isMapTotal(hashSetFromNumVertex, ownership);
         if (isTotal.getValue0()) { // If the ownership map is total
-            System.out.println("Input file parsed successfully.");
+            log.info("Input file parsed successfully.");
             return new MultiLabelledGameGraph<>(hashSetFromNumVertex, priorities, edges, ownership);
         } else { // If the ownership map is not total
             log.severe("The ownership map is not total. Ensure that all vertices have an owner. " +

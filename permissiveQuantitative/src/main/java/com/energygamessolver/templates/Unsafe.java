@@ -50,4 +50,21 @@ public class Unsafe<VER> {
         }
     }
 
+    public boolean isEmpty() {
+        return unsafeOutgoingEdges.keySet().isEmpty();
+    }
+
+    public boolean contains(VER source, VER destination) {
+        return unsafeOutgoingEdges.containsKey(source) && unsafeOutgoingEdges.get(source).contains(destination);
+    }
+
+    public void addAll(Unsafe<VER> unsafe) {
+        for (VER source : unsafe.getUnsafeOutgoingEdges().keySet()) {
+            for (VER destination : unsafe.getUnsafeOutgoingEdges().get(source)) {
+                addEdge(source, destination);
+            }
+        }
+    }
+
+
 }

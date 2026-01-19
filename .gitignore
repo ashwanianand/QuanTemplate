@@ -16,3 +16,5 @@ bin
 # Ignore the git directory
 .git
 /.metadata/
+
+CODE_QUALITY_REPORT.md

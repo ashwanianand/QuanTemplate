@@ -16,6 +16,12 @@ if [ ! -f "$output_file" ] || ! head -n 1 "$output_file" | grep -q "filename,att
     echo -e "\e[34mResults file created: $output_file\e[0m"
 fi
 
+# Create a directory called temp if it does not exist already
+if [ ! -d "temp" ]; then
+    mkdir temp
+    echo -e "\e[34mDirectory 'temp' created.\e[0m"
+fi
+
 # Iterate over each .epg file in the directory
 for file in "$directory"/*.epg; do
     if [ -f "$file" ]; then
@@ -37,11 +43,12 @@ for file in "$directory"/*.epg; do
             #     printf "\tAttempt %d\n" "$i"
             fi
             
-            # Execute solver.sh and capture the output
-            output=$(./solver.sh --solver checkRobustness --robustness $termination --input "$file")
+            # Execute solver.sh and capture the output, saving it to a file
+            output_file_temp="temp/$(basename "$file")_$i.txt"
+            ./solver.sh --solver checkRobustness --robustness $termination --input "$file" > "$output_file_temp"
 
-            # Get the last non-empty line from the output
-            last_line=$(echo "$output" | awk 'NF {line=$0} END {print line}')
+            # Get the last non-empty line from the output file
+            last_line=$(awk 'NF {line=$0} END {print line}' "$output_file_temp")
             
             # Get the first word of the last non-empty line
             first_word=$(echo "$last_line" | awk '{print $1}')

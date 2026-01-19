@@ -66,7 +66,7 @@ public class MultiEnergySolver {
     public HashSet<Integer> getWinningRegion(Player player) {
         HashSet<Integer> minWinningRegion = new HashSet<>();
         HashSet<Integer> maxWinningRegion = new HashSet<>();
-        //TODO: Implement this
+        //TODO: Implement this when there is an algorithm for multi-energy games
         return player == Player.MIN ? minWinningRegion : maxWinningRegion;
     }
 

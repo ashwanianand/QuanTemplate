@@ -1,0 +1,87 @@
+# Gradle files
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# Gradle Wrapper
+gradle-app.setting
+!gradle-wrapper.jar
+!gradle-wrapper.properties
+.gradletasknamecache
+
+# Java files
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+
+# Package Files
+*.tar.gz
+*.rar
+*.zip
+
+# Eclipse files
+.classpath
+.project
+.settings/
+bin/
+
+# IntelliJ IDEA files
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# VS Code files
+.vscode/
+*.code-workspace
+
+# NetBeans files
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# Mac files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Log files
+*.log
+
+# Backup files
+*~
+*.swp
+*.bak
+*.tmp
+*.orig
+
+# JNI files
+*.so
+*.dll
+*.dylib
+build/jniLibs/
+
+# Test files
+test-output/
+.test/
+
+# Generated sources (ANTLR)
+# Uncomment if you want to ignore generated parser files
+# src/main/java/com/parser/generated/
+
+# Lombok
+lombok.config
+
+# Application specific
+permissiveQuantitative.jar
+permissiveQuantitative-all.jar
+CODE_QUALITY_REPORT.md

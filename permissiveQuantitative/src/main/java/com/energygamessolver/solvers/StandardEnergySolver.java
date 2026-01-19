@@ -9,10 +9,12 @@
 
 package com.energygamessolver.solvers;
 
+import com.energygamessolver.PermissiveEnergyStrategy;
 import com.energygamessolver.games.EnergyGameGraph;
 import com.energygamessolver.MemorylessStrategy;
 import com.energygamessolver.Player;
 import com.energygamessolver.ProgressMeasure;
+import com.energygamessolver.templates.Unsafe;
 import lombok.Getter;
 import lombok.extern.java.Log;
 import org.javatuples.Pair;
@@ -66,6 +68,15 @@ public class StandardEnergySolver {
         this.incorrectEdgesFromVertexList = new HashMap<>();
     }
 
+    public StandardEnergySolver(EnergyGameGraph energyGameGraph, ProgressMeasure<Integer> progressMeasure) {
+        this.energyGameGraph = energyGameGraph;
+        this.incorrectVertices = new ArrayList<>();
+        this.incorrectEdgesFromVertexCount = new HashMap<>();
+        this.incorrectEdgesFromVertexList = new HashMap<>();
+        this.progressMeasure = progressMeasure;
+        solved = true;
+    }
+
     /**
      * Method to solve the energy game for a given player.
      * This method implements the Main() function in the algorithm.
@@ -101,7 +112,7 @@ public class StandardEnergySolver {
         }
 
         // Make the strategy well-defined based on the progress measure
-        makeStrategyWellDefined();
+//        makeStrategyWellDefined();
         solved = true;
 
         return getWinningRegion(player);
@@ -299,7 +310,6 @@ public class StandardEnergySolver {
                 newOutgoingVertex = outgoingVertex;
             } else {
                 newValue = progressMeasure.getINFINITY();
-                newOutgoingVertex = null;
             }
         }
 
@@ -344,6 +354,11 @@ public class StandardEnergySolver {
     protected Integer calculateValueForEdge(Integer sourceVertex, Integer targetVertex) {
         // delta(value of target vertex v, weight on edge w) = max(v - w, 0)
         // Limit the value to INFINITY by taking the minimum of the value and INFINITY.
+        Integer valueForTarget = progressMeasure.getValueForVertex(targetVertex);
+        if (Objects.equals(valueForTarget, progressMeasure.getINFINITY())) {
+            return progressMeasure.getINFINITY();
+        }
+
         return Math.min(
                 Math.max(progressMeasure.getValueForVertex(targetVertex) - energyGameGraph.getEnergy(sourceVertex, targetVertex),
                         0),
@@ -420,5 +435,48 @@ public class StandardEnergySolver {
 
         }
         return player == Player.MIN ? minWinningRegion : maxWinningRegion;
+    }
+
+
+    public PermissiveEnergyStrategy<Integer> getPermissiveEnergyStrategy() {
+        PermissiveEnergyStrategy<Integer> permissiveEnergyStrategy = new PermissiveEnergyStrategy<>(energyGameGraph.getVertices(),
+                Player.MIN,
+                energyGameGraph.getVerticesOwnedBy(Player.MIN));
+        permissiveEnergyStrategy.computePermissiveEnergyStrategy(getActivationEnergyOfEdges(), progressMeasure.getINFINITY());
+
+        return permissiveEnergyStrategy;
+    }
+
+    private HashMap<Integer, HashMap<Integer, Integer>> getActivationEnergyOfEdges() {
+        HashMap<Integer, HashMap<Integer, Integer>> activationEnergyOfEdges = new HashMap<>();
+        for (Integer vertex : energyGameGraph.getVertices()) {
+            HashMap<Integer, Integer> activationEnergy = new HashMap<>();
+            for (Integer outgoingVertex : energyGameGraph.getOutNeighbors(vertex).keySet()) {
+                activationEnergy.put(outgoingVertex, calculateValueForEdge(vertex, outgoingVertex));
+            }
+            activationEnergyOfEdges.put(vertex, activationEnergy);
+        }
+        return activationEnergyOfEdges;
+    }
+
+    public Unsafe<Integer> getUnsafe(Player player) {
+        Unsafe<Integer> unsafe = new Unsafe<>();
+
+        solveForPlayer(player);
+
+        for (Integer vertex : energyGameGraph.getVerticesOwnedBy(player)) {
+            if (progressMeasure.getValueForVertex(vertex) < progressMeasure.getINFINITY()) {
+                for (Integer outgoingVertex : energyGameGraph.getOutNeighbors(vertex).keySet()) {
+                    if (calculateValueForEdge(vertex, outgoingVertex) >= progressMeasure.getINFINITY()) {
+                        unsafe.addEdge(vertex, outgoingVertex);
+                    }
+                }
+            }
+        }
+        return unsafe;
+    }
+
+    public void subgraph(HashSet<Integer> vertices) {
+        energyGameGraph.subgraph(vertices);
     }
 }

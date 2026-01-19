@@ -49,4 +49,20 @@ public class CoLive<VER> {
         }
     }
 
+    public boolean isEmpty() {
+        return coLiveOutgoingEdges.keySet().isEmpty();
+    }
+
+    public boolean contains(VER source, VER destination) {
+        return coLiveOutgoingEdges.containsKey(source) && coLiveOutgoingEdges.get(source).contains(destination);
+    }
+
+    public void addAll(CoLive<VER> coLive) {
+        for (VER source : coLive.coLiveOutgoingEdges.keySet()) {
+            for (VER destination : coLive.coLiveOutgoingEdges.get(source)) {
+                addEdge(source, destination);
+            }
+        }
+    }
+
 }

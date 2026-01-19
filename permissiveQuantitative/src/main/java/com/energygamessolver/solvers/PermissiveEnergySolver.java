@@ -11,6 +11,8 @@ import com.energygamessolver.*;
 import com.energygamessolver.games.EnergyGameGraph;
 import lombok.Getter;
 import lombok.extern.java.Log;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -20,6 +22,8 @@ import java.util.Objects;
 @Getter @Log
 public class PermissiveEnergySolver extends StandardEnergySolver{
 
+    private static final Logger logger = LoggerFactory.getLogger(PermissiveEnergySolver.class);
+    
     private PermissiveProgressMeasure<Integer> permissiveProgressMeasure;
     private PermissiveEnergyStrategy<Integer> permissiveEnergyStrategy;
     private boolean solved = false;
@@ -30,6 +34,7 @@ public class PermissiveEnergySolver extends StandardEnergySolver{
 
     public HashSet<Integer> solveForPlayer(Player player) {
 
+        logger.debug("Game size: {}", energyGameGraph.getVertices().size());
         // Initialize all the variables
         initialize(player);
 
@@ -75,13 +80,27 @@ public class PermissiveEnergySolver extends StandardEnergySolver{
 
         if (!solved) {
             // Initialize the progress measure and the strategy
+
+            // Initialize the progress measure and the strategy
+//            progressMeasure = new ProgressMeasure<>(vertices,
+//                    (energyGameGraph.getMaximumAbsoluteEnergy() * energyGameGraph.getVertices().size()) + 1);
+//            energyStrategy = new MemorylessStrategy<>(vertices, player, verticesOwnedByPlayer);
+
+
             permissiveProgressMeasure = new PermissiveProgressMeasure<>(vertices,
                     outNeighbors,
                     (energyGameGraph.getMaximumAbsoluteEnergy() * energyGameGraph.getVertices().size()) + 1);
+//            System.out.println("INFINITY: " + permissiveProgressMeasure.getINFINITY());
             permissiveEnergyStrategy = new PermissiveEnergyStrategy<>(vertices, player, verticesOwnedByPlayer);
         }
 
-        super.initialize(player);
+        // Find the initial set of vertices that need value recomputation
+        for (Integer vertex : vertices) {
+            ArrayList<Integer> incorrectEdges = findIncorrectEdges(vertex);
+            incorrectEdgesFromVertexCount.put(vertex, incorrectEdges.size());
+            incorrectEdgesFromVertexList.put(vertex, incorrectEdges);
+            markVertexIncorrect(vertex, incorrectEdges);
+        }
     }
 
 
@@ -90,7 +109,7 @@ public class PermissiveEnergySolver extends StandardEnergySolver{
         ArrayList<Integer> outgoingVertices = new ArrayList<>(energyGameGraph.getOutNeighbors(vertex).keySet());
         // If there are no outgoing edges from the vertex, it has no incorrect edges
         if (outgoingVertices.isEmpty()) {
-            progressMeasure.updateProgressMeasure(vertex, progressMeasure.getINFINITY());
+//            progressMeasure.updateProgressMeasure(vertex, permissiveProgressMeasure.getINFINITY());
             return incorrectEdges;
         }
 
@@ -106,7 +125,7 @@ public class PermissiveEnergySolver extends StandardEnergySolver{
     protected Boolean isEdgeCorrect(Integer sourceVertex, Integer targetVertex) {
 //        return Objects.equals(permissiveProgressMeasure.getValueForVertex(sourceVertex).get(targetVertex),
 //                calculateValueForEdge(sourceVertex, targetVertex));
-        return permissiveProgressMeasure.getValueForVertex(sourceVertex).get(targetVertex)
+        return permissiveProgressMeasure.getValuesForVertex(sourceVertex).get(targetVertex)
                 >= calculateValueForEdge(sourceVertex, targetVertex);
     }
 
@@ -173,8 +192,14 @@ public class PermissiveEnergySolver extends StandardEnergySolver{
     protected Integer calculateValueForEdge(Integer sourceVertex, Integer targetVertex) {
         // delta(value of target vertex v, weight on edge w) = max(v - w, 0)
         // Limit the value to INFINITY by taking the minimum of the value and INFINITY.
+        Integer valueForTarget = calculateCurrentValueForVertex(targetVertex);
+
+        if (Objects.equals(valueForTarget, permissiveProgressMeasure.getINFINITY())) {
+            return permissiveProgressMeasure.getINFINITY();
+        }
+
         return Math.min(
-                Math.max(calculateCurrentValueForVertex(targetVertex) // TODO: may replace with calculateValueForVertex
+                Math.max(valueForTarget // TODO: may replace with calculateValueForVertex
                                                                 // or progressMeasure.getValueForVertex
                                 - energyGameGraph.getEnergy(sourceVertex, targetVertex),
                         0),
@@ -218,6 +243,79 @@ public class PermissiveEnergySolver extends StandardEnergySolver{
         } else {
             log.warning("Cannot update progress measure for edge deletion for MAX player");
         }
+    }
+
+    /**
+     * Method to update the list of incorrect vertices after a vertex has been corrected.
+     * First remove the vertex from the list of incorrect vertices.
+     * If there is a vertex that needs recomputation because of the corrected vertex,
+     * add it to the list of incorrect vertices.
+     * @param vertex
+     *       the vertex that has been corrected
+     */
+    protected void updateIncorrectVertices(Integer vertex) {
+        // Remove the vertex from the list of incorrect vertices
+        incorrectVertices.remove(vertex);
+        // Set the number of incorrect outgoing edges from the vertex to 0
+        incorrectEdgesFromVertexCount.put(vertex, 0);
+        // Clear the list of incorrect vertices from the vertex
+        incorrectEdgesFromVertexList.get(vertex).clear();
+
+        // Check if any incoming vertex needs value recomputation
+        for (Integer incomingVertex : energyGameGraph.getInNeighbors(vertex).keySet()) {
+            // if the incoming vertex needs recomputation
+            if (!isEdgeCorrect(incomingVertex, vertex)) {
+                // Increase the count of incorrect outgoing edges from the incoming vertex
+                incorrectEdgesFromVertexCount.put(incomingVertex,
+                        incorrectEdgesFromVertexCount.get(incomingVertex) + 1);
+                // Add the edge to the list of incorrect vertices from the incoming vertex
+                incorrectEdgesFromVertexList.get(incomingVertex).add(vertex);
+                // Mark the incoming vertex as incorrect
+                markVertexIncorrect(incomingVertex, incorrectEdgesFromVertexList.get(incomingVertex));
+            }
+        }
+    }
+
+    /**
+     * Method to get the winning region for a player.
+     * Computes the winning region for the player based on the progress measure.
+     * If a vertex has value less than INFINITY, it is in the winning region of the MIN player.
+     * Otherwise, it is in the winning region of the MAX player.
+     * @param player
+     *     the player for which the winning region is to be found
+     * @return
+     *    the list of vertices in the graph that are in the winning region of the player
+     */
+    public HashSet<Integer> getWinningRegion(Player player) {
+        HashSet<Integer> minWinningRegion = new HashSet<>();
+        HashSet<Integer> maxWinningRegion = new HashSet<>();
+        for (Integer vertex : energyGameGraph.getVertices()) {
+            HashMap<Integer, Integer> valuesForEdges = permissiveProgressMeasure.getValuesForVertex(vertex);
+            if (valuesForEdges.isEmpty()) {
+                maxWinningRegion.add(vertex);
+            } else {
+                Integer value = 0;
+                if (energyGameGraph.getOwner(vertex) == Player.MIN) {
+                    value = valuesForEdges.values().stream().min(Integer::compareTo).get();
+                } else {
+                    value = valuesForEdges.values().stream().max(Integer::compareTo).get();
+                }
+
+                if (value < permissiveProgressMeasure.getINFINITY()) {
+                    minWinningRegion.add(vertex);
+                } else {
+                    maxWinningRegion.add(vertex);
+                }
+
+            }
+//            if (permissiveProgressMeasure.getValueForVertex(vertex) < permissiveProgressMeasure.getINFINITY()) {
+//                minWinningRegion.add(vertex);
+//            } else {
+//                maxWinningRegion.add(vertex);
+//            }
+
+        }
+        return player == Player.MIN ? minWinningRegion : maxWinningRegion;
     }
 
 

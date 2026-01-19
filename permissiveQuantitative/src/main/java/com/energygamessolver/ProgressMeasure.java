@@ -125,4 +125,13 @@ public class ProgressMeasure<VER> {
         }
         return progressMeasuresString.toString();
     }
+
+    public boolean isSameAs(ProgressMeasure<VER> other) {
+        for (Map.Entry<VER, Integer> progressMeasureAtVertex : progressMeasures.entrySet()) {
+            if (!Objects.equals(progressMeasureAtVertex.getValue(), other.getValueForVertex(progressMeasureAtVertex.getKey()))) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

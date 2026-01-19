@@ -5,28 +5,38 @@ package com.energygamessolver;
 
 
 import com.energygamessolver.games.EnergyGameGraph;
+import com.energygamessolver.games.EnergyParityGameGraph;
 import com.energygamessolver.games.ParityGameGraph;
 import com.energygamessolver.games.graphs.MultiLabelledGameGraph;
+import com.energygamessolver.solvers.IncompleteMeanpayoffCoBuechiSolver;
 import com.energygamessolver.solvers.PermissiveEnergySolver;
 import com.energygamessolver.solvers.StandardEnergySolver;
+import com.energygamessolver.solvers.StandardMeanpayoffCoBuechiSolver;
 import com.energygamessolver.translator.GameTranslator;
 import com.utils.GraphsUtils;
 import com.utils.SolverUtils;
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.CharStreams;
 import org.javatuples.Triplet;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
+import java.time.Instant;
 import java.util.*;
 
 
 public class PermissiveQuantitative {
 
+    private static final Logger log = LoggerFactory.getLogger(PermissiveQuantitative.class);
+
 
     public static void main(String[] args) {
         String gameType = "energy";
-        String solverType = "standard";
+        String solverType = "standardSolver";
         String robustness = "stopOnDeadend";
+        String mode = "incremental";
+        ArrayList<String> modeParameter = new ArrayList<>(); // default value
         Integer vertexLimit = 500000; // default value
         Integer energyOrParityLimit = 100000; // default value
         String fileLocation = null;
@@ -41,6 +51,12 @@ public class PermissiveQuantitative {
                     break;
                 case "--solver":
                     solverType = args[++i];
+                    break;
+                case "--mode":
+                    mode = args[++i];
+                    while (i + 1 < args.length && !args[i + 1].startsWith("--")) {
+                        modeParameter.add(args[++i]);
+                    }
                     break;
                 case "--robustness":
                     robustness = args[++i];
@@ -61,7 +77,7 @@ public class PermissiveQuantitative {
         }
 
         if (fileLocation == null) {
-            System.out.println("Please provide an input file.");
+            log.error("Please provide an input file.");
             return;
         }
 
@@ -69,8 +85,7 @@ public class PermissiveQuantitative {
         try {
             input = CharStreams.fromFileName(fileLocation);
         } catch (IOException e) {
-            System.out.println("File not found: " + fileLocation);
-            e.printStackTrace();
+            log.error("File not found: {}", fileLocation, e);
             return;
         }
 
@@ -97,22 +112,184 @@ public class PermissiveQuantitative {
                 case "getReport":
                     break;
                 default:
-                    System.out.println("Invalid solver type: " + solverType);
+                    log.error("Invalid solver type: {}", solverType);
             }
         } else if (gameType.equals("parity")) {
             MultiLabelledGameGraph<Integer, Integer> gameGraph = (MultiLabelledGameGraph<Integer, Integer>) new GameTranslator().translateMultiLabelledGameGraph(input);
             ParityGameGraph parityGameGraph = GraphsUtils.getParityGameGraphFromMultiLabelledGameGraph(gameGraph, 0);
-            System.out.println("Parity games not supported yet");
+            log.warn("Parity games not supported yet");
+
+        } else if (gameType.equals("mpCoBuechi")) {
+
+            MultiLabelledGameGraph<Integer, Integer> multiGameGraph = (MultiLabelledGameGraph<Integer, Integer>) new GameTranslator().translateMultiLabelledGameGraph(input);
+            EnergyGameGraph energyGameGraph = GraphsUtils.getEnergyGameGraphFromMultiLabelledGameGraph(multiGameGraph, 0);
+
+            HashMap<String, Integer> graphInfo = SolverUtils.reportGraphMap(energyGameGraph);
+            if (isGraphTooBig(graphInfo, vertexLimit, energyOrParityLimit)) {
+                log.error("Graph too large to solve");
+                return;
+            };
+            if (mode.equals("incremental")) {
+                Integer numCoBuechi = !modeParameter.isEmpty() ? Integer.parseInt(modeParameter.get(0)) : 1;
+                Float coBuechiLimit = modeParameter.size() > 1 ? Float.parseFloat(modeParameter.get(1)) : Float.parseFloat("20");
+                checkIncremental(energyGameGraph, numCoBuechi, coBuechiLimit);
+            } else {
+                checkMpCoBuechiStats(energyGameGraph);
+            }
+
         } else {
-            System.out.println("Invalid game type: " + gameType);
+            log.error("Invalid game type: {}", gameType);
         }
+    }
+
+    public static void checkIncremental(EnergyGameGraph energyGameGraph, Integer numCoBuechi, Float coBuechiLimit) {
+        EnergyParityGameGraph energyParityGameGraph = GraphsUtils.getEnergyParityGameFromEnergyGame(energyGameGraph, 100);
+
+        Float gapBetweenCoBuechiSizes = (float) coBuechiLimit / numCoBuechi;
+
+        if (gapBetweenCoBuechiSizes > 10) {
+            gapBetweenCoBuechiSizes = (float) 10;
+            coBuechiLimit = (float) (10 * numCoBuechi);
+        }
+
+        ArrayList<Integer> standardSolverTimes = new ArrayList<>();
+        ArrayList<Integer> permissiveSolverTimes = new ArrayList<>();
+
+        StandardMeanpayoffCoBuechiSolver standardSolver = new StandardMeanpayoffCoBuechiSolver(energyParityGameGraph);
+        IncompleteMeanpayoffCoBuechiSolver permissiveSolver = new IncompleteMeanpayoffCoBuechiSolver(energyParityGameGraph);
+
+
+        Instant startTimeStandard = Instant.now();
+        HashSet<Integer> standardWinningRegion = standardSolver.solveIncrementally(new HashSet<>(), Player.MIN);
+        Instant endTimeStandard = Instant.now();
+        log.info("Solved standard in increment 0 in time: {}ms", (endTimeStandard.toEpochMilli() - startTimeStandard.toEpochMilli()));
+        HashSet<Integer> permissiveWinningRegion = permissiveSolver.solveIncrementally(new HashSet<>(), Player.MIN);
+        Instant endTimePermissive = Instant.now();
+        log.info("Solved permissive in increment 0 in time: {}ms", (endTimePermissive.toEpochMilli() - endTimeStandard.toEpochMilli()));
+
+        if (!standardWinningRegion.equals(permissiveWinningRegion)) {
+            log.warn("Winning regions are different in Round: 0");
+            log.warn("\tStandard: {}", standardWinningRegion.size());
+            log.warn("\tPermissive: {}", permissiveWinningRegion.size());
+        }
+
+        standardSolverTimes.add((int) (endTimeStandard.toEpochMilli() - startTimeStandard.toEpochMilli()));
+        permissiveSolverTimes.add((int) (endTimePermissive.toEpochMilli() - endTimeStandard.toEpochMilli()));
+
+        for (int i = 1; i <= numCoBuechi; i++) {
+            Float probabilityOfIncreasingSize = (gapBetweenCoBuechiSizes) / (100 - ((i - 1) * gapBetweenCoBuechiSizes));
+            HashSet<Integer> additionalCoBuechiVertices = GraphsUtils.increaseCoBuechiSize(energyParityGameGraph, probabilityOfIncreasingSize);
+            log.info("\nIncrement: {} with {} additional vertices and {} probability", i, additionalCoBuechiVertices.size(), probabilityOfIncreasingSize);
+
+            startTimeStandard = Instant.now();
+            standardWinningRegion = standardSolver.solveIncrementally(additionalCoBuechiVertices, Player.MIN);
+            endTimeStandard = Instant.now();
+            log.info("Solved standard in increment {} in time: {}ms", i, (endTimeStandard.toEpochMilli() - startTimeStandard.toEpochMilli()));
+            permissiveWinningRegion = permissiveSolver.solveIncrementally(additionalCoBuechiVertices, Player.MIN);
+            endTimePermissive = Instant.now();
+            log.info("Solved permissive in increment {} in time: {}ms", i, (endTimePermissive.toEpochMilli() - endTimeStandard.toEpochMilli()));
+
+            if (standardWinningRegion.equals(permissiveWinningRegion)) {
+//                energyParityGameGraph.subgraph(standardWinningRegion);
+//                standardSolver.subgraph(standardWinningRegion);
+//                permissiveSolver.subgraph(standardWinningRegion);
+            } else {
+                log.warn("Winning regions are different in Round: {}", i);
+                log.warn("\tStandard: {}", standardWinningRegion.size());
+                log.warn("\tPermissive: {}", permissiveWinningRegion.size());
+//                energyParityGameGraph.subgraph(permissiveWinningRegion);
+//                standardSolver.subgraph(permissiveWinningRegion);
+//                permissiveSolver.subgraph(permissiveWinningRegion);
+            }
+
+            standardSolverTimes.add((int) (endTimeStandard.toEpochMilli() - startTimeStandard.toEpochMilli()));
+            permissiveSolverTimes.add((int) (endTimePermissive.toEpochMilli() - endTimeStandard.toEpochMilli()));
+
+        }
+        log.info("standardSolverTimes: {}", standardSolverTimes);
+        log.info("permissiveSolverTimes: {}", permissiveSolverTimes);
+
+    }
+
+    private static void checkMpCoBuechiStats(EnergyGameGraph energyGameGraph) {
+
+        EnergyParityGameGraph energyParityGameGraph = GraphsUtils.getEnergyParityGameFromEnergyGame(energyGameGraph, 50);
+
+        IncompleteMeanpayoffCoBuechiSolver solver = new IncompleteMeanpayoffCoBuechiSolver(energyParityGameGraph);
+        StandardMeanpayoffCoBuechiSolver standardSolver = new StandardMeanpayoffCoBuechiSolver(energyParityGameGraph);
+
+        Instant startTimeMidGraphStandard = Instant.now();
+        HashSet<Integer> minWinningRegion = solver.getMinWinningRegion();
+        log.info("Solved middle graph with permissive solver");
+        Instant endTimeMidGraphStandard = Instant.now();
+        HashSet<Integer> standardMinWinningRegion = standardSolver.getWinningRegion(Player.MIN);
+        log.info("Solved middle graph with standard solver");
+        Instant endTimeMidGraphPermissive = Instant.now();
+
+//
+        EnergyParityGameGraph smallEnergyParityGameGraph = GraphsUtils.changeCoBuechiSize(energyParityGameGraph, false);
+
+        IncompleteMeanpayoffCoBuechiSolver solverSmall = new IncompleteMeanpayoffCoBuechiSolver(smallEnergyParityGameGraph);
+        StandardMeanpayoffCoBuechiSolver standardSolverSmall = new StandardMeanpayoffCoBuechiSolver(smallEnergyParityGameGraph);
+
+        Instant startTimeSmallGraphStandard = Instant.now();
+        HashSet<Integer> minWinningRegionSmall = solverSmall.getMinWinningRegion();
+        log.info("Solved small graph with permissive solver");
+        Instant endTimeSmallGraphStandard = Instant.now();
+        HashSet<Integer> standardMinWinningRegionSmall = standardSolverSmall.getWinningRegion(Player.MIN);
+        log.info("Solved small graph with standard solver");
+        Instant endTimeSmallGraphPermissive = Instant.now();
+
+
+
+        EnergyParityGameGraph largeEnergyParityGameGraph = GraphsUtils.changeCoBuechiSize(energyParityGameGraph, true);
+
+        IncompleteMeanpayoffCoBuechiSolver solverLarge = new IncompleteMeanpayoffCoBuechiSolver(largeEnergyParityGameGraph);
+        StandardMeanpayoffCoBuechiSolver standardSolverLarge = new StandardMeanpayoffCoBuechiSolver(largeEnergyParityGameGraph);
+
+        Instant startTimeLargeGraphStandard = Instant.now();
+        HashSet<Integer> minWinningRegionLarge = solverLarge.getMinWinningRegion();
+        log.info("Solved large graph with permissive solver");
+        Instant endTimeLargeGraphStandard = Instant.now();
+        HashSet<Integer> standardMinWinningRegionLarge = standardSolverLarge.getWinningRegion(Player.MIN);
+        log.info("Solved large graph with standard solver");
+        Instant endTimeLargeGraphPermissive = Instant.now();
+
+
+        if (!standardMinWinningRegion.containsAll(minWinningRegion)) {
+            log.info("Expected: " + standardMinWinningRegion);
+            log.info("output: " + minWinningRegion);
+        }
+
+        log.info("isSound: " + standardMinWinningRegionSmall.containsAll(minWinningRegionSmall)
+                        + " " + standardMinWinningRegion.containsAll(minWinningRegion)
+                        + " " + standardMinWinningRegionLarge.containsAll(minWinningRegionLarge));
+        log.info("isComplete: " + minWinningRegionSmall.containsAll(standardMinWinningRegionSmall)
+                + " " + minWinningRegion.containsAll(standardMinWinningRegion)
+                + " " + minWinningRegionLarge.containsAll(standardMinWinningRegionLarge));
+        log.info("rounds: " + solverSmall.getNumRounds()
+                + " " + solver.getNumRounds()
+                + " " + solverLarge.getNumRounds());
+        log.info("cobuechiConflicts: " + solverSmall.getConflictsPerRoundCoBuechi()
+                + " " + solver.getConflictsPerRoundCoBuechi()
+                + " " + solverLarge.getConflictsPerRoundCoBuechi());
+        log.info("mpConflicts: " + solverSmall.getConflictsPerRoundMP()
+                + " " + solver.getConflictsPerRoundMP()
+                + " " + solverLarge.getConflictsPerRoundMP());
+        log.info("timePermissive:" + (endTimeSmallGraphStandard.toEpochMilli() - startTimeSmallGraphStandard.toEpochMilli())
+                + " " + (endTimeMidGraphStandard.toEpochMilli() - startTimeMidGraphStandard.toEpochMilli())
+                + " " + (endTimeLargeGraphStandard.toEpochMilli() - startTimeLargeGraphStandard.toEpochMilli()));
+        log.info("timeStandard:" + (endTimeSmallGraphPermissive.toEpochMilli() - endTimeSmallGraphStandard.toEpochMilli())
+                + " " + (endTimeMidGraphPermissive.toEpochMilli() - endTimeMidGraphStandard.toEpochMilli())
+                + " " + (endTimeLargeGraphPermissive.toEpochMilli() - endTimeLargeGraphStandard.toEpochMilli()));
+
     }
 
     private static void showHelp(boolean fullHelp) {
         if (fullHelp) {
             System.out.println("Usage: java -jar <jar-file> [options]");
             System.out.println("Options:");
-            System.out.println("  --game <energy|parity>          Specify the type of game (default: energy)");
+            System.out.println("  --game <energy|parity|mpCoBuechi> Specify the type of game (default: energy)");
             System.out.println("  --solver <solverType>           Specify the solver type (default: standard)");
             System.out.println("                                  Available solver types:");
             System.out.println("                                    - standardSolver: Uses the standard energy solver.");
@@ -120,6 +297,9 @@ public class PermissiveQuantitative {
             System.out.println("                                    - assertCorrectness: Asserts that standard solver and the \npermissive solvers give the same winning region.");
             System.out.println("                                    - checkRobustness: Finds how many edges need to be deleted to change the winning region.");
             System.out.println("                                    - getReport: Generates a report of the solution.");
+            System.out.println("  --mode <experiment> <parameter> Specify the mode of the experiments. (default: incremental)");
+            System.out.println("                                  Available modes:");
+            System.out.println("                                    - incremental <numCoBuechi>: adds numCoBuechi obejectives incrementally.");
             System.out.println("  --vertexLimit <limit>           Set the vertex limit (default: 500000)");
             System.out.println("  --weightLimit <limit>           Set the weight limit (default: 100000)");
             System.out.println("  --robustness <criteria>         Set the termination condition for the robustness check (default: stopOnDeadend)");
@@ -130,14 +310,14 @@ public class PermissiveQuantitative {
             System.out.println("  --input <file-location>         Specify the input file location");
             System.out.println("  --help                          Show this help message");
         } else {
-            System.out.println("Usage: java -jar <jar-file> --game <energy|parity> --vertexLimit <limit> --weightLimit <limit> --solver <standardSolver|permissiveSolver|assertCorrectness|checkRobustness|getReport> --robustness <stopOnDeadend|allowDeadend|noDeadend> --input <file-location>");
+            System.out.println("Usage: java -jar <jar-file> --game <energy|parity|mpCoBuechi> --vertexLimit <limit> --weightLimit <limit> --solver <standardSolver|permissiveSolver|assertCorrectness|checkRobustness|getReport> --robustness <stopOnDeadend|allowDeadend|noDeadend> --input <file-location>");
         }
     }
 
 
     private static boolean isGraphTooBig(HashMap<String, Integer> graphInfo, Integer vertexLimit, Integer energyOrParityLimit) {
         if (graphInfo.get("vertices") > vertexLimit || graphInfo.get("maxWeight") > energyOrParityLimit) {
-            System.out.println("Graph too large to solve");
+            log.error("Graph too large to solve");
             return true;
         }
         return false;
@@ -155,28 +335,28 @@ public class PermissiveQuantitative {
                         new Triplet<>(2, 2, -1))))
                 .build();
         StandardEnergySolver solver = new StandardEnergySolver(energyGameGraph);
-        System.out.println(solver.solveForPlayer(Player.MIN));
-        System.out.println(solver.getProgressMeasure());
-        System.out.println(solver.solveForPlayer(Player.MAX));
-        System.out.println(solver.getProgressMeasure());
-        System.out.println(solver.getWinningRegion(Player.MIN));
-        System.out.println(solver.getWinningRegion(Player.MAX));
+        log.info(String.valueOf(solver.solveForPlayer(Player.MIN)));
+        log.info(String.valueOf(solver.getProgressMeasure()));
+        log.info(String.valueOf(solver.solveForPlayer(Player.MAX)));
+        log.info(String.valueOf(solver.getProgressMeasure()));
+        log.info(String.valueOf(solver.getWinningRegion(Player.MIN)));
+        log.info(String.valueOf(solver.getWinningRegion(Player.MAX)));
 
 
-        System.out.println("Solving permissively");
+        log.info("Solving permissively");
 
         PermissiveEnergySolver permissiveEnergySolver = new PermissiveEnergySolver(energyGameGraph);
-        System.out.println(permissiveEnergySolver.solveForPlayer(Player.MIN));
-        System.out.println(permissiveEnergySolver.getPermissiveProgressMeasure());
-        System.out.println(permissiveEnergySolver.getPermissiveEnergyStrategy());
+        log.info(String.valueOf(permissiveEnergySolver.solveForPlayer(Player.MIN)));
+        log.info(String.valueOf(permissiveEnergySolver.getPermissiveProgressMeasure()));
+        log.info(String.valueOf(permissiveEnergySolver.getPermissiveEnergyStrategy()));
 
-        System.out.println("Solving permissively for MAX");
-        System.out.println(permissiveEnergySolver.solveForPlayer(Player.MAX));
-        System.out.println(permissiveEnergySolver.getPermissiveProgressMeasure());
-        System.out.println(permissiveEnergySolver.getPermissiveEnergyStrategy());
+        log.info("Solving permissively for MAX");
+        log.info(String.valueOf(permissiveEnergySolver.solveForPlayer(Player.MAX)));
+        log.info(String.valueOf(permissiveEnergySolver.getPermissiveProgressMeasure()));
+        log.info(String.valueOf(permissiveEnergySolver.getPermissiveEnergyStrategy()));
 
 
-        System.out.println("Big game:");
+        log.info("Big game:");
         testEnergySolvers();
 
         permissiveEnergyStrategy();
@@ -184,10 +364,10 @@ public class PermissiveQuantitative {
 
     public static void permissiveEnergyStrategy() {
 
-        System.out.println("Solving permissively");
+        log.info("Solving permissively");
         PermissiveEnergyStrategy<Integer> permissiveEnergyStrategy = new PermissiveEnergyStrategy<>(
                 new HashSet<>(Set.of(0,1,2,3)), Player.MAX, new HashSet<>(List.of(0, 2)));
-        System.out.println(permissiveEnergyStrategy);
+        log.info(String.valueOf(permissiveEnergyStrategy));
         Integer infinity = 5;
         HashMap<Integer, HashMap<Integer, Integer>> activationEnergyOfEdges = new HashMap<>();
         activationEnergyOfEdges.put(0, new HashMap<>(Map.of(1, 0, 2,5)));
@@ -195,21 +375,21 @@ public class PermissiveQuantitative {
         activationEnergyOfEdges.put(2, new HashMap<>(Map.of(0, 3, 1,2)));
         activationEnergyOfEdges.put(3, new HashMap<>(Map.of(0, 5, 1,5)));
         permissiveEnergyStrategy.computePermissiveEnergyStrategy(activationEnergyOfEdges, infinity);
-        System.out.println(permissiveEnergyStrategy);
+        log.info(String.valueOf(permissiveEnergyStrategy));
 
-        System.out.println("Solving permissively");
+        log.info("Solving permissively");
     }
 
     public static void testEnergySolvers() {
         Runtime runtime = Runtime.getRuntime();
         long usedMemoryBefore = runtime.totalMemory() - runtime.freeMemory();
-        System.out.println("Used Memory before " + usedMemoryBefore);
+        log.info("Used Memory before " + usedMemoryBefore);
         CharStream input = null;
         try {
             input = CharStreams.fromFileName("app/src/test/resources/energyGame.mpg");
         } catch (IOException e) {
             // Handle the exception here
-            System.out.println("File not found");
+            log.info("File not found");
             e.printStackTrace();
         }
         MultiLabelledGameGraph<Integer, Integer> gameGraph = (MultiLabelledGameGraph<Integer, Integer>) new GameTranslator().translateMultiLabelledGameGraph(input);
@@ -219,13 +399,13 @@ public class PermissiveQuantitative {
 
         long usedMemoryAfterStandardComputation = runtime.totalMemory() - runtime.freeMemory();
 
-        System.out.println("Memory increased:" + (usedMemoryAfterStandardComputation-usedMemoryBefore));
+        log.info("Memory increased:" + (usedMemoryAfterStandardComputation-usedMemoryBefore));
 
         PermissiveEnergySolver permissiveEnergySolver = new PermissiveEnergySolver(energyGameGraph);
         assert solver.solveForPlayer(Player.MIN).equals(permissiveEnergySolver.solveForPlayer(Player.MIN));
         assert solver.solveForPlayer(Player.MAX).equals(permissiveEnergySolver.solveForPlayer(Player.MAX));
         long usedMemoryAfter = runtime.totalMemory() - runtime.freeMemory();
-        System.out.println("Memory increased:" + (usedMemoryAfter-usedMemoryAfterStandardComputation));
+        log.info("Memory increased:" + (usedMemoryAfter-usedMemoryAfterStandardComputation));
 
     }
 
@@ -233,9 +413,9 @@ public class PermissiveQuantitative {
         try {
             StandardEnergySolver solver = new StandardEnergySolver(energyGameGraph);
             solver.solveForPlayer(Player.MIN);
-            System.out.println("Solved");
+            log.info("Solved");
         } catch (Exception e) {
-            System.out.println("Could not solve: " + e.getMessage());
+            log.info("Could not solve: " + e.getMessage());
         }
     }
 
@@ -243,9 +423,9 @@ public class PermissiveQuantitative {
         try {
             PermissiveEnergySolver solver = new PermissiveEnergySolver(energyGameGraph);
             solver.solveForPlayer(Player.MIN);
-            System.out.println("Solved");
+            log.info("Solved");
         } catch (Exception e) {
-            System.out.println("Could not solve: " + e.getMessage());
+            log.info("Could not solve: " + e.getMessage());
         }
     }
 
@@ -255,28 +435,30 @@ public class PermissiveQuantitative {
             PermissiveEnergySolver permissiveSolver = new PermissiveEnergySolver(energyGameGraph);
             assert standardSolver.solveForPlayer(Player.MIN).equals(permissiveSolver.solveForPlayer(Player.MIN));
             assert standardSolver.solveForPlayer(Player.MAX).equals(permissiveSolver.solveForPlayer(Player.MAX));
-            System.out.println("Asserted correctness");
+            log.info("Asserted correctness");
         } catch (Exception e) {
-            System.out.println("Could not solve: " + e.getMessage());
+            log.info("Could not solve: " + e.getMessage());
         }
     }
 
     public static void checkRobustness(EnergyGameGraph energyGameGraph, String robustness) {
         StandardEnergySolver solver = new StandardEnergySolver(energyGameGraph);
-        System.out.println("Solving the game initially");
+        log.info("Solving the game initially");
         HashSet<Integer> winningRegion = solver.solveForPlayer(Player.MIN);
-        System.out.println("Solved the game initially");
+        log.info("Solved the game initially");
+        ProgressMeasure<Integer> oldProgressMeasure = solver.getProgressMeasure();
+        ProgressMeasure<Integer> newProgressMeasure = new ProgressMeasure<>();
         HashSet<Integer> newWinningRegion = new HashSet<>(winningRegion);
         int edgesDeleted = 0;
 
         while (winningRegion.equals(newWinningRegion)) {
-            System.out.println(solver.getProgressMeasure());
+
             Random random = new Random();
             List<Integer> minNodes = new ArrayList<>(energyGameGraph.getVerticesOwnedBy(Player.MIN));
             minNodes.removeIf(vertex -> energyGameGraph.getOutNeighbors(vertex).isEmpty());
 //            minNodes.stream().filter(vertex -> energyGameGraph.getOutNeighbors(vertex).isEmpty()).forEach(minNodes::remove);
             if (robustness.equals("noDeadend")) {
-                System.out.println(minNodes);
+//                log.info(minNodes);
                 minNodes.removeIf(vertex -> energyGameGraph.getOutNeighbors(vertex).size() == 1);
             }
 
@@ -289,66 +471,31 @@ public class PermissiveQuantitative {
                     Integer randomNeighbor = outNeighbors.get(random.nextInt(outNeighbors.size()));
                     energyGameGraph.removeEdge(randomMinNode, randomNeighbor);
                     edgesDeleted += 1;
-                    System.out.println("Deleting " + randomMinNode + ":" + randomNeighbor);
+//                    log.info("Deleting " + randomMinNode + ":" + randomNeighbor);
                     if (outNeighbors.size() == 1) {
                         deadend = true;
                     }
 
                 } else {
-                    System.out.println("No out neighbors for MIN vertex");
+                    log.info("No out neighbors for MIN vertex");
                     break;
                 }
             } else {
-                System.out.println(edgesDeleted);
+                log.info(edgesDeleted);
                 break;
             }
 
-            System.out.println("Solving again");
             newWinningRegion = solver.solveForPlayer(Player.MIN);
+            newProgressMeasure = solver.getProgressMeasure();
+            if (!oldProgressMeasure.isSameAs(newProgressMeasure)) {
+                log.info("Progress measure changed");
+                break;
+            }
             if (robustness.equals("allowDeadend") && deadend && (newWinningRegion.size() == winningRegion.size() - 1)) {
                 winningRegion = new HashSet<>(newWinningRegion);
             }
         }
-        System.out.println(edgesDeleted);
-
-//        try {
-//            StandardEnergySolver solver = new StandardEnergySolver(energyGameGraph);
-//            System.out.println("Solving the game initially");
-//            HashSet<Integer> winningRegion = solver.solveForPlayer(Player.MIN);
-//            System.out.println("Solved the game initially");
-//            HashSet<Integer> newWinningRegion = new HashSet<>(winningRegion);
-//            int edgesDeleted = 0;
-//
-//            while (winningRegion.equals(newWinningRegion)) {
-//                Random random = new Random();
-//                List<Integer> minNodes = new ArrayList<>(energyGameGraph.getVerticesOwnedBy(Player.MIN));
-//                minNodes.stream().filter(vertex -> energyGameGraph.getOutNeighbors(vertex).isEmpty()).forEach(minNodes::remove);
-//
-//                if (!minNodes.isEmpty()) {
-//                    Integer randomMinNode = minNodes.get(random.nextInt(minNodes.size()));
-//                    List<Integer> outNeighbors = new ArrayList<>(energyGameGraph.getOutNeighbors(randomMinNode).keySet());
-//                    if (!outNeighbors.isEmpty()) {
-//                        Integer randomNeighbor = outNeighbors.get(random.nextInt(outNeighbors.size()));
-//                        energyGameGraph.removeEdge(randomMinNode, randomNeighbor);
-//                        edgesDeleted += 1;
-//                        System.out.println("Deleting " + randomMinNode + ":" + randomNeighbor);
-//                    } else {
-//                        System.out.println("No out neighbors for MIN vertex");
-//                        break;
-//                    }
-//                } else {
-//                    System.out.println("No player MIN vertex in the graph");
-//                    break;
-//                }
-//
-//                System.out.println("Solving again");
-//                newWinningRegion = solver.solveForPlayer(Player.MIN);
-//            }
-//            System.out.println(edgesDeleted);
-//        } catch (Exception e) {
-//            System.out.println("Could not solve: " + e.getMessage());
-//            e.printStackTrace();
-//        }
+        log.info(edgesDeleted);
     }
 
 }

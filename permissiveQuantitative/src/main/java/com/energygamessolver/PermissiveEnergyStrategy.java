@@ -39,6 +39,22 @@ public class PermissiveEnergyStrategy<VER> extends Strategy<VER> {
         }
     }
 
+    public HashSet<VER> getEdgesWithMinActivationEnergy(VER vertex) {
+        RangeMap<Integer, HashSet<VER>> vertexRangeMap = permissiveEnergyStrategy.get(vertex);
+
+
+        for (Map.Entry<Range<Integer>, HashSet<VER>> entry : vertexRangeMap.asMapOfRanges().entrySet()) {
+            if (!entry.getValue().isEmpty()) {
+                HashSet<VER>  lowestRangeSet = entry.getValue();
+                return new HashSet<>(lowestRangeSet);
+            }
+        }
+
+        return new HashSet<>();
+
+    }
+
+
     public void computePermissiveEnergyStrategy(HashMap<VER, HashMap<VER, Integer>> activationEnergyOfEdges,
                                                 Integer infinity) {
         for (Map.Entry<VER, HashMap<VER, Integer>> edgeValueEntry : activationEnergyOfEdges.entrySet()) {
@@ -50,7 +66,7 @@ public class PermissiveEnergyStrategy<VER> extends Strategy<VER> {
                     .stream().distinct().sorted().toList());
 
             RangeMap<Integer, HashSet<VER>> energyRange = permissiveEnergyStrategy.get(edgeValueEntry.getKey());
-            // Todo: why -2? and mention that at least 2 elements are there, 0 and infinity.
+            // why -2? and mention that at least 2 elements are there, 0 and infinity.
             // -2 because the very last element is infinity, and we do not want another range starting from infinity
             for (int i = 0; i < allActivationEnergiesSorted.size() - 2; i++) {
                 Integer lowerBound = allActivationEnergiesSorted.get(i);
@@ -100,6 +116,10 @@ public class PermissiveEnergyStrategy<VER> extends Strategy<VER> {
 
     public Pair<Boolean, ArrayList<VER>> isStrategyWellDefined() {
         return null;
+    }
+
+    public boolean isSameAs(PermissiveEnergyStrategy<VER> other) {
+        return Objects.equals(this.permissiveEnergyStrategy.toString(), other.permissiveEnergyStrategy.toString());
     }
 
 }

@@ -63,7 +63,7 @@ public class PermissiveProgressMeasure<VER> {
         return progressMeasure.get(sourceVertex).get(targetVertex);
     }
 
-    public HashMap<VER, Integer> getValueForVertex(VER vertex) {
+    public HashMap<VER, Integer> getValuesForVertex(VER vertex) {
         return progressMeasure.get(vertex);
     }
 

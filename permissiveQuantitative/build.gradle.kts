@@ -45,6 +45,11 @@ dependencies {
     // Use JavaTuples for tuples.
     implementation("org.javatuples:javatuples:1.2")
 
+    // SLF4J API for logging
+    implementation("org.slf4j:slf4j-api:2.0.9")
+    
+    // Logback implementation
+    implementation("ch.qos.logback:logback-classic:1.4.14")
 
 }
 

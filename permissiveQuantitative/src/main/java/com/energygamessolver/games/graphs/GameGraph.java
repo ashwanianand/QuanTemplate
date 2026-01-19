@@ -205,7 +205,7 @@ public abstract class GameGraph<VER, VLABEL, ELABEL> {
     }
 
 
-    public void subgraph(HashSet<VER> vertices) {
+    public void Ssubgraph(HashSet<VER> vertices) {
         HashSet<VER> verticesToRemove = GraphsUtils.complementOfSet(this.vertices, vertices);
         for (VER vertex : verticesToRemove) {
             removeVertex(vertex);
